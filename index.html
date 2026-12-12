@@ -1,0 +1,1562 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TechSystems AI — IAs, sistemas e apps que trabalham por você</title>
+<meta name="description" content="Agentes de IA, automação no WhatsApp, sistemas, sites e apps sob medida. Veja projetos lançados, preços e teste uma demo.">
+<meta property="og:title" content="TechSystems AI — IAs, sistemas e apps que trabalham por você">
+<meta property="og:description" content="Agentes de IA, automação no WhatsApp, sistemas, sites e apps sob medida. Veja projetos lançados, preços e teste uma demo.">
+<meta name="theme-color" content="#2563EB">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none'%3E%3Crect width='48' height='48' rx='12' fill='%232563EB'/%3E%3Cpath d='M24 3.5 41.8 13.75v20.5L24 44.5 6.2 34.25v-20.5Z' stroke='%23FFFFFF' stroke-width='3' stroke-linejoin='round' transform='translate(4.8 4.8) scale(.8)'/%3E%3Cpath d='M16.5 19h15M24 19v12' stroke='%23FFFFFF' stroke-width='3.2' stroke-linecap='round'/%3E%3Ccircle cx='24' cy='31' r='3' fill='%237DD3FC'/%3E%3C/svg%3E">
+<link rel="canonical" href="https://SEU-USUARIO.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "TechSystems AI", "description": "Agentes de IA, automação no WhatsApp, sistemas, sites e apps sob medida. Veja projetos lançados, preços e teste uma demo.", "url": "https://SEU-USUARIO.github.io/", "areaServed": "BR", "knowsAbout": ["Agentes de IA", "Automação no WhatsApp", "Sistemas web", "Apps mobile", "Sites"], "sameAs": ["https://github.com/SEU-USUARIO", "https://linkedin.com/in/SEU-USUARIO"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Como funciona o pagamento?", "acceptedAnswer": {"@type": "Answer", "text": "[Ex.: 50% para começar e 50% na entrega; projetos maiores são pagos por etapa.] Tudo fica descrito na proposta."}}, {"@type": "Question", "name": "Meu site vai aparecer no Google?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. O site é entregue rápido, com SEO técnico e conteúdo estruturado para aparecer bem no Google e em buscas feitas por IA."}}, {"@type": "Question", "name": "Preciso pagar mensalidade?", "acceptedAnswer": {"@type": "Answer", "text": "Sites e sistemas são pagamento único; hospedagem e o plano de suporte são opcionais. Agentes de IA têm um custo mensal de uso, informado antes de começar."}}, {"@type": "Question", "name": "E se eu não souber exatamente o que preciso?", "acceptedAnswer": {"@type": "Answer", "text": "Normal! A primeira conversa serve para isso: entender o problema e sugerir a solução mais simples que resolve."}}, {"@type": "Question", "name": "Consigo testar antes de lançar?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Você recebe um link de homologação a cada etapa para testar e pedir ajustes antes de ir ao ar."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ===== TechSystems AI — tema escuro com acento neon ===== */
+:root {
+  --bg: #F7FAFF; --bg2: #EEF4FD; --surface: #FFFFFF; --surface2: #F5F8FE;
+  --line: #E2E8F3; --line2: #CDD7E6;
+  --text: #0B1530; --soft: #2C3A57; --muted: #56637E;
+  --neon: #2563EB; --neon-ink: #FFFFFF; --neon-dim: rgba(37, 99, 235, .35);
+  --accent-text: #1D4ED8;
+  --violet: #0369A1; --violet-dim: rgba(14, 165, 233, .10);
+  --accent: var(--neon); --accent-dark: #1D4ED8; --accent-soft: var(--neon-dim); --accent-line: rgba(37, 99, 235, .35);
+  --border: var(--line); --border-strong: var(--line2);
+  --display: 'Space Grotesk', system-ui, sans-serif;
+  --head: 'Space Grotesk', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+  --radius: 18px;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --shadow: 0 1px 2px rgba(11, 21, 48, .04), 0 8px 24px rgba(11, 21, 48, .06);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; background: var(--bg); }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: Inter, system-ui, sans-serif; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+::selection { background: var(--neon); color: var(--neon-ink); }
+a { color: var(--accent-text); }
+a:hover { color: #1E3A8A; }
+:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px; border-radius: 6px; }
+img { max-width: 100%; display: block; }
+h1, h2, h3, h4 { font-family: var(--head); margin: 0; letter-spacing: -.02em; }
+p { margin: 0; }
+.container { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+.band { background: var(--bg2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.sec { padding-block: 96px; display: flex; flex-direction: column; gap: 40px; }
+.sec-head { display: flex; flex-direction: column; gap: 12px; max-width: 760px; }
+.sec-head p.lead, .lead { color: var(--muted); font-size: 18px; line-height: 1.6; }
+.eyebrow { font-family: var(--mono); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-text); }
+.eyebrow::before { content: '// '; color: var(--muted); }
+h2 { font-weight: 700; font-size: clamp(32px, 4.6vw, 56px); line-height: 1.02; letter-spacing: -.035em; }
+h3 { font-weight: 600; font-size: 20px; }
+.muted { color: var(--muted); }
+.mono { font-family: var(--mono); }
+.hl { color: var(--accent-text); }
+.grid { display: grid; gap: 18px; }
+.g4 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
+.g3 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); }
+.g2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); }
+
+/* cards */
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; display: flex; flex-direction: column; gap: 12px; transition: border-color .25s, transform .25s var(--ease), background .25s; }
+.card p { font-size: 15px; line-height: 1.6; color: var(--muted); }
+.card.soft { background: var(--bg2); }
+a.card:hover, .card.hover:hover { border-color: var(--accent-line); transform: translateY(-3px); }
+.tag { font-family: var(--mono); font-size: 12px; color: var(--accent-text); }
+.icon { width: 44px; height: 44px; border-radius: 12px; background: var(--neon-dim); border: 1px solid var(--accent-line); display: flex; align-items: center; justify-content: center; }
+
+/* buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: var(--neon); color: var(--neon-ink); text-decoration: none; font: inherit; font-weight: 700; font-size: 16px; padding: 15px 26px; border-radius: 12px; border: 1px solid var(--neon); cursor: pointer; transition: transform .2s var(--ease), box-shadow .2s, background .2s; }
+.btn:hover { color: var(--neon-ink); background: #1D4ED8; transform: translateY(-2px); box-shadow: 0 8px 30px rgba(37, 99, 235, .25); }
+.btn:active { transform: translateY(0); }
+.btn:disabled { opacity: .6; cursor: wait; transform: none; }
+.btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--line2); }
+.btn-ghost:hover { background: var(--surface2); color: var(--text); border-color: var(--muted); box-shadow: none; }
+.btn-sm { font-size: 14px; padding: 10px 16px; border-radius: 10px; }
+.btn-wa { background: #25D366; border-color: #25D366; color: #04210F; }
+.btn-wa:hover { background: #3BE07A; color: #04210F; box-shadow: 0 8px 30px rgba(37, 211, 102, .25); }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.link-arrow { font-weight: 600; font-size: 15px; text-decoration: none; display: inline-flex; gap: 6px; align-items: center; }
+.link-arrow:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* header */
+header.site { position: sticky; top: 0; z-index: 20; background: rgba(7, 9, 15, .82); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 14px; padding-bottom: 14px; }
+.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-family: var(--display); font-weight: 700; font-size: 22px; letter-spacing: -.03em; }
+.logo:hover { color: var(--text); }
+.logo b { font-weight: inherit; }
+.logo span { color: var(--accent-text); }
+.nav-links { display: flex; align-items: center; gap: 4px; font-size: 15px; font-weight: 500; }
+.nav-links a:not(.btn) { color: var(--soft); text-decoration: none; padding: 8px 12px; border-radius: 8px; transition: color .2s, background .2s; }
+.nav-links a:not(.btn):hover { color: var(--text); background: var(--surface2); }
+.nav-links a[aria-current="page"]:not(.btn) { color: var(--accent-text); background: var(--neon-dim); }
+.nav-links .btn { padding: 10px 18px; font-size: 15px; border-radius: 10px; margin-left: 10px; }
+.menu-btn { display: none; width: 44px; height: 44px; border: 1px solid var(--line2); border-radius: 10px; background: var(--surface); align-items: center; justify-content: center; cursor: pointer; }
+/* modo foco: landing sem menu (abra o site com ?foco) */
+body.foco .nav-links a:not(.btn), body.foco .menu-btn { display: none; }
+body.foco .nav-links { display: flex; }
+
+/* drawer */
+.overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, .6); opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 30; }
+.drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(320px, 86vw); background: var(--bg2); border-left: 1px solid var(--line); z-index: 40; padding: 20px; display: flex; flex-direction: column; gap: 22px; transform: translateX(100%); transition: transform .25s var(--ease); overflow-y: auto; visibility: hidden; }
+body.menu-open .overlay { opacity: 1; pointer-events: auto; }
+body.menu-open .drawer { transform: none; visibility: visible; }
+.drawer-top { display: flex; align-items: center; justify-content: space-between; }
+.drawer-links { display: flex; flex-direction: column; }
+.drawer-links a { padding: 14px 10px; border-bottom: 1px solid var(--line); color: var(--text); text-decoration: none; font-size: 17px; font-weight: 500; border-radius: 8px; }
+.drawer-links a[aria-current="page"] { color: var(--accent-text); background: var(--neon-dim); }
+.drawer .contact { display: flex; flex-direction: column; gap: 10px; }
+.drawer .contact a { padding: 12px 14px; border: 1px solid var(--line2); border-radius: 10px; color: var(--text); text-decoration: none; }
+
+/* WhatsApp flutuante */
+.wa-float { position: fixed; right: 20px; bottom: 20px; z-index: 25; display: flex; align-items: center; gap: 10px; background: #25D366; color: #04210F; text-decoration: none; font-weight: 700; font-size: 15px; padding: 12px 18px 12px 14px; border-radius: 999px; box-shadow: 0 10px 30px rgba(0, 0, 0, .45); transition: transform .2s var(--ease); }
+.wa-float:hover { color: #04210F; transform: translateY(-3px); }
+
+/* ===== HERO ===== */
+.hero { position: relative; padding-block: 48px 88px; overflow: hidden; }
+.grid-bg { position: absolute; inset: 0; pointer-events: none;
+  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 64px 64px; opacity: .35;
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 20%, #000 30%, transparent 75%); mask-image: radial-gradient(ellipse 80% 70% at 50% 20%, #000 30%, transparent 75%); }
+.hero .container { position: relative; display: flex; flex-direction: column; gap: 32px; }
+.status-line { display: inline-flex; align-items: center; gap: 10px; align-self: flex-start; font-family: var(--mono); font-size: 13px; color: var(--soft); border: 1px solid var(--line2); background: var(--surface); padding: 7px 14px; border-radius: 999px; }
+.dot-live { width: 8px; height: 8px; border-radius: 50%; background: var(--neon); box-shadow: 0 0 0 0 rgba(37, 99, 235, .6); animation: pulse 2s infinite; flex-shrink: 0; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(37, 99, 235, .55); } 70% { box-shadow: 0 0 0 10px rgba(37, 99, 235, 0); } 100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); } }
+.giant { font-family: var(--display); font-weight: 700; font-size: clamp(48px, 8.4vw, 124px); line-height: .9; letter-spacing: -.055em; max-width: 13ch; }
+.giant .hl { position: relative; white-space: nowrap; }
+.giant .hl::after { content: ''; position: absolute; left: 0; right: 0; bottom: .06em; height: .09em; background: var(--neon); transform-origin: left; animation: underline 1s .4s var(--ease) both; }
+@keyframes underline { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.hero-row { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 48px; align-items: start; }
+.hero-row > * { min-width: 0; }
+.hero-copy { display: flex; flex-direction: column; gap: 24px; }
+.hero-copy .lead { font-size: 20px; color: var(--soft); max-width: 520px; }
+.proof { display: flex; flex-wrap: wrap; gap: 10px 22px; font-family: var(--mono); font-size: 13px; color: var(--muted); }
+.proof span::before { content: '✓ '; color: var(--accent-text); }
+.orb { position: absolute; right: -120px; top: -50px; width: 270px; height: 270px; perspective: 800px; pointer-events: none; opacity: .9; }
+
+/* objeto 3D leve (CSS) */
+.cube { position: absolute; inset: 60px; transform-style: preserve-3d; animation: spin 18s linear infinite; }
+.cube i { position: absolute; inset: 0; border: 1.5px solid rgba(37, 99, 235, .55); background: rgba(37, 99, 235, .03); border-radius: 18px; }
+.cube i:nth-child(1) { transform: translateZ(90px); }
+.cube i:nth-child(2) { transform: rotateY(180deg) translateZ(90px); }
+.cube i:nth-child(3) { transform: rotateY(90deg) translateZ(90px); border-color: rgba(14, 165, 233, .6); }
+.cube i:nth-child(4) { transform: rotateY(-90deg) translateZ(90px); border-color: rgba(14, 165, 233, .6); }
+.cube i:nth-child(5) { transform: rotateX(90deg) translateZ(90px); }
+.cube i:nth-child(6) { transform: rotateX(-90deg) translateZ(90px); }
+@keyframes spin { from { transform: rotateX(-22deg) rotateY(0); } to { transform: rotateX(-22deg) rotateY(360deg); } }
+
+/* ===== CHAT DEMO ===== */
+.chat { background: var(--surface); border: 1px solid var(--line2); border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 30px 80px rgba(0, 0, 0, .5), 0 0 0 1px rgba(37, 99, 235, .06); transition: transform .3s var(--ease); }
+.chat-head { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--line); background: var(--surface2); }
+.chat-head b { display: block; font-size: 15px; }
+.chat-head small { display: block; font-size: 12px; color: var(--muted); font-family: var(--mono); }
+.chat-head .pill { margin-left: auto; font-family: var(--mono); font-size: 11px; color: var(--accent-text); border: 1px solid var(--accent-line); padding: 3px 8px; border-radius: 999px; }
+.chat-log { height: 300px; overflow-y: auto; padding: 18px; display: flex; flex-direction: column; gap: 10px; scroll-behavior: smooth; }
+.msg-b { max-width: 85%; padding: 11px 14px; border-radius: 16px; font-size: 15px; line-height: 1.5; animation: pop .25s var(--ease); }
+.msg-b.bot { background: var(--surface2); border: 1px solid var(--line); border-bottom-left-radius: 4px; align-self: flex-start; color: var(--soft); }
+.msg-b.user { background: var(--neon); color: var(--neon-ink); border-bottom-right-radius: 4px; align-self: flex-end; font-weight: 500; }
+.msg-b a { color: var(--accent-text); font-weight: 600; }
+@keyframes pop { from { opacity: 0; transform: translateY(6px) scale(.98); } to { opacity: 1; transform: none; } }
+.typing { display: inline-flex; gap: 4px; padding: 14px; }
+.typing i { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); animation: blink 1s infinite; }
+.typing i:nth-child(2) { animation-delay: .15s; } .typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes blink { 0%, 100% { opacity: .25; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-3px); } }
+.chat-quick { display: flex; gap: 8px; padding: 0 18px 12px; overflow-x: auto; scrollbar-width: none; }
+.chat-quick button { flex-shrink: 0; font: inherit; font-size: 13px; color: var(--soft); background: transparent; border: 1px solid var(--line2); padding: 7px 12px; border-radius: 999px; cursor: pointer; transition: border-color .2s, color .2s; }
+.chat-quick button:hover { border-color: var(--accent-text); color: var(--accent-text); }
+.chat-form { display: flex; gap: 8px; padding: 12px; border-top: 1px solid var(--line); }
+.chat-form input { flex: 1; background: var(--bg2); border: 1px solid var(--line2); border-radius: 12px; padding: 12px 14px; color: var(--text); font: inherit; font-size: 15px; min-width: 0; }
+.chat-form button { flex-shrink: 0; }
+
+/* ===== BENTO ===== */
+.bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: minmax(230px, auto); gap: 16px; }
+.b { position: relative; grid-column: span 4; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 26px; display: flex; flex-direction: column; gap: 10px; overflow: hidden; text-decoration: none; color: var(--text); transition: border-color .3s, transform .3s var(--ease); }
+.b:hover { border-color: var(--accent-line); color: var(--text); transform: translateY(-4px); }
+.b h3 { font-size: 24px; }
+.b p { color: var(--muted); font-size: 15px; max-width: 46ch; }
+.b .go { margin-top: auto; font-weight: 600; font-size: 14px; color: var(--accent-text); }
+.b-7 { grid-column: span 7; } .b-5 { grid-column: span 5; } .b-4 { grid-column: span 4; } .b-8 { grid-column: span 8; }
+.b-tall { grid-row: span 2; }
+.b .visual { margin-top: 8px; flex: 1; display: flex; align-items: center; min-height: 150px; }
+.b-violet { background: linear-gradient(var(--surface), var(--surface)) padding-box; }
+.b-violet .tag, .b-violet .go { color: var(--violet); }
+.b-violet:hover { border-color: rgba(14, 165, 233, .5); }
+
+/* mock: dashboard */
+.dash { width: 100%; background: var(--bg2); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+.dash .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.dash .kpis div { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+.dash .kpis small { display: block; font-family: var(--mono); font-size: 10.5px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.dash .kpis b { font-family: var(--display); font-size: 20px; }
+.dash .kpis em { font-style: normal; font-size: 11px; color: var(--accent-text); font-family: var(--mono); }
+.bars { display: flex; align-items: flex-end; gap: 8px; height: 150px; padding-top: 6px; border-bottom: 1px solid var(--line); }
+.bars span { flex: 1; background: var(--line2); border-radius: 6px 6px 0 0; height: var(--h); transform-origin: bottom; transition: transform .9s var(--ease); }
+.bars span:nth-child(odd) { background: #2F3A50; }
+.bars span.hot { background: var(--neon); }
+.reveal:not(.in) .bars span { transform: scaleY(.05); }
+.bars span:nth-child(2) { transition-delay: .05s; } .bars span:nth-child(3) { transition-delay: .1s; } .bars span:nth-child(4) { transition-delay: .15s; }
+.bars span:nth-child(5) { transition-delay: .2s; } .bars span:nth-child(6) { transition-delay: .25s; } .bars span:nth-child(7) { transition-delay: .3s; }
+.bars span:nth-child(8) { transition-delay: .35s; } .bars span:nth-child(9) { transition-delay: .4s; } .bars span:nth-child(10) { transition-delay: .45s; }
+
+/* mock: conversa */
+.mini-chat { width: 100%; display: flex; flex-direction: column; gap: 8px; }
+.mini-chat span { max-width: 80%; font-size: 13.5px; padding: 9px 12px; border-radius: 14px; }
+.mini-chat .u { align-self: flex-end; background: var(--neon); color: var(--neon-ink); border-bottom-right-radius: 4px; font-weight: 500; }
+.mini-chat .a { align-self: flex-start; background: var(--surface2); border: 1px solid var(--line); color: var(--soft); border-bottom-left-radius: 4px; }
+
+/* mock: fluxo WhatsApp */
+.flow { width: 100%; display: flex; align-items: center; gap: 0; }
+.flow .node { flex-shrink: 0; font-size: 12.5px; font-weight: 600; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line2); background: var(--bg2); text-align: center; line-height: 1.3; }
+.flow .node small { display: block; font-weight: 400; font-family: var(--mono); font-size: 10.5px; color: var(--muted); }
+.flow .node.ai { border-color: var(--accent-line); background: var(--neon-dim); color: var(--accent-text); }
+.flow .node.wa { border-color: rgba(37, 211, 102, .5); }
+.flow .wire { flex: 1; height: 2px; background: var(--line2); position: relative; min-width: 18px; }
+.flow .wire::after { content: ''; position: absolute; top: -3px; left: 0; width: 8px; height: 8px; border-radius: 50%; background: var(--neon); animation: travel 2.2s linear infinite; }
+.flow .wire:nth-of-type(4)::after { animation-delay: 1.1s; }
+@keyframes travel { from { left: 0; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } to { left: calc(100% - 8px); opacity: 0; } }
+
+/* mock: celular */
+.phone-m { width: 150px; margin: 0 auto -27px; background: var(--bg2); border: 1px solid var(--line2); border-radius: 26px 26px 0 0; padding: 14px 12px 30px; display: flex; flex-direction: column; gap: 8px; }
+.phone-m .notch { width: 50px; height: 5px; border-radius: 9px; background: var(--line2); margin: 0 auto 6px; }
+.phone-m .row { display: flex; align-items: center; gap: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 8px; }
+.phone-m .row i { width: 18px; height: 18px; border-radius: 6px; background: var(--violet-dim); border: 1px solid rgba(14, 165, 233, .5); }
+.phone-m .row i.ok { background: var(--neon-dim); border-color: var(--accent-line); }
+.phone-m .row b { height: 6px; flex: 1; border-radius: 4px; background: var(--line2); }
+
+/* mock: navegador */
+.browser { width: 100%; background: var(--bg2); border: 1px solid var(--line); border-radius: 12px 12px 0 0; margin-bottom: -27px; overflow: hidden; }
+.browser .bar { display: flex; gap: 6px; padding: 9px 12px; border-bottom: 1px solid var(--line); align-items: center; }
+.browser .bar i { width: 8px; height: 8px; border-radius: 50%; background: var(--line2); }
+.browser .bar span { margin-left: 8px; flex: 1; height: 16px; border-radius: 6px; background: var(--surface); font-family: var(--mono); font-size: 10px; color: var(--muted); padding: 1px 8px; }
+.browser .pg { padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+.browser .pg b { display: block; height: 14px; width: 70%; border-radius: 4px; background: var(--soft); }
+.browser .pg em { display: block; height: 7px; width: 90%; border-radius: 4px; background: var(--line2); }
+.browser .pg u { display: inline-block; width: 70px; height: 22px; border-radius: 6px; background: var(--neon); margin-top: 4px; }
+
+/* mock: lista de módulos */
+.modules { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.modules span { font-size: 13px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg2); color: var(--soft); }
+.modules span::before { content: '■ '; color: var(--violet); font-size: 10px; vertical-align: 2px; }
+
+/* ===== cases com número ===== */
+.stat-card { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: var(--text); transition: border-color .3s, transform .3s var(--ease); }
+.stat-card:hover { border-color: var(--accent-line); color: var(--text); transform: translateY(-4px); }
+.stat-card .num { font-family: var(--display); font-weight: 700; font-size: clamp(48px, 6vw, 72px); line-height: 1; letter-spacing: -.04em; color: var(--accent-text); }
+.stat-card .what { color: var(--soft); font-size: 15px; }
+.stat-card hr { border: 0; border-top: 1px dashed var(--line2); margin: 8px 0; width: 100%; }
+.stat-card .seg { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+
+/* depoimentos */
+.quote { background: var(--bg2); border: 1px solid var(--line); border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 18px; margin: 0; }
+.quote blockquote { margin: 0; font-family: var(--display); font-size: 22px; line-height: 1.35; letter-spacing: -.01em; color: var(--text); }
+.quote blockquote::before { content: '“'; color: var(--accent-text); }
+.quote figcaption { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 14px; }
+.quote figcaption i { width: 40px; height: 40px; border-radius: 50%; background: var(--surface2); border: 1px solid var(--line2); flex-shrink: 0; }
+.quote figcaption b { display: block; color: var(--text); font-size: 15px; }
+
+/* preços */
+.prices { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px; align-items: stretch; }
+.price { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 28px 24px; display: flex; flex-direction: column; gap: 14px; }
+.price.featured { border-color: var(--accent-text); box-shadow: 0 0 0 1px var(--neon), 0 20px 60px rgba(37, 99, 235, .08); }
+.price .flag { position: absolute; top: -12px; left: 24px; background: var(--neon); color: var(--neon-ink); font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+.price h3 { font-size: 20px; }
+.price .for { color: var(--muted); font-size: 14px; min-height: 42px; }
+.price .val { font-family: var(--display); font-size: 32px; font-weight: 700; letter-spacing: -.03em; }
+.price .val small { display: block; font-family: var(--mono); font-size: 12px; font-weight: 400; color: var(--muted); letter-spacing: 0; }
+.price .when { font-family: var(--mono); font-size: 12.5px; color: var(--soft); border-top: 1px dashed var(--line2); padding-top: 12px; }
+.price .btn { margin-top: auto; }
+
+/* listas */
+.checks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.checks li { position: relative; padding-left: 26px; font-size: 15px; color: var(--soft); line-height: 1.5; }
+.checks li::before { content: ''; position: absolute; left: 2px; top: 6px; width: 12px; height: 7px; border-left: 2px solid var(--neon); border-bottom: 2px solid var(--neon); transform: rotate(-45deg); }
+
+/* páginas internas */
+.page-hero { padding-block: 72px 56px; display: flex; flex-direction: column; gap: 20px; }
+.page-hero h1 { font-family: var(--display); font-weight: 700; font-size: clamp(44px, 7vw, 96px); line-height: .95; letter-spacing: -.05em; max-width: 14ch; }
+.page-hero .lead { font-size: 19px; color: var(--soft); max-width: 680px; }
+.crumbs { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+.crumbs a { color: var(--muted); text-decoration: none; } .crumbs a:hover { color: var(--accent-text); }
+.badge { align-self: flex-start; font-family: var(--mono); font-size: 13px; color: var(--accent-text); background: var(--neon-dim); border: 1px solid var(--accent-line); padding: 6px 14px; border-radius: 999px; }
+.subnav { display: flex; flex-wrap: wrap; gap: 8px; }
+.subnav a { font-size: 14px; font-weight: 600; text-decoration: none; padding: 9px 14px; border-radius: 999px; border: 1px solid var(--line2); color: var(--soft); }
+.subnav a:hover { border-color: var(--accent-text); color: var(--accent-text); }
+
+.filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.filters button { font: inherit; font-size: 14px; font-weight: 600; padding: 10px 16px; border-radius: 999px; cursor: pointer; background: transparent; color: var(--soft); border: 1px solid var(--line2); transition: border-color .2s, color .2s; }
+.filters button:hover { border-color: var(--muted); color: var(--text); }
+.filters button[aria-pressed="true"] { background: var(--neon); color: var(--neon-ink); border-color: var(--accent-text); }
+
+/* projetos (cards e cases detalhados) */
+.project { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; transition: border-color .3s, transform .3s var(--ease); }
+.project:hover { border-color: var(--accent-line); transform: translateY(-4px); }
+.project[hidden], .case-detail[hidden] { display: none; }
+.shot { aspect-ratio: 16 / 9; display: flex; padding: 22px 22px 0; background: var(--bg2); border-bottom: 1px solid var(--line);
+  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 28px 28px; }
+.mock { flex: 1; background: var(--surface2); border: 1px solid var(--line2); border-bottom: 0; border-radius: 12px 12px 0 0; display: flex; flex-direction: column; overflow: hidden; }
+.mock .bar { display: flex; gap: 6px; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+.mock .bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--line2); }
+.mock .body { flex: 1; display: grid; grid-template-columns: 26% 1fr; gap: 10px; padding: 12px; }
+.mock .side { background: var(--bg2); border-radius: 6px; }
+.mock .main { display: flex; flex-direction: column; gap: 8px; }
+.mock .main b { height: 10px; border-radius: 4px; background: var(--line2); display: block; }
+.mock .main b.w1 { width: 60%; background: var(--soft); } .mock .main b.w2 { width: 85%; } .mock .main b.w3 { width: 40%; }
+.mock .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 4px; }
+.mock .tiles span { height: 34px; border-radius: 6px; background: var(--bg2); border: 1px solid var(--line); }
+.mock .tiles span:first-child { background: var(--neon-dim); border-color: var(--accent-line); }
+.shot.c2 .mock .tiles span:first-child, .shot.c4 .mock .tiles span:first-child { background: var(--violet-dim); border-color: rgba(14, 165, 233, .5); }
+.mock.phone { flex: 0 0 34%; margin: 0 auto; border-radius: 18px 18px 0 0; }
+.mock.phone .body { grid-template-columns: 1fr; }
+.project .info { padding: 24px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+.project .top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.project .seg { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.status { font-family: var(--mono); font-size: 11.5px; font-weight: 500; padding: 4px 10px; border-radius: 999px; background: var(--neon-dim); color: var(--accent-text); border: 1px solid var(--accent-line); }
+.project h3 { font-size: 22px; }
+.project p { font-size: 15px; line-height: 1.6; color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font-family: var(--mono); font-size: 12.5px; padding: 5px 10px; border: 1px solid var(--line2); border-radius: 8px; background: var(--bg2); color: var(--soft); }
+.project .links { margin-top: auto; display: flex; gap: 18px; flex-wrap: wrap; padding-top: 6px; }
+.case-detail { background: var(--surface); border: 1px solid var(--line); border-radius: 24px; overflow: hidden; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+.case-detail .shot { aspect-ratio: auto; min-height: 100%; padding: 32px 32px 0; border-bottom: 0; border-right: 1px solid var(--line); }
+.case-detail .info { padding: 32px; display: flex; flex-direction: column; gap: 16px; }
+.case-detail .info .mono { color: var(--muted) !important; }
+.view-toggle { display: inline-flex; background: var(--bg2); border: 1px solid var(--line); border-radius: 12px; padding: 4px; align-self: flex-start; }
+.view-toggle button { border: 0; font: inherit; font-size: 14px; font-weight: 600; padding: 9px 14px; border-radius: 9px; cursor: pointer; background: transparent; color: var(--muted); }
+.view-toggle button[aria-pressed="true"] { background: var(--surface2); color: var(--accent-text); }
+.pane[hidden] { display: none; }
+.pane dl { margin: 0; display: grid; gap: 12px; }
+.pane dt { font-weight: 700; font-size: 14px; color: var(--text); }
+.pane dd { margin: 2px 0 0; font-size: 15px; line-height: 1.6; color: var(--muted); }
+.solution { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; padding: 48px 0; border-top: 1px solid var(--line); }
+.solution:first-child { border-top: 0; padding-top: 0; }
+.solution .left { display: flex; flex-direction: column; gap: 14px; }
+.solution .left p { color: var(--muted); font-size: 16px; line-height: 1.6; }
+.solution .right { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; align-content: start; }
+.steps { list-style: none; margin: 0; padding: 0; }
+.steps .n { font-family: var(--mono); font-size: 14px; color: var(--accent-text); }
+.dark { background: var(--bg2); }
+.dark h2 { color: var(--text); }
+.dark p { color: var(--soft); }
+.code { background: #03050A; border: 1px solid var(--line2); border-radius: 16px; padding: 22px 24px; font-family: var(--mono); font-size: 14px; line-height: 1.9; color: var(--muted); overflow-x: auto; }
+
+/* CTA final */
+.cta { position: relative; overflow: hidden; background: var(--neon); color: var(--neon-ink); border-radius: 28px; padding: 56px 48px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px; }
+.cta h2 { color: var(--neon-ink); font-size: clamp(34px, 5vw, 64px); max-width: 14ch; }
+.cta p { color: #DBEAFE; margin-top: 10px; font-size: 17px; }
+.cta .btn { background: var(--neon-ink); color: var(--accent-text); border-color: var(--neon-ink); }
+.cta .btn:hover { background: #EFF6FF; color: var(--accent-text); box-shadow: none; }
+.cta .btn-ghost { background: transparent; color: var(--neon-ink); border-color: rgba(255, 255, 255, .35); }
+.cta .btn-ghost:hover { background: rgba(255, 255, 255, .08); color: var(--neon-ink); }
+
+.photo { width: 300px; max-width: 100%; aspect-ratio: 1 / 1; border-radius: 24px; background: var(--surface); border: 1px dashed var(--line2); display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 14px; object-fit: cover; }
+details.faq { border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; background: var(--surface); transition: border-color .2s; }
+details.faq[open] { border-color: var(--line2); }
+details.faq summary { cursor: pointer; font-weight: 600; font-size: 16px; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+details.faq summary::-webkit-details-marker { display: none; }
+details.faq summary::after { content: '+'; font-family: var(--mono); color: var(--accent-text); font-size: 20px; line-height: 1; transition: transform .2s; }
+details.faq[open] summary::after { transform: rotate(45deg); }
+details.faq p { margin-top: 12px; font-size: 15px; line-height: 1.6; color: var(--muted); }
+
+/* formulário */
+.split { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+.form-card { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 40px; display: flex; flex-direction: column; gap: 22px; }
+label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; color: var(--soft); }
+input, select, textarea { font: inherit; font-weight: 400; padding: 12px 14px; border: 1px solid var(--line2); border-radius: 10px; background: var(--bg2); color: var(--text); width: 100%; }
+input::placeholder, textarea::placeholder { color: #6B7586; }
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent-text); outline-offset: 1px; border-color: var(--accent-text); }
+select option { background: var(--bg2); }
+textarea { resize: vertical; }
+.msg { display: none; padding: 16px 20px; border-radius: 12px; font-weight: 500; }
+.msg.show { display: block; }
+.msg.ok { background: var(--neon-dim); border: 1px solid var(--accent-line); color: var(--accent-text); }
+.msg.err { background: rgba(248, 113, 113, .1); border: 1px solid rgba(248, 113, 113, .4); color: #FCA5A5; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; }
+.channel { display: flex; align-items: center; gap: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); text-decoration: none; color: var(--text); transition: border-color .2s; }
+.channel:hover { border-color: var(--accent-line); color: var(--text); }
+.channel small { display: block; color: var(--muted); font-size: 14px; }
+
+footer.site { border-top: 1px solid var(--line); background: var(--bg); }
+.foot { padding: 40px 24px 96px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; font-size: 14px; color: var(--muted); }
+.foot nav { display: flex; flex-wrap: wrap; gap: 18px; }
+.foot nav a { color: var(--soft); text-decoration: none; } .foot nav a:hover { color: var(--accent-text); }
+
+/* páginas */
+.page[hidden] { display: none; }
+[id] { scroll-margin-top: 90px; }
+
+/* revelar ao rolar */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+.reveal.in { opacity: 1; transform: none; }
+.no-js .reveal { opacity: 1; transform: none; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (max-width: 1000px) {
+  .b-7, .b-5, .b-8 { grid-column: span 12; }
+  .b-4 { grid-column: span 6; }
+  .b-tall { grid-row: span 1; }
+  .hero-row { grid-template-columns: minmax(0, 1fr); }
+  .orb { display: none; }
+}
+@media (max-width: 900px) {
+  .nav-links { display: none; }
+  .menu-btn { display: flex; }
+  body.foco .nav-links { display: flex; }
+  .case-detail { grid-template-columns: 1fr; }
+  .case-detail .shot { min-height: 220px; border-right: 0; border-bottom: 1px solid var(--line); }
+  .solution, .split { grid-template-columns: 1fr; gap: 24px; }
+  .sec { padding-block: 64px; }
+  .page-hero { padding-block: 48px 40px; }
+  .form-card { padding: 28px 20px; }
+  .cta { padding: 36px 24px; }
+}
+@media (max-width: 640px) {
+  .b-4 { grid-column: span 12; }
+  .bento { grid-auto-rows: auto; }
+  .hero { padding-block: 40px 64px; }
+  .chat-log { height: 260px; }
+  .wa-float span { display: none; }
+  .wa-float { padding: 14px; }
+  .flow .node { font-size: 11.5px; padding: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+
+/* ===== tema claro: ajustes ===== */
+header.site { background: rgba(247, 250, 255, .86); }
+.card, .b, .stat-card, .price, .project, .case-detail, .chat, .quote { box-shadow: var(--shadow); }
+.chat { box-shadow: 0 24px 60px rgba(11, 21, 48, .12), 0 0 0 1px var(--line); }
+.chat-head { background: var(--bg2); }
+.msg-b.bot { background: var(--bg2); color: var(--soft); }
+.msg-b.user { color: var(--neon-ink); }
+.dot-live { background: #3B82F6; }
+.grid-bg { opacity: .7; }
+.giant .hl { color: var(--text); white-space: nowrap; position: relative; z-index: 0; }
+.giant .hl::after { height: .34em; bottom: .07em; z-index: -1; }
+.cube i { border-color: rgba(37, 99, 235, .5); background: rgba(37, 99, 235, .10); }
+.cube i:nth-child(3), .cube i:nth-child(4) { border-color: rgba(14, 165, 233, .45); background: rgba(14, 165, 233, .05); }
+.bars span { background: #DCE5F3; }
+.bars span:nth-child(odd) { background: #C3D2E8; }
+.bars span.hot { background: var(--neon); box-shadow: inset 0 0 0 1px rgba(37, 99, 235, .4); }
+.mini-chat .a { background: var(--bg2); }
+.flow .node.ai { background: var(--neon-dim); }
+.phone-m, .browser, .dash, .modules span, .flow .node { background: var(--bg2); }
+.status-line { background: var(--surface); }
+.stat-card .num { color: var(--text); }
+.stat-card .num { background: linear-gradient(transparent 62%, var(--neon) 62%, var(--neon) 92%, transparent 92%); align-self: flex-start; padding: 0 4px; }
+.quote { background: var(--surface); }
+.quote blockquote::before { color: var(--accent-text); }
+/* card em destaque fica escuro para contrastar */
+.price.featured { background: #0B1530; border-color: #0B1530; box-shadow: 0 24px 60px rgba(11, 21, 48, .25); color: #F8FAFC; }
+.price.featured h3, .price.featured .val { color: #F8FAFC; }
+.price.featured .for, .price.featured .val small, .price.featured .when, .price.featured .checks li { color: #C7D2E6; }
+.price.featured .when { border-color: #22304F; }
+.price.featured .checks li::before { border-color: var(--neon); }
+/* faixa escura (página de IA) */
+.dark { background: #0B1530; color: #E5E7EB; }
+.dark h2 { color: #F8FAFC; }
+.dark p { color: #C7D2E6; }
+.dark .eyebrow { color: var(--neon); }
+.dark .eyebrow::before { color: #8D9BB5; }
+.code { background: #0B1530; border-color: #0B1530; color: #A9B6CF; }
+/* CTA final em verde-limão */
+.cta .btn { color: var(--neon); }
+.cta .btn:hover { color: var(--neon); }
+.msg.ok { color: #1D4ED8; }
+.msg.err { background: #FEF2F2; border-color: #FECACA; color: #991B1B; }
+input::placeholder, textarea::placeholder { color: #8391AA; }
+select option { background: #FFFFFF; }
+.wa-float { box-shadow: 0 10px 30px rgba(11, 21, 48, .18); }
+.shot { background-color: var(--bg2); }
+.mock { background: var(--surface); }
+.mock .side, .mock .tiles span { background: var(--bg2); }
+.photo { background: var(--bg2); }
+.overlay { background: rgba(11, 21, 48, .35); }
+.cta .btn-ghost, .cta .btn-ghost:hover { color: var(--neon-ink); }
+
+/* ===== tema azul: ajustes ===== */
+.btn:hover { color: #FFFFFF; box-shadow: 0 8px 30px rgba(37, 99, 235, .28); }
+.giant .hl::after { background: #BFDBFE; }
+.stat-card .num { background: linear-gradient(transparent 62%, #BFDBFE 62%, #BFDBFE 92%, transparent 92%); }
+.dark .eyebrow { color: #93C5FD; }
+.price.featured .checks li::before { border-color: #93C5FD; }
+.price.featured .flag { background: #93C5FD; color: #0B1530; }
+.wa-float { background: #2563EB; color: #FFFFFF; }
+.wa-float:hover { color: #FFFFFF; background: #1D4ED8; }
+.btn-wa { background: #2563EB; border-color: #2563EB; color: #FFFFFF; }
+.cta .btn-ghost:hover { background: rgba(255, 255, 255, .12); }
+
+/* ===== logo ===== */
+.logo svg { flex-shrink: 0; }
+
+/* ===== tela de carregamento com a logo ===== */
+#loader { position: fixed; inset: 0; z-index: 100; background: #F7FAFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; transition: opacity .35s ease, visibility .35s ease; }
+#loader.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+#loader .ld-word { font-family: var(--display); font-weight: 700; font-size: 26px; letter-spacing: -.03em; color: var(--text); }
+#loader .ld-word span { color: #2563EB; }
+#loader .ld-bar { width: 132px; height: 3px; border-radius: 9px; background: #DCE5F3; overflow: hidden; }
+#loader .ld-bar i { display: block; width: 40%; height: 100%; border-radius: 9px; background: #2563EB; }
+#loader.run .lg-tile { transform-box: fill-box; transform-origin: center; animation: lgTile .55s cubic-bezier(.2, .9, .3, 1.2) both; }
+#loader.run .lg-n { stroke-dasharray: 72; stroke-dashoffset: 72; animation: lgDraw .7s .3s cubic-bezier(.6, 0, .2, 1) forwards; }
+#loader.run .lg-dot { transform-box: fill-box; transform-origin: center; animation: lgPop .4s .9s cubic-bezier(.2, .9, .3, 1.4) both; }
+#loader.run .ld-word { animation: lgFade .5s .55s ease both; }
+#loader.run .ld-bar i { animation: lgBar 1s ease-in-out infinite; }
+@keyframes lgTile { from { transform: scale(.4) rotate(-12deg); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes lgDraw { to { stroke-dashoffset: 0; } }
+@keyframes lgPop { from { transform: scale(0); } to { transform: scale(1); } }
+@keyframes lgFade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes lgBar { from { transform: translateX(-110%); } to { transform: translateX(260%); } }
+@media (prefers-reduced-motion: reduce) {
+  #loader.run .lg-n { stroke-dashoffset: 0; }
+}
+
+/* ===== logo de linhas finas ===== */
+#loader.run .lg-hex { stroke-dasharray: 130; stroke-dashoffset: 130; animation: lgDraw .8s cubic-bezier(.6, 0, .2, 1) forwards; }
+#loader.run .lg-hex2 { stroke-dasharray: 92; stroke-dashoffset: 92; animation: lgDraw .7s .2s cubic-bezier(.6, 0, .2, 1) forwards; }
+#loader.run .lg-n { stroke-dasharray: 40; stroke-dashoffset: 40; animation: lgDraw .5s .55s cubic-bezier(.6, 0, .2, 1) forwards, lgShow .01s .55s both; }
+@keyframes lgShow { from { opacity: 0; } to { opacity: 1; } }
+#loader.run .lg-dot { transform-box: fill-box; transform-origin: center; animation: lgPop .35s .9s cubic-bezier(.2, .9, .3, 1.4) both; }
+#loader.run .lg-dot:nth-of-type(2) { animation-delay: .98s; }
+#loader.run .lg-dot:nth-of-type(3) { animation-delay: 1.06s; }
+#loader .ld-word { font-weight: 500; }
+#loader .ld-word span { font-weight: 700; }
+
+.logo b { font-weight: 500; letter-spacing: -.02em; }
+.logo span { font-weight: 700; }
+
+/* ===== logo no topo da página inicial ===== */
+.hero-top { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.hero-mark { display: inline-flex; color: var(--text); filter: drop-shadow(0 10px 24px rgba(37, 99, 235, .18)); animation: floaty 6s 2.4s ease-in-out infinite; }
+.hero-mark .lg-hex { stroke-dasharray: 130; stroke-dashoffset: 130; animation: lgDraw 1s 1.3s cubic-bezier(.6, 0, .2, 1) forwards; }
+.hero-mark .lg-hex2 { stroke-dasharray: 92; stroke-dashoffset: 92; animation: lgDraw .9s 1.5s cubic-bezier(.6, 0, .2, 1) forwards; }
+.hero-mark .lg-n { stroke-dasharray: 40; stroke-dashoffset: 40; animation: lgDraw .6s 1.9s cubic-bezier(.6, 0, .2, 1) forwards, lgShow .01s 1.9s both; }
+.hero-mark .lg-dot { transform-box: fill-box; transform-origin: center; animation: lgPop .35s 2.3s cubic-bezier(.2, .9, .3, 1.4) both; }
+.hero-mark .lg-dot:nth-of-type(2) { animation-delay: 2.4s; }
+.hero-mark .lg-dot:nth-of-type(3) { animation-delay: 2.5s; }
+@keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+footer.site .logo { color: var(--text); }
+@media (max-width: 640px) { .hero-mark svg { width: 56px; height: 56px; } }
+</style>
+</head>
+<body>
+<div id="loader" class="run" role="status" aria-label="Carregando">
+  <svg width="88" height="88" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path class="lg-hex" d="M24 3.5 41.8 13.75v20.5L24 44.5 6.2 34.25v-20.5Z" fill="#2563EB" fill-opacity=".06" stroke="#2563EB" stroke-width="2" stroke-linejoin="round"/><path class="lg-hex2" d="M24 9.5 36.6 16.75v14.5L24 38.5 11.4 31.25v-14.5Z" stroke="#2563EB" stroke-opacity=".35" stroke-width="1" stroke-linejoin="round"/><path class="lg-n" d="M14.5 17.5h19M24 17.5v16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle class="lg-dot" cx="14.5" cy="17.5" r="2.6" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8"/><circle class="lg-dot" cx="33.5" cy="17.5" r="2.6" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8"/><circle class="lg-dot" cx="24" cy="33.5" r="2.6" fill="#38BDF8" stroke="#2563EB" stroke-width="1.8"/></svg>
+  <div class="ld-word">TechSystems <span>AI</span></div>
+  <div class="ld-bar"><i></i></div>
+</div>
+<noscript><style>#loader{display:none}</style></noscript>
+
+<header class="site">
+  <nav class="container nav" aria-label="Principal">
+    <a href="#inicio" class="logo"><svg width="34" height="34" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path class="lg-hex" d="M24 3.5 41.8 13.75v20.5L24 44.5 6.2 34.25v-20.5Z" fill="#2563EB" fill-opacity=".06" stroke="#2563EB" stroke-width="2" stroke-linejoin="round"/><path class="lg-hex2" d="M24 9.5 36.6 16.75v14.5L24 38.5 11.4 31.25v-14.5Z" stroke="#2563EB" stroke-opacity=".35" stroke-width="1" stroke-linejoin="round"/><path class="lg-n" d="M14.5 17.5h19M24 17.5v16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle class="lg-dot" cx="14.5" cy="17.5" r="2.6" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8"/><circle class="lg-dot" cx="33.5" cy="17.5" r="2.6" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8"/><circle class="lg-dot" cx="24" cy="33.5" r="2.6" fill="#38BDF8" stroke="#2563EB" stroke-width="1.8"/></svg><b>TechSystems <span>AI</span></b></a>
+    <div class="nav-links">
+      <a data-nav href="#solucoes">Soluções</a>
+      <a data-nav href="#projetos">Projetos</a>
+      <a data-nav href="#ia">IA &amp; Automação</a>
+      <a href="#inicio/precos">Preços</a>
+      <a data-nav href="#sobre">Sobre</a>
+      <a data-nav href="#orcamento" class="btn">Pedir orçamento</a>
+    </div>
+    <button class="menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="drawer" id="menuOpen">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0D0F0A" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </nav>
+</header>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Menu">
+  <div class="drawer-top">
+    <a data-nav href="#inicio" class="logo" style="font-size:20px"><svg width="34" height="34" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path class="lg-hex" d="M24 3.5 41.8 13.75v20.5L24 44.5 6.2 34.25v-20.5Z" fill="#2563EB" fill-opacity=".06" stroke="#2563EB" stroke-width="2" stroke-linejoin="round"/><path class="lg-hex2" d="M24 9.5 36.6 16.75v14.5L24 38.5 11.4 31.25v-14.5Z" stroke="#2563EB" stroke-opacity=".35" stroke-width="1" stroke-linejoin="round"/><path class="lg-n" d="M14.5 17.5h19M24 17.5v16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle class="lg-dot" cx="14.5" cy="17.5" r="2.6" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8"/><circle class="lg-dot" cx="33.5" cy="17.5" r="2.6" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8"/><circle class="lg-dot" cx="24" cy="33.5" r="2.6" fill="#38BDF8" stroke="#2563EB" stroke-width="1.8"/></svg><b>TechSystems <span>AI</span></b></a>
+    <button class="menu-btn" style="display:flex" type="button" aria-label="Fechar menu" id="menuClose">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0D0F0A" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <nav class="drawer-links" aria-label="Páginas">
+    <a data-nav href="#inicio">Início</a>
+    <a data-nav href="#solucoes">Soluções</a>
+      <a data-nav href="#projetos">Projetos</a>
+      <a data-nav href="#ia">IA &amp; Automação</a>
+      <a href="#inicio/precos">Preços</a>
+      <a data-nav href="#sobre">Sobre</a>
+  </nav>
+  <a data-nav href="#orcamento" class="btn">Pedir orçamento</a>
+  <div class="contact">
+    <b style="font-size:13px;color:var(--muted)">Contato direto</b>
+    <a href="https://wa.me/5500000000000">WhatsApp</a>
+    <a href="mailto:seuemail@exemplo.com">E-mail</a>
+  </div>
+  <div style="display:flex;gap:20px;font-weight:600">
+    <a href="https://github.com/SEU-USUARIO">GitHub</a>
+    <a href="https://linkedin.com/in/SEU-USUARIO">LinkedIn</a>
+  </div>
+</aside>
+
+<main>
+<div class="page" data-page="inicio" data-title="TechSystems AI — IAs, sistemas e apps que trabalham por você">
+<section class="hero">
+  <div class="grid-bg" aria-hidden="true"></div>
+  <div class="container">
+    <div class="hero-top">
+      <span class="hero-mark"><svg width="72" height="72" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path class="lg-hex" d="M24 3.5 41.8 13.75v20.5L24 44.5 6.2 34.25v-20.5Z" fill="#2563EB" fill-opacity=".06" stroke="#2563EB" stroke-width="2" stroke-linejoin="round"/><path class="lg-hex2" d="M24 9.5 36.6 16.75v14.5L24 38.5 11.4 31.25v-14.5Z" stroke="#2563EB" stroke-opacity=".35" stroke-width="1" stroke-linejoin="round"/><path class="lg-n" d="M14.5 17.5h19M24 17.5v16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle class="lg-dot" cx="14.5" cy="17.5" r="2.6" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8"/><circle class="lg-dot" cx="33.5" cy="17.5" r="2.6" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8"/><circle class="lg-dot" cx="24" cy="33.5" r="2.6" fill="#38BDF8" stroke="#2563EB" stroke-width="1.8"/></svg></span>
+      <span class="status-line"><span class="dot-live" aria-hidden="true"></span>Agenda aberta para novos projetos</span>
+    </div>
+    <h1 class="giant">Eu construo <span class="hl">IAs</span> que trabalham por você.</h1>
+    <div class="hero-row">
+      <div class="hero-copy">
+        <p class="lead">Agentes de IA, automações no WhatsApp, sistemas e apps sob medida — do primeiro rascunho ao deploy, com quem programa falando direto com você.</p>
+        <div class="actions">
+          <a class="btn" href="#orcamento">Pedir orçamento</a>
+          <a class="btn btn-ghost" href="#inicio/produtos">Ver o que eu construo ↓</a>
+        </div>
+        <div class="proof"><span>Projetos em produção</span><span>Web, mobile e IA</span><span>Suporte após o lançamento</span></div>
+      </div>
+      <div data-tilt="4" style="transition:transform .3s var(--ease)">
+        <div class="chat" data-chat>
+  <div class="chat-head">
+    <span class="dot-live" aria-hidden="true"></span>
+    <div><b>Assistente TechSystems</b><small>demonstração · respostas simuladas</small></div>
+    <span class="pill">IA</span>
+  </div>
+  <div class="chat-log" aria-live="polite" aria-label="Conversa"></div>
+  <div class="chat-quick" aria-label="Perguntas sugeridas"><button type="button">Quanto custa um site?</button><button type="button">Vocês fazem automação no WhatsApp?</button><button type="button">Quanto tempo leva um app?</button><button type="button">Quero um orçamento</button></div>
+  <form class="chat-form">
+    <label class="sr-only" for="chat-in-140718349139200">Sua mensagem</label>
+    <input id="chat-in-140718349139200" type="text" placeholder="Pergunte algo…" autocomplete="off" maxlength="300">
+    <button class="btn btn-sm" type="submit">Enviar</button>
+  </form>
+</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container sec" id="produtos" aria-labelledby="t-prod">
+  <div class="sec-head reveal"><span class="eyebrow">Produtos</span><h2 id="t-prod">O que eu construo</h2></div>
+  <div class="bento">
+    <a class="b b-7 b-tall reveal" href="#ia" data-tilt="3">
+      <span class="tag">agentes_ia</span>
+      <h3>Agentes de IA para atendimento</h3>
+      <p>Respondem clientes com as informações do seu negócio, a qualquer hora, e passam para um humano quando precisa.</p>
+      <div class="visual"><div class="mini-chat" aria-hidden="true">
+        <span class="u">Vocês abrem sábado?</span>
+        <span class="a">Abrimos sim, das 9h às 13h. Quer que eu reserve um horário?</span>
+        <span class="u">Quero, 10h</span>
+        <span class="a">Pronto! Reservado para sábado às 10h ✓ Enviei a confirmação por aqui.</span>
+      </div></div>
+      <span class="go">Conhecer →</span>
+    </a>
+    <a class="b b-5 reveal" href="#ia" data-tilt="3">
+      <span class="tag">automacao_whatsapp</span>
+      <h3>Automação no WhatsApp</h3>
+      <p>Mensagem chega, a IA entende e o pedido cai direto no seu sistema.</p>
+      <div class="visual"><div class="flow" aria-hidden="true">
+        <div class="node wa">WhatsApp<small>mensagem</small></div><div class="wire"></div>
+        <div class="node ai">Agente IA<small>entende</small></div><div class="wire"></div>
+        <div class="node">Sistema<small>pedido</small></div>
+      </div></div>
+    </a>
+    <a class="b b-5 b-violet reveal" href="#solucoes/sistemas" data-tilt="3">
+      <span class="tag">pequenos_negocios</span>
+      <h3>Sistemas para pequenos negócios</h3>
+      <p>Tudo num lugar só, sem planilha espalhada.</p>
+      <div class="visual"><div class="modules" aria-hidden="true"><span>Agenda</span><span>Estoque</span><span>Caixa</span><span>Clientes</span></div></div>
+    </a>
+    <a class="b b-8 reveal" href="#solucoes/sistemas" data-tilt="2">
+      <span class="tag">sistemas_web</span>
+      <h3>Dashboards &amp; sistemas web</h3>
+      <p>Painéis que mostram o que importa: vendas, estoque e operação em tempo real.</p>
+      <div class="visual"><div class="dash" aria-hidden="true">
+        <div class="kpis"><div><small>Vendas</small><b>R$ 48,2k</b> <em>+12%</em></div><div><small>Pedidos</small><b>1.284</b> <em>+8%</em></div><div><small>Ticket</small><b>R$ 37</b> <em>+3%</em></div></div>
+        <div class="bars"><span style="--h:38%"></span><span style="--h:52%"></span><span style="--h:44%"></span><span style="--h:61%"></span><span style="--h:55%"></span><span style="--h:70%"></span><span style="--h:64%"></span><span style="--h:78%"></span><span style="--h:72%"></span><span class="hot" style="--h:92%"></span></div>
+      </div></div>
+    </a>
+    <a class="b b-4 b-violet reveal" href="#solucoes/mobile" data-tilt="3">
+      <span class="tag">mobile</span>
+      <h3>Apps mobile</h3>
+      <p>Android e iOS com uma base de código.</p>
+      <div class="visual"><div class="phone-m" aria-hidden="true"><div class="notch"></div><div class="row"><i class="ok"></i><b></b></div><div class="row"><i></i><b></b></div><div class="row"><i class="ok"></i><b></b></div><div class="row"><i></i><b></b></div></div></div>
+    </a>
+    <a class="b b-5 reveal" href="#solucoes/web" data-tilt="3">
+      <span class="tag">sites</span>
+      <h3>Sites que vendem</h3>
+      <p>Rápidos, bonitos no celular e prontos para o Google e as buscas com IA.</p>
+      <div class="visual"><div class="browser" aria-hidden="true"><div class="bar"><i></i><i></i><i></i><span>seunegocio.com.br</span></div><div class="pg"><b></b><em></em><em style="width:60%"></em><u></u></div></div></div>
+    </a>
+    <a class="b b-7 reveal" href="#orcamento" data-tilt="2" style="justify-content:center">
+      <span class="tag">sob_medida</span>
+      <h3 style="font-size:clamp(26px,3vw,36px)">Tem uma ideia que não está aqui?</h3>
+      <p>Me conta em uma frase. Se dá para resolver com código, dá para construir.</p>
+      <span class="go">Descrever minha ideia →</span>
+    </a>
+  </div>
+</section>
+
+<section class="band" id="cases" aria-labelledby="t-cases">
+  <div class="container sec">
+    <div class="sec-head reveal"><span class="eyebrow">Cases</span><h2 id="t-cases">Prova, não promessa.</h2><p class="lead">Projetos lançados e o resultado que geraram.</p></div>
+    <div class="grid g3"><a class="stat-card reveal" href="#projetos/gestao-estoque">
+  <span class="num">[−X%]</span><span class="what">no tempo de fechamento do mês</span><hr>
+  <span class="seg">Varejo · Sistema web</span><h3>Sistema de gestão & estoque</h3><span class="link-arrow">Ver o case →</span></a><a class="stat-card reveal" href="#projetos/assistente-ia">
+  <span class="num">[X%]</span><span class="what">das dúvidas resolvidas sem atendente</span><hr>
+  <span class="seg">Serviços · IA no atendimento</span><h3>Assistente & fluxo automatizado</h3><span class="link-arrow">Ver o case →</span></a><a class="stat-card reveal" href="#projetos/extracao-docs">
+  <span class="num">[X h]</span><span class="what">de digitação economizadas por semana</span><hr>
+  <span class="seg">Serviços · Automação com IA</span><h3>Extração automática de documentos</h3><span class="link-arrow">Ver o case →</span></a></div>
+    <div class="grid g2">
+      <figure class="quote reveal"><blockquote>[Depoimento real do cliente sobre o resultado do projeto, em uma ou duas frases.]</blockquote><figcaption><i aria-hidden="true"></i><span><b>[Nome do cliente]</b>[Cargo, Empresa]</span></figcaption></figure>
+      <figure class="quote reveal"><blockquote>[Outro depoimento real: o que mudou no dia a dia depois da entrega.]</blockquote><figcaption><i aria-hidden="true"></i><span><b>[Nome do cliente]</b>[Cargo, Empresa]</span></figcaption></figure>
+    </div>
+    <a class="link-arrow reveal" href="#projetos" style="align-self:flex-start">Ver todos os projetos →</a>
+  </div>
+</section>
+
+<section class="container sec" id="precos" aria-labelledby="t-precos">
+  <div class="sec-head reveal"><span class="eyebrow">Preços</span><h2 id="t-precos">Preço claro, sem surpresa.</h2><p class="lead">Valores de referência para você se planejar. A proposta final depende do escopo e chega por escrito antes de começar.</p></div>
+  <div class="prices"><article class="price reveal">
+  
+  <h3>Site / Landing page</h3><p class="for">Para quem precisa vender e ser encontrado no Google.</p>
+  <div class="val">R$ 1.500<small>a partir de · pagamento único</small></div>
+  <ul class="checks"><li>Design exclusivo, nada de template</li><li>Rápido e perfeito no celular</li><li>SEO + estrutura para buscas com IA</li><li>Botão e integração com WhatsApp</li></ul>
+  <p class="when">Prazo: até 7 dias</p>
+  <a class="btn btn-ghost" href="#orcamento?tipo=site">Quero este</a>
+</article><article class="price reveal featured">
+  <span class="flag">Mais procurado</span>
+  <h3>Agente de IA no WhatsApp</h3><p class="for">Para negócios com muito atendimento repetido.</p>
+  <div class="val">R$ 2.500<small>implantação + R$ 450/mês</small></div>
+  <ul class="checks"><li>Treinado com as informações do seu negócio</li><li>Atende no WhatsApp e no site 24h</li><li>Agenda, registra pedidos e chama humano</li><li>Relatório das conversas</li></ul>
+  <p class="when">Prazo: 2 a 3 semanas</p>
+  <a class="btn" href="#orcamento?tipo=ia">Quero este</a>
+</article><article class="price reveal">
+  
+  <h3>Sistema ou app sob medida</h3><p class="for">Para operações que cresceram além da planilha.</p>
+  <div class="val">R$ 10.000<small>a partir de · em etapas</small></div>
+  <ul class="checks"><li>Painel admin com perfis de acesso</li><li>Web, Android e iOS</li><li>Integrações via API</li><li>Treinamento da equipe</li></ul>
+  <p class="when">Prazo: definido no escopo</p>
+  <a class="btn btn-ghost" href="#orcamento?tipo=sistema">Quero este</a>
+</article><article class="price reveal">
+  
+  <h3>Suporte & evolução</h3><p class="for">Para quem já tem um sistema e quer evoluir.</p>
+  <div class="val">R$ 300<small>por mês</small></div>
+  <ul class="checks"><li>Monitoramento e backups</li><li>Correções com prioridade</li><li>Horas para melhorias</li><li>Relatório mensal</li></ul>
+  <p class="when">Contrato mensal</p>
+  <a class="btn btn-ghost" href="#orcamento?tipo=misto">Quero este</a>
+</article></div>
+</section>
+
+<section class="band" aria-labelledby="t-faq-home">
+  <div class="container sec" style="max-width:880px">
+    <div class="sec-head reveal"><span class="eyebrow">FAQ</span><h2 id="t-faq-home">Perguntas frequentes</h2></div>
+    <div style="display:flex;flex-direction:column;gap:12px"><details class="faq"><summary>Como funciona o pagamento?</summary><p>[Ex.: 50% para começar e 50% na entrega; projetos maiores são pagos por etapa.] Tudo fica descrito na proposta.</p></details><details class="faq"><summary>Meu site vai aparecer no Google?</summary><p>Sim. O site é entregue rápido, com SEO técnico e conteúdo estruturado para aparecer bem no Google e em buscas feitas por IA.</p></details><details class="faq"><summary>Preciso pagar mensalidade?</summary><p>Sites e sistemas são pagamento único; hospedagem e o plano de suporte são opcionais. Agentes de IA têm um custo mensal de uso, informado antes de começar.</p></details><details class="faq"><summary>E se eu não souber exatamente o que preciso?</summary><p>Normal! A primeira conversa serve para isso: entender o problema e sugerir a solução mais simples que resolve.</p></details><details class="faq"><summary>Consigo testar antes de lançar?</summary><p>Sim. Você recebe um link de homologação a cada etapa para testar e pedir ajustes antes de ir ao ar.</p></details></div>
+  </div>
+</section>
+
+<section class="container" style="padding-block:96px" id="contato">
+  <div class="cta reveal">
+    <div><h2>Bora construir o seu?</h2><p>Resposta rápida, conversa direta com quem vai programar.</p></div>
+    <div class="actions">
+      <a class="btn" href="https://wa.me/5500000000000" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+      <a class="btn btn-ghost" href="#orcamento">Pedir orçamento</a>
+    </div>
+  </div>
+</section>
+</div>
+
+<div class="page" data-page="solucoes" data-title="Soluções — TechSystems AI" hidden>
+<section class="container page-hero">
+  <nav class="crumbs" aria-label="Você está em"><a href="#inicio">Início</a> / Soluções</nav>
+  <h1>Soluções</h1>
+  <p class="lead">Quatro frentes de trabalho, do sistema interno ao app na mão do cliente. Escolha uma para ver o que está incluído.</p>
+  <nav class="subnav" aria-label="Soluções nesta página"><a href="#solucoes/sistemas">Sistemas web & ERP/CRM</a><a href="#solucoes/web">Sites & aplicações web</a><a href="#solucoes/mobile">Apps mobile</a><a href="#solucoes/ia">Desenvolvimento de IA</a></nav>
+</section>
+
+<section class="band">
+  <div class="container" style="padding:56px 24px">
+  <article class="solution reveal" id="sistemas">
+    <div class="left">
+      <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/></svg></div>
+      <span class="tag">sistema_web</span>
+      <h2 style="font-size:clamp(26px,3vw,32px)">Sistemas web & ERP/CRM</h2>
+      <p>Sistemas sob medida para organizar a operação: vendas, estoque, atendimento, financeiro e processos internos, com acesso pelo navegador.</p>
+      <div class="actions" style="gap:10px">
+        <a class="btn btn-sm" href="#orcamento?tipo=sistema">Pedir orçamento</a>
+        <a class="btn btn-ghost btn-sm" href="#projetos?categoria=sistema">Ver projetos</a>
+        
+      </div>
+    </div>
+    <div class="right">
+      <div class="card reveal"><h3 style="font-size:17px">O que você recebe</h3><ul class="checks"><li>Painel administrativo com perfis de acesso</li><li>Cadastros, relatórios e exportações</li><li>Integrações com outros sistemas via API</li><li>Documentação e treinamento da equipe</li></ul></div>
+      <div class="card reveal"><h3 style="font-size:17px">Ideal para</h3><ul class="checks"><li>Empresas que ainda dependem de planilhas</li><li>Processos com muitas etapas manuais</li><li>Quem precisa unir dados espalhados</li></ul></div>
+      <div class="card reveal" style="grid-column:1/-1"><h3 style="font-size:17px">Tecnologias</h3><div class="chips"><span class="chip">Python</span><span class="chip">Node.js</span><span class="chip">Next.js</span><span class="chip">PostgreSQL</span><span class="chip">Docker</span></div></div>
+    </div>
+  </article>
+  <article class="solution reveal" id="web">
+    <div class="left">
+      <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 14l-2 2 2 2M15 14l2 2-2 2"/></svg></div>
+      <span class="tag">site_webapp</span>
+      <h2 style="font-size:clamp(26px,3vw,32px)">Sites & aplicações web</h2>
+      <p>Sites rápidos e bem posicionados no Google, de landing pages a catálogos e aplicações completas que funcionam em qualquer tela.</p>
+      <div class="actions" style="gap:10px">
+        <a class="btn btn-sm" href="#orcamento?tipo=site">Pedir orçamento</a>
+        <a class="btn btn-ghost btn-sm" href="#projetos?categoria=web">Ver projetos</a>
+        
+      </div>
+    </div>
+    <div class="right">
+      <div class="card reveal"><h3 style="font-size:17px">O que você recebe</h3><ul class="checks"><li>Layout responsivo e acessível</li><li>Otimização para buscadores (SEO)</li><li>Painel para editar conteúdo</li><li>Integração com WhatsApp, e-mail e analytics</li></ul></div>
+      <div class="card reveal"><h3 style="font-size:17px">Ideal para</h3><ul class="checks"><li>Lançamento de produto ou serviço</li><li>Empresas sem site ou com site lento</li><li>Catálogos e portfólios</li></ul></div>
+      <div class="card reveal" style="grid-column:1/-1"><h3 style="font-size:17px">Tecnologias</h3><div class="chips"><span class="chip">Next.js</span><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">CMS headless</span><span class="chip">Vercel</span></div></div>
+    </div>
+  </article>
+  <article class="solution reveal" id="mobile">
+    <div class="left">
+      <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></div>
+      <span class="tag">mobile</span>
+      <h2 style="font-size:clamp(26px,3vw,32px)">Apps mobile</h2>
+      <p>Aplicativos para Android e iOS com uma base de código, pensados para uso diário: rápidos, com notificações e funcionando mesmo com internet instável.</p>
+      <div class="actions" style="gap:10px">
+        <a class="btn btn-sm" href="#orcamento?tipo=mobile">Pedir orçamento</a>
+        <a class="btn btn-ghost btn-sm" href="#projetos?categoria=mobile">Ver projetos</a>
+        
+      </div>
+    </div>
+    <div class="right">
+      <div class="card reveal"><h3 style="font-size:17px">O que você recebe</h3><ul class="checks"><li>App para Android e iOS</li><li>Login, notificações e pagamentos</li><li>Painel de gestão do conteúdo</li><li>Publicação nas lojas</li></ul></div>
+      <div class="card reveal"><h3 style="font-size:17px">Ideal para</h3><ul class="checks"><li>Serviços usados todos os dias</li><li>Equipes em campo</li><li>Produtos digitais e comunidades</li></ul></div>
+      <div class="card reveal" style="grid-column:1/-1"><h3 style="font-size:17px">Tecnologias</h3><div class="chips"><span class="chip">React Native</span><span class="chip">Flutter</span><span class="chip">Firebase</span><span class="chip">Node.js</span></div></div>
+    </div>
+  </article>
+  <article class="solution reveal" id="ia">
+    <div class="left">
+      <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="4" cy="6" r="1.8"/><circle cx="20" cy="6" r="1.8"/><circle cx="4" cy="18" r="1.8"/><circle cx="20" cy="18" r="1.8"/><path d="M5.6 7l4 3M18.4 7l-4 3M5.6 17l4-3M18.4 17l-4-3"/></svg></div>
+      <span class="tag">ia</span>
+      <h2 style="font-size:clamp(26px,3vw,32px)">Desenvolvimento de IA</h2>
+      <p>Soluções com IA ligadas aos dados e sistemas da empresa: assistentes, automações e leitura inteligente de documentos.</p>
+      <div class="actions" style="gap:10px">
+        <a class="btn btn-sm" href="#orcamento?tipo=ia">Pedir orçamento</a>
+        <a class="btn btn-ghost btn-sm" href="#projetos?categoria=ia">Ver projetos</a>
+        <a class="btn btn-ghost btn-sm" href="#ia">Página de IA &amp; Automação</a>
+      </div>
+    </div>
+    <div class="right">
+      <div class="card reveal"><h3 style="font-size:17px">O que você recebe</h3><ul class="checks"><li>Assistente com o contexto do seu negócio</li><li>Automação de tarefas repetitivas</li><li>Extração e classificação de dados</li><li>Integração com LLMs e APIs</li></ul></div>
+      <div class="card reveal"><h3 style="font-size:17px">Ideal para</h3><ul class="checks"><li>Atendimento com muitas perguntas repetidas</li><li>Digitação manual de documentos</li><li>Quem quer usar IA com segurança</li></ul></div>
+      <div class="card reveal" style="grid-column:1/-1"><h3 style="font-size:17px">Tecnologias</h3><div class="chips"><span class="chip">Python</span><span class="chip">APIs de LLM</span><span class="chip">RAG</span><span class="chip">Embeddings</span><span class="chip">Automação</span></div></div>
+    </div>
+  </article>
+  </div>
+</section>
+
+<section class="container sec" aria-labelledby="t-proc">
+  <div class="sec-head"><span class="eyebrow">Como funciona</span><h2 id="t-proc">Um processo transparente</h2></div>
+  <ol class="grid g4 steps"><li class="card reveal"><span class="n">01</span><h3>Descoberta & escopo</h3><p>Entendemos o problema, o público e definimos o que entra na primeira versão.</p></li><li class="card reveal"><span class="n">02</span><h3>Protótipo & arquitetura</h3><p>Telas e arquitetura validadas com você antes de escrever código.</p></li><li class="card reveal"><span class="n">03</span><h3>Desenvolvimento iterativo</h3><p>Entregas em ciclos curtos, com link de homologação para acompanhar.</p></li><li class="card reveal"><span class="n">04</span><h3>Testes, deploy & suporte</h3><p>Publicação, monitoramento e evolução contínua depois do lançamento.</p></li></ol>
+</section>
+
+<section class="container" style="padding-block:24px 88px">
+  <div class="cta">
+    <div><h2>Tem um projeto em mente?</h2><p>Conte sua ideia e receba um retorno com os próximos passos.</p></div>
+    <a class="btn" href="#orcamento">Pedir orçamento</a>
+  </div>
+</section>
+</div>
+
+<div class="page" data-page="projetos" data-title="Projetos — TechSystems AI" hidden>
+<section class="container page-hero">
+  <nav class="crumbs" aria-label="Você está em"><a href="#inicio">Início</a> / Projetos</nav>
+  <h1>Projetos</h1>
+  <p class="lead">Cada case mostra o problema, a solução e o resultado. Use “Arquitetura / Stack” para ver como foi construído por dentro.</p>
+  <div class="filters" data-filters="lista-projetos" role="group" aria-label="Filtrar por categoria"><button type="button" data-cat="todos" aria-pressed="true">Todos</button><button type="button" data-cat="sistema" aria-pressed="false">Sistemas</button><button type="button" data-cat="web" aria-pressed="false">Sites & Web</button><button type="button" data-cat="mobile" aria-pressed="false">Mobile</button><button type="button" data-cat="ia" aria-pressed="false">IA</button></div>
+</section>
+
+<section class="container" style="display:flex;flex-direction:column;gap:28px;padding-bottom:40px" id="lista-projetos" aria-label="Lista de projetos">
+<article class="case-detail reveal" id="gestao-estoque" data-cat="sistema web">
+  <div class="shot c1"><div class="mock" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="body"><div class="side"></div><div class="main"><b class="w1"></b><b class="w2"></b><b class="w3"></b><div class="tiles"><span></span><span></span><span></span></div></div></div></div></div>
+  <div class="info">
+    <div class="top" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><span class="mono" style="font-size:12px;color:var(--muted)">Varejo · Sistema web</span><span class="status">Lançado · [ANO]</span></div>
+    <h3 style="font-size:26px">Sistema de gestão &amp; estoque</h3>
+    <div class="view-toggle" role="group" aria-label="Modo de visualização">
+      <button type="button" aria-pressed="true" data-view="biz">Visão de negócio</button>
+      <button type="button" aria-pressed="false" data-view="arch">Arquitetura / Stack</button>
+    </div>
+    <div class="pane" data-view="biz">
+      <dl>
+        <div><dt>Problema</dt><dd>Controle de estoque feito em planilhas, com divergências entre loja e depósito e muito retrabalho no fechamento.</dd></div>
+        <div><dt>Solução</dt><dd>Sistema web com cadastro de produtos, entradas e saídas, alertas de estoque mínimo e relatórios de vendas por período.</dd></div>
+        <div><dt>Resultado</dt><dd>[SEU RESULTADO — ex.: tempo de fechamento caiu de X para Y]</dd></div>
+      </dl>
+    </div>
+    <div class="pane" data-view="arch" hidden>
+      <dl>
+        <div><dt>Arquitetura</dt><dd>API REST em Python, banco PostgreSQL com histórico de movimentações, painel web responsivo e deploy em container com backup diário.</dd></div>
+        <div><dt>Stack</dt><dd><div class="chips"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">PostgreSQL</span><span class="chip">React</span><span class="chip">Docker</span></div></dd></div>
+      </dl>
+    </div>
+    <div class="actions" style="margin-top:auto">
+      
+      <a class="btn btn-ghost btn-sm" href="#orcamento">Quero algo parecido</a>
+    </div>
+  </div>
+</article>
+<article class="case-detail reveal" id="assistente-ia" data-cat="ia mobile">
+  <div class="shot c2"><div class="mock phone" aria-hidden="true"><div class="bar"><i></i><i></i></div><div class="body"><div class="main"><b class="w1"></b><b class="w2"></b><b class="w3"></b><div class="tiles"><span></span><span></span><span></span></div><b class="w2"></b><b class="w3"></b></div></div></div></div>
+  <div class="info">
+    <div class="top" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><span class="mono" style="font-size:12px;color:var(--muted)">Serviços · Mobile + IA</span><span class="status">Lançado · [ANO]</span></div>
+    <h3 style="font-size:26px">Assistente &amp; fluxo automatizado</h3>
+    <div class="view-toggle" role="group" aria-label="Modo de visualização">
+      <button type="button" aria-pressed="true" data-view="biz">Visão de negócio</button>
+      <button type="button" aria-pressed="false" data-view="arch">Arquitetura / Stack</button>
+    </div>
+    <div class="pane" data-view="biz">
+      <dl>
+        <div><dt>Problema</dt><dd>Equipe gastando horas respondendo às mesmas perguntas e repassando pedidos manualmente.</dd></div>
+        <div><dt>Solução</dt><dd>Assistente com IA treinado nas informações da empresa, integrado ao app e ao sistema interno para registrar pedidos.</dd></div>
+        <div><dt>Resultado</dt><dd>[SEU RESULTADO — ex.: X% das dúvidas resolvidas sem atendente]</dd></div>
+      </dl>
+    </div>
+    <div class="pane" data-view="arch" hidden>
+      <dl>
+        <div><dt>Arquitetura</dt><dd>App multiplataforma, API em Node.js, busca semântica nos documentos da empresa (RAG) e integração com LLM via API; fila de automações para criar pedidos.</dd></div>
+        <div><dt>Stack</dt><dd><div class="chips"><span class="chip">React Native</span><span class="chip">Node.js</span><span class="chip">LLM API</span><span class="chip">RAG</span><span class="chip">PostgreSQL</span></div></dd></div>
+      </dl>
+    </div>
+    <div class="actions" style="margin-top:auto">
+      
+      <a class="btn btn-ghost btn-sm" href="#orcamento">Quero algo parecido</a>
+    </div>
+  </div>
+</article>
+<article class="case-detail reveal" id="erp-comercial" data-cat="sistema">
+  <div class="shot c3"><div class="mock" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="body"><div class="side"></div><div class="main"><b class="w1"></b><b class="w2"></b><b class="w3"></b><div class="tiles"><span></span><span></span><span></span></div></div></div></div></div>
+  <div class="info">
+    <div class="top" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><span class="mono" style="font-size:12px;color:var(--muted)">Comércio · ERP</span><span class="status">Lançado · [ANO]</span></div>
+    <h3 style="font-size:26px">ERP Comercial Leve</h3>
+    <div class="view-toggle" role="group" aria-label="Modo de visualização">
+      <button type="button" aria-pressed="true" data-view="biz">Visão de negócio</button>
+      <button type="button" aria-pressed="false" data-view="arch">Arquitetura / Stack</button>
+    </div>
+    <div class="pane" data-view="biz">
+      <dl>
+        <div><dt>Problema</dt><dd>[PROBLEMA DO CLIENTE]</dd></div>
+        <div><dt>Solução</dt><dd>Módulos de vendas, clientes, contas a receber e permissões por perfil de usuário.</dd></div>
+        <div><dt>Resultado</dt><dd>[SEU RESULTADO]</dd></div>
+      </dl>
+    </div>
+    <div class="pane" data-view="arch" hidden>
+      <dl>
+        <div><dt>Arquitetura</dt><dd>Next.js com rotas de API, PostgreSQL, autenticação por perfis e relatórios exportáveis.</dd></div>
+        <div><dt>Stack</dt><dd><div class="chips"><span class="chip">Next.js</span><span class="chip">TypeScript</span><span class="chip">PostgreSQL</span></div></dd></div>
+      </dl>
+    </div>
+    <div class="actions" style="margin-top:auto">
+      
+      <a class="btn btn-ghost btn-sm" href="#orcamento">Quero algo parecido</a>
+    </div>
+  </div>
+</article>
+<article class="case-detail reveal" id="app-rotina" data-cat="mobile">
+  <div class="shot c4"><div class="mock phone" aria-hidden="true"><div class="bar"><i></i><i></i></div><div class="body"><div class="main"><b class="w1"></b><b class="w2"></b><b class="w3"></b><div class="tiles"><span></span><span></span><span></span></div><b class="w2"></b><b class="w3"></b></div></div></div></div>
+  <div class="info">
+    <div class="top" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><span class="mono" style="font-size:12px;color:var(--muted)">Saúde &amp; bem-estar · App</span><span class="status">Lançado · [ANO]</span></div>
+    <h3 style="font-size:26px">App de Rotina &amp; Metas</h3>
+    <div class="view-toggle" role="group" aria-label="Modo de visualização">
+      <button type="button" aria-pressed="true" data-view="biz">Visão de negócio</button>
+      <button type="button" aria-pressed="false" data-view="arch">Arquitetura / Stack</button>
+    </div>
+    <div class="pane" data-view="biz">
+      <dl>
+        <div><dt>Problema</dt><dd>[PROBLEMA DO CLIENTE]</dd></div>
+        <div><dt>Solução</dt><dd>App com metas diárias, lembretes, histórico de progresso e sincronização entre aparelhos.</dd></div>
+        <div><dt>Resultado</dt><dd>[SEU RESULTADO]</dd></div>
+      </dl>
+    </div>
+    <div class="pane" data-view="arch" hidden>
+      <dl>
+        <div><dt>Arquitetura</dt><dd>App em Flutter, backend com autenticação e banco em nuvem, notificações push agendadas.</dd></div>
+        <div><dt>Stack</dt><dd><div class="chips"><span class="chip">Flutter</span><span class="chip">Firebase</span><span class="chip">Push notifications</span></div></dd></div>
+      </dl>
+    </div>
+    <div class="actions" style="margin-top:auto">
+      
+      <a class="btn btn-ghost btn-sm" href="#orcamento">Quero algo parecido</a>
+    </div>
+  </div>
+</article>
+<article class="case-detail reveal" id="site-catalogo" data-cat="web">
+  <div class="shot c5"><div class="mock" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="body"><div class="side"></div><div class="main"><b class="w1"></b><b class="w2"></b><b class="w3"></b><div class="tiles"><span></span><span></span><span></span></div></div></div></div></div>
+  <div class="info">
+    <div class="top" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><span class="mono" style="font-size:12px;color:var(--muted)">Varejo · Site</span><span class="status">Lançado · [ANO]</span></div>
+    <h3 style="font-size:26px">Site institucional + catálogo</h3>
+    <div class="view-toggle" role="group" aria-label="Modo de visualização">
+      <button type="button" aria-pressed="true" data-view="biz">Visão de negócio</button>
+      <button type="button" aria-pressed="false" data-view="arch">Arquitetura / Stack</button>
+    </div>
+    <div class="pane" data-view="biz">
+      <dl>
+        <div><dt>Problema</dt><dd>[PROBLEMA DO CLIENTE]</dd></div>
+        <div><dt>Solução</dt><dd>Site institucional com catálogo filtrável, páginas otimizadas para busca e botão de pedido pelo WhatsApp.</dd></div>
+        <div><dt>Resultado</dt><dd>[SEU RESULTADO]</dd></div>
+      </dl>
+    </div>
+    <div class="pane" data-view="arch" hidden>
+      <dl>
+        <div><dt>Arquitetura</dt><dd>Next.js com geração estática, CMS para o cliente editar produtos e hospedagem com CDN.</dd></div>
+        <div><dt>Stack</dt><dd><div class="chips"><span class="chip">Next.js</span><span class="chip">CMS headless</span><span class="chip">SEO</span></div></dd></div>
+      </dl>
+    </div>
+    <div class="actions" style="margin-top:auto">
+      
+      <a class="btn btn-ghost btn-sm" href="#orcamento">Quero algo parecido</a>
+    </div>
+  </div>
+</article>
+<article class="case-detail reveal" id="extracao-docs" data-cat="ia sistema">
+  <div class="shot c1"><div class="mock" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="body"><div class="side"></div><div class="main"><b class="w1"></b><b class="w2"></b><b class="w3"></b><div class="tiles"><span></span><span></span><span></span></div></div></div></div></div>
+  <div class="info">
+    <div class="top" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><span class="mono" style="font-size:12px;color:var(--muted)">Serviços · Automação com IA</span><span class="status">Lançado · [ANO]</span></div>
+    <h3 style="font-size:26px">Extração automática de documentos</h3>
+    <div class="view-toggle" role="group" aria-label="Modo de visualização">
+      <button type="button" aria-pressed="true" data-view="biz">Visão de negócio</button>
+      <button type="button" aria-pressed="false" data-view="arch">Arquitetura / Stack</button>
+    </div>
+    <div class="pane" data-view="biz">
+      <dl>
+        <div><dt>Problema</dt><dd>Digitação manual de dados de PDFs e notas fiscais, lenta e sujeita a erro.</dd></div>
+        <div><dt>Solução</dt><dd>Fluxo que recebe os arquivos, extrai e classifica os dados com IA e envia para revisão antes de gravar.</dd></div>
+        <div><dt>Resultado</dt><dd>[SEU RESULTADO]</dd></div>
+      </dl>
+    </div>
+    <div class="pane" data-view="arch" hidden>
+      <dl>
+        <div><dt>Arquitetura</dt><dd>Worker em Python, OCR + LLM para extração estruturada, validação por regras e painel de revisão humana.</dd></div>
+        <div><dt>Stack</dt><dd><div class="chips"><span class="chip">Python</span><span class="chip">OCR</span><span class="chip">LLM API</span><span class="chip">PostgreSQL</span></div></dd></div>
+      </dl>
+    </div>
+    <div class="actions" style="margin-top:auto">
+      
+      <a class="btn btn-ghost btn-sm" href="#orcamento">Quero algo parecido</a>
+    </div>
+  </div>
+</article>
+  <p id="lista-projetos-vazio" class="muted" hidden>Nenhum projeto nesta categoria ainda.</p>
+</section>
+
+<section class="container" style="padding-block:24px 88px">
+  <div class="cta">
+    <div><h2>Quer um projeto como esses?</h2><p>Conte sua ideia e receba um retorno com os próximos passos.</p></div>
+    <a class="btn" href="#orcamento">Pedir orçamento</a>
+  </div>
+</section>
+</div>
+
+<div class="page" data-page="ia" data-title="IA &amp; Automação — TechSystems AI" hidden>
+<section class="container page-hero">
+  <nav class="crumbs" aria-label="Você está em"><a href="#inicio">Início</a> / IA &amp; Automação</nav>
+  <span class="badge">IA aplicada ao negócio</span>
+  <h1>IA &amp; Automação que entendem o contexto do seu negócio</h1>
+  <p class="lead">Nada de IA genérica: assistentes e automações conectados aos seus dados e sistemas, com foco em economizar tempo e reduzir erros.</p>
+  <div class="actions"><a class="btn" href="#orcamento?tipo=ia">Conversar sobre IA</a><a class="btn btn-ghost" href="#ia/casos">Ver projetos com IA</a></div>
+</section>
+
+
+<section class="container" style="padding-bottom:72px">
+  <div class="hero-row" style="align-items:center">
+    <div class="hero-copy">
+      <span class="eyebrow">Teste agora</span>
+      <h2>Converse com uma demo.</h2>
+      <p class="lead">É assim que um assistente atende seus clientes. A versão real é treinada com os dados do seu negócio e ligada ao seu sistema.</p>
+      <a class="btn" href="#orcamento?tipo=ia" style="align-self:flex-start">Quero um agente assim</a>
+    </div>
+    <div class="chat" data-chat>
+  <div class="chat-head">
+    <span class="dot-live" aria-hidden="true"></span>
+    <div><b>Assistente TechSystems</b><small>demonstração · respostas simuladas</small></div>
+    <span class="pill">IA</span>
+  </div>
+  <div class="chat-log" aria-live="polite" aria-label="Conversa"></div>
+  <div class="chat-quick" aria-label="Perguntas sugeridas"><button type="button">Vocês fazem automação no WhatsApp?</button><button type="button">Quanto custa?</button><button type="button">Como funciona um agente de IA?</button></div>
+  <form class="chat-form">
+    <label class="sr-only" for="chat-in-140718349139200">Sua mensagem</label>
+    <input id="chat-in-140718349139200" type="text" placeholder="Pergunte algo…" autocomplete="off" maxlength="300">
+    <button class="btn btn-sm" type="submit">Enviar</button>
+  </form>
+</div>
+  </div>
+</section>
+<section class="band" aria-labelledby="t-usos">
+  <div class="container sec">
+    <div class="sec-head"><span class="eyebrow">O que a IA pode fazer</span><h2 id="t-usos">Onde a IA gera resultado</h2></div>
+    <div class="grid g4"><article class="card reveal"><div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="4" cy="6" r="1.8"/><circle cx="20" cy="6" r="1.8"/><circle cx="4" cy="18" r="1.8"/><circle cx="20" cy="18" r="1.8"/><path d="M5.6 7l4 3M18.4 7l-4 3M5.6 17l4-3M18.4 17l-4-3"/></svg></div><h3>Assistentes e chatbots</h3><p>Respondem clientes e equipe usando as informações da sua empresa, 24 horas por dia.</p><p class="mono" style="font-size:13px;color:var(--soft)">Ex.: tirar dúvidas, agendar, abrir chamados.</p></article><article class="card reveal"><div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="4" cy="6" r="1.8"/><circle cx="20" cy="6" r="1.8"/><circle cx="4" cy="18" r="1.8"/><circle cx="20" cy="18" r="1.8"/><path d="M5.6 7l4 3M18.4 7l-4 3M5.6 17l4-3M18.4 17l-4-3"/></svg></div><h3>Automação de processos</h3><p>Tarefas repetitivas passam a rodar sozinhas, com regras claras e revisão quando necessário.</p><p class="mono" style="font-size:13px;color:var(--soft)">Ex.: triagem de e-mails, follow-ups, relatórios.</p></article><article class="card reveal"><div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="4" cy="6" r="1.8"/><circle cx="20" cy="6" r="1.8"/><circle cx="4" cy="18" r="1.8"/><circle cx="20" cy="18" r="1.8"/><path d="M5.6 7l4 3M18.4 7l-4 3M5.6 17l4-3M18.4 17l-4-3"/></svg></div><h3>Extração e classificação de dados</h3><p>A IA lê PDFs, notas, contratos e formulários e transforma em dados organizados.</p><p class="mono" style="font-size:13px;color:var(--soft)">Ex.: notas fiscais, currículos, contratos.</p></article><article class="card reveal"><div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="4" cy="6" r="1.8"/><circle cx="20" cy="6" r="1.8"/><circle cx="4" cy="18" r="1.8"/><circle cx="20" cy="18" r="1.8"/><path d="M5.6 7l4 3M18.4 7l-4 3M5.6 17l4-3M18.4 17l-4-3"/></svg></div><h3>Integração com LLMs e APIs</h3><p>Modelos de linguagem conectados aos seus sistemas, com controle de custo e segurança.</p><p class="mono" style="font-size:13px;color:var(--soft)">Ex.: busca inteligente, resumos, recomendações.</p></article></div>
+  </div>
+</section>
+
+<section class="dark" aria-labelledby="t-como">
+  <div class="container sec">
+    <div style="display:flex;flex-wrap:wrap;gap:40px;align-items:center">
+      <div style="flex:1 1 400px;display:flex;flex-direction:column;gap:14px">
+        <span class="eyebrow">Como funciona</span>
+        <h2 id="t-como">Sua IA consulta os seus dados</h2>
+        <p style="font-size:17px;line-height:1.6">A pergunta chega pelo app, site ou WhatsApp; a IA busca a resposta nos seus sistemas e devolve em segundos, sem expor dados de outros clientes.</p>
+      </div>
+      <div class="code" style="flex:1 1 380px">
+        <div><span style="color:#C084FC">POST</span> <span style="color:#F8FAFC">/api/assistente</span></div>
+        <div>{ <span style="color:#67E8F9">"pergunta"</span>: "Qual o estoque do item 42?" }</div>
+        <div><span style="color:#4ADE80">200 OK</span> · <span style="color:#94A3B8">// resposta com dados do seu ERP</span></div>
+      </div>
+    </div>
+    <ol class="grid g4 steps"><li style="display:flex;flex-direction:column;gap:8px;padding-top:18px;border-top:2px solid #1E293B"><span class="mono" style="color:#67E8F9">01</span><h3 style="color:#F8FAFC">Mapear</h3><p style="font-size:15px">Escolhemos um processo com ganho claro e definimos como medir o resultado.</p></li><li style="display:flex;flex-direction:column;gap:8px;padding-top:18px;border-top:2px solid #1E293B"><span class="mono" style="color:#67E8F9">02</span><h3 style="color:#F8FAFC">Conectar os dados</h3><p style="font-size:15px">Ligamos documentos, planilhas e sistemas que a IA precisa consultar.</p></li><li style="display:flex;flex-direction:column;gap:8px;padding-top:18px;border-top:2px solid #1E293B"><span class="mono" style="color:#67E8F9">03</span><h3 style="color:#F8FAFC">Construir e testar</h3><p style="font-size:15px">Protótipo com casos reais, ajustes de respostas e limites de segurança.</p></li><li style="display:flex;flex-direction:column;gap:8px;padding-top:18px;border-top:2px solid #1E293B"><span class="mono" style="color:#67E8F9">04</span><h3 style="color:#F8FAFC">Colocar em produção</h3><p style="font-size:15px">Integração ao dia a dia da equipe, com monitoramento e melhorias.</p></li></ol>
+  </div>
+</section>
+
+<section class="container sec" id="casos" aria-labelledby="t-casos">
+  <div class="sec-head"><span class="eyebrow">Projetos</span><h2 id="t-casos">IA já em produção</h2></div>
+  <div class="grid g2"><article class="project reveal" data-cat="ia mobile">
+  <div class="shot c2"><div class="mock phone" aria-hidden="true"><div class="bar"><i></i><i></i></div><div class="body"><div class="main"><b class="w1"></b><b class="w2"></b><b class="w3"></b><div class="tiles"><span></span><span></span><span></span></div><b class="w2"></b><b class="w3"></b></div></div></div></div>
+  <div class="info">
+    <div class="top"><span class="seg">Serviços · Mobile + IA</span><span class="status">Lançado · [ANO]</span></div>
+    <h3>Assistente &amp; fluxo automatizado</h3>
+    <p>Assistente com IA que responde clientes e abre solicitações direto no sistema.</p>
+    <div class="chips"><span class="chip">React Native</span><span class="chip">Node.js</span><span class="chip">LLM API</span><span class="chip">RAG</span><span class="chip">PostgreSQL</span></div>
+    <div class="links">
+      <a class="link-arrow" href="#projetos/assistente-ia">Ver o case →</a>
+      
+    </div>
+  </div>
+</article><article class="project reveal" data-cat="ia sistema">
+  <div class="shot c1"><div class="mock" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="body"><div class="side"></div><div class="main"><b class="w1"></b><b class="w2"></b><b class="w3"></b><div class="tiles"><span></span><span></span><span></span></div></div></div></div></div>
+  <div class="info">
+    <div class="top"><span class="seg">Serviços · Automação com IA</span><span class="status">Lançado · [ANO]</span></div>
+    <h3>Extração automática de documentos</h3>
+    <p>IA que lê notas e contratos e preenche o sistema automaticamente.</p>
+    <div class="chips"><span class="chip">Python</span><span class="chip">OCR</span><span class="chip">LLM API</span><span class="chip">PostgreSQL</span></div>
+    <div class="links">
+      <a class="link-arrow" href="#projetos/extracao-docs">Ver o case →</a>
+      
+    </div>
+  </div>
+</article></div>
+</section>
+
+<section class="band" aria-labelledby="t-faq-ia">
+  <div class="container sec" style="max-width:860px">
+    <h2 id="t-faq-ia" style="font-size:32px">Dúvidas sobre IA</h2>
+    <div style="display:flex;flex-direction:column;gap:12px"><details class="faq"><summary>Meus dados ficam seguros?</summary><p>Os dados ficam nos seus sistemas e só são enviados ao modelo o necessário para cada resposta, com controle de acesso por usuário.</p></details><details class="faq"><summary>Preciso ter muitos dados para começar?</summary><p>Não. Normalmente começamos com documentos e informações que você já tem, como manuais, FAQs e planilhas.</p></details><details class="faq"><summary>Quanto custa manter uma IA rodando?</summary><p>Depende do volume de uso. Na proposta você recebe uma estimativa do custo mensal das APIs e formas de controlá-lo.</p></details><details class="faq"><summary>A IA pode errar?</summary><p>Pode. Por isso definimos limites, testamos com casos reais e, em tarefas sensíveis, mantemos uma etapa de revisão humana.</p></details></div>
+  </div>
+</section>
+
+<section class="container" style="padding-block:24px 88px">
+  <div class="cta">
+    <div><h2>Quer usar IA no seu negócio?</h2><p>Conte qual processo toma mais tempo da sua equipe.</p></div>
+    <a class="btn" href="#orcamento?tipo=ia">Pedir orçamento</a>
+  </div>
+</section>
+</div>
+
+<div class="page" data-page="sobre" data-title="Sobre — TechSystems AI" hidden>
+<section class="container page-hero">
+  <nav class="crumbs" aria-label="Você está em"><a href="#inicio">Início</a> / Sobre</nav>
+  <div style="display:flex;flex-wrap:wrap;gap:48px;align-items:center">
+    <!-- Troque pela sua foto: <img class="photo" src="img/foto.jpg" alt="Foto de [SEU NOME]"> -->
+    <div class="photo">Sua foto</div>
+    <div style="flex:1 1 420px;display:flex;flex-direction:column;gap:16px">
+      <span class="eyebrow">Sobre</span>
+      <h1 style="font-size:clamp(32px,4.5vw,48px)">[SEU NOME], engenheiro de software</h1>
+      <p class="lead">[Escreva aqui sua trajetória: formação, onde já atuou e o tipo de problema que você gosta de resolver.]</p>
+      <div class="actions">
+        <a class="btn" href="#orcamento">Vamos conversar</a>
+        <a class="btn btn-ghost" href="https://github.com/SEU-USUARIO">GitHub</a>
+        <a class="btn btn-ghost" href="https://linkedin.com/in/SEU-USUARIO">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="t-valores">
+  <div class="container sec">
+    <div class="sec-head"><span class="eyebrow">Como eu trabalho</span><h2 id="t-valores">O que você pode esperar</h2></div>
+    <div class="grid g4"><div class="card soft"><h3>Código que dura</h3><p>Arquitetura limpa, testes e documentação para o projeto crescer sem virar um problema.</p></div><div class="card soft"><h3>Comunicação clara</h3><p>Você acompanha cada etapa por links de homologação, sem jargão técnico.</p></div><div class="card soft"><h3>Foco no resultado</h3><p>Cada funcionalidade existe para resolver um problema real do negócio.</p></div><div class="card soft"><h3>Suporte depois do lançamento</h3><p>Monitoramento, correções e evolução contínua do que foi entregue.</p></div></div>
+  </div>
+</section>
+
+<section class="container sec" aria-labelledby="t-proc2">
+  <div class="sec-head"><span class="eyebrow">Processo</span><h2 id="t-proc2">Do conceito ao deploy</h2></div>
+  <ol class="grid g4 steps"><li class="card reveal"><span class="n">01</span><h3>Descoberta & escopo</h3><p>Entendemos o problema, o público e definimos o que entra na primeira versão.</p></li><li class="card reveal"><span class="n">02</span><h3>Protótipo & arquitetura</h3><p>Telas e arquitetura validadas com você antes de escrever código.</p></li><li class="card reveal"><span class="n">03</span><h3>Desenvolvimento iterativo</h3><p>Entregas em ciclos curtos, com link de homologação para acompanhar.</p></li><li class="card reveal"><span class="n">04</span><h3>Testes, deploy & suporte</h3><p>Publicação, monitoramento e evolução contínua depois do lançamento.</p></li></ol>
+</section>
+
+<section class="band" aria-labelledby="t-stack">
+  <div class="container sec">
+    <div class="sec-head"><span class="eyebrow">Stack</span><h2 id="t-stack">Tecnologias que uso</h2></div>
+    <div class="grid g3"><div style="display:flex;flex-direction:column;gap:10px"><b style="font-size:14px;color:var(--soft)">Linguagens</b><div class="chips"><span class="chip">TypeScript</span><span class="chip">Python</span><span class="chip">SQL</span></div></div><div style="display:flex;flex-direction:column;gap:10px"><b style="font-size:14px;color:var(--soft)">Frameworks</b><div class="chips"><span class="chip">React</span><span class="chip">Next.js</span><span class="chip">Node.js</span><span class="chip">React Native</span><span class="chip">Flutter</span></div></div><div style="display:flex;flex-direction:column;gap:10px"><b style="font-size:14px;color:var(--soft)">Bancos de dados</b><div class="chips"><span class="chip">PostgreSQL</span><span class="chip">MySQL</span><span class="chip">Redis</span></div></div><div style="display:flex;flex-direction:column;gap:10px"><b style="font-size:14px;color:var(--soft)">Nuvem & DevOps</b><div class="chips"><span class="chip">Docker</span><span class="chip">AWS</span><span class="chip">Vercel</span><span class="chip">GitHub Actions</span></div></div><div style="display:flex;flex-direction:column;gap:10px"><b style="font-size:14px;color:var(--soft)">IA</b><div class="chips"><span class="chip">APIs de LLM</span><span class="chip">RAG</span><span class="chip">Embeddings</span><span class="chip">Automação</span></div></div></div>
+  </div>
+</section>
+
+<section class="container" style="padding-block:24px 88px">
+  <div class="cta">
+    <div><h2>Tem um projeto em mente?</h2><p>Conte sua ideia e receba um retorno com os próximos passos.</p></div>
+    <a class="btn" href="#orcamento">Pedir orçamento</a>
+  </div>
+</section>
+</div>
+
+<div class="page" data-page="orcamento" data-title="Pedir orçamento — TechSystems AI" hidden>
+<section class="container page-hero" style="padding-bottom:32px">
+  <nav class="crumbs" aria-label="Você está em"><a href="#inicio">Início</a> / Orçamento</nav>
+  <h1>Vamos tirar seu projeto do papel?</h1>
+  <p class="lead">Descreva sua ideia em poucos campos. Você recebe um retorno com perguntas, prazo estimado e os próximos passos.</p>
+</section>
+
+<section class="container split" style="padding-bottom:72px">
+  <!-- Os pedidos vão para o painel (/admin/leads) pela API do próprio projeto -->
+  <form class="form-card" id="leadForm" action="/api/leads" method="POST" >
+    <p class="msg ok" id="ok" role="status">Recebido! Em breve você terá retorno.</p>
+    <p class="msg err" id="erro" role="alert">Não foi possível enviar agora. Tente de novo ou fale pelo WhatsApp.</p>
+    <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px">
+      <label>Nome<input type="text" name="nome" placeholder="Seu nome" autocomplete="name" required></label>
+      <label>WhatsApp ou e-mail<input type="text" name="contato" placeholder="(00) 00000-0000" required></label>
+      <label>Empresa (opcional)<input type="text" name="empresa" autocomplete="organization"></label>
+      <label>Tipo de projeto
+        <select name="tipo_projeto">
+          <option value="sistema">Sistema</option><option value="site">Site / Web app</option><option value="mobile">App mobile</option><option value="ia">IA</option><option value="misto">Misto / ainda não sei</option>
+        </select>
+      </label>
+      <label>Faixa de orçamento
+        <select name="faixa_orcamento"><option>Até R$ 5 mil</option><option>R$ 5 mil – R$ 15 mil</option><option>Acima de R$ 15 mil</option><option selected>A definir</option></select>
+      </label>
+      <label>Prazo desejado
+        <select name="prazo_desejado"><option>Até 1 mês</option><option>1 a 3 meses</option><option>Mais de 3 meses</option><option selected>Flexível</option></select>
+      </label>
+    </div>
+    <label>Resumo do que você precisa<textarea name="descricao" rows="5" placeholder="Conte o problema, quem vai usar e o que seria um bom resultado" required></textarea></label>
+    <button type="submit" class="btn" style="align-self:flex-start">Enviar pedido</button>
+  </form>
+
+  <aside style="display:flex;flex-direction:column;gap:14px">
+    <h2 style="font-size:20px">Prefere falar direto?</h2>
+    <a class="channel" href="https://wa.me/5500000000000"><span class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></span><span><strong>WhatsApp</strong><small>[SEU WHATSAPP]</small></span></a>
+    <a class="channel" href="mailto:seuemail@exemplo.com"><span class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 14l-2 2 2 2M15 14l2 2-2 2"/></svg></span><span><strong>E-mail</strong><small>[SEU E-MAIL]</small></span></a>
+    <a class="channel" href="https://linkedin.com/in/SEU-USUARIO"><span class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="4" cy="6" r="1.8"/><circle cx="20" cy="6" r="1.8"/><circle cx="4" cy="18" r="1.8"/><circle cx="20" cy="18" r="1.8"/><path d="M5.6 7l4 3M18.4 7l-4 3M5.6 17l4-3M18.4 17l-4-3"/></svg></span><span><strong>LinkedIn</strong><small>Mensagem direta</small></span></a>
+    <div class="card soft" style="margin-top:8px">
+      <h3 style="font-size:17px">O que acontece depois</h3>
+      <ul class="checks"><li>Leio seu pedido e respondo em até [X horas úteis]</li><li>Conversa rápida para entender o escopo</li><li>Proposta com prazo, valor e etapas</li></ul>
+    </div>
+  </aside>
+</section>
+
+<section class="band" aria-labelledby="t-faq">
+  <div class="container sec" style="max-width:860px">
+    <h2 id="t-faq" style="font-size:32px">Perguntas frequentes</h2>
+    <div style="display:flex;flex-direction:column;gap:12px"><details class="faq"><summary>Quanto tempo leva um projeto?</summary><p>Depende do escopo. Um site costuma levar [X semanas]; sistemas e apps são planejados em etapas com prazos definidos na proposta.</p></details><details class="faq"><summary>Como funciona a contratação?</summary><p>Por escopo fechado (valor por projeto) ou por horas/mês para evolução contínua.</p></details><details class="faq"><summary>Vocês dão suporte depois da entrega?</summary><p>Sim. Há um período de garantia e planos de suporte e manutenção mensais.</p></details><details class="faq"><summary>Posso acompanhar o andamento?</summary><p>Sim. Você recebe links de homologação e atualizações a cada etapa concluída.</p></details></div>
+  </div>
+</section>
+</div>
+</main>
+
+<footer class="site">
+  <div class="container foot">
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <a data-nav href="#inicio" class="logo" style="font-size:19px"><svg width="34" height="34" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path class="lg-hex" d="M24 3.5 41.8 13.75v20.5L24 44.5 6.2 34.25v-20.5Z" fill="#2563EB" fill-opacity=".06" stroke="#2563EB" stroke-width="2" stroke-linejoin="round"/><path class="lg-hex2" d="M24 9.5 36.6 16.75v14.5L24 38.5 11.4 31.25v-14.5Z" stroke="#2563EB" stroke-opacity=".35" stroke-width="1" stroke-linejoin="round"/><path class="lg-n" d="M14.5 17.5h19M24 17.5v16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle class="lg-dot" cx="14.5" cy="17.5" r="2.6" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8"/><circle class="lg-dot" cx="33.5" cy="17.5" r="2.6" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8"/><circle class="lg-dot" cx="24" cy="33.5" r="2.6" fill="#38BDF8" stroke="#2563EB" stroke-width="1.8"/></svg><b>TechSystems <span>AI</span></b></a>
+      <span>Software e IA sob medida. © <span data-ano></span></span>
+    </div>
+    <nav aria-label="Rodapé">
+      <a data-nav href="#inicio">Início</a>
+      <a data-nav href="#solucoes">Soluções</a>
+      <a data-nav href="#projetos">Projetos</a>
+      <a data-nav href="#ia">IA &amp; Automação</a>
+      <a href="#inicio/precos">Preços</a>
+      <a data-nav href="#sobre">Sobre</a>
+      <a data-nav href="#orcamento">Orçamento</a>
+      <a href="https://github.com/SEU-USUARIO">GitHub</a>
+      <a href="https://linkedin.com/in/SEU-USUARIO">LinkedIn</a>
+    </nav>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/5500000000000" target="_blank" rel="noopener" aria-label="Conversar no WhatsApp"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.5A8.4 8.4 0 1 1 21 11.5z"/></svg><span>WhatsApp</span></a>
+<script>
+// ===== Navegação entre páginas (tudo em um único index.html) =====
+// Endereços: #inicio, #solucoes, #projetos, #ia, #sobre, #orcamento
+// Âncora dentro da página: #projetos/gestao-estoque · Parâmetros: #projetos?categoria=ia, #orcamento?tipo=ia
+(function () {
+  const pages = Array.from(document.querySelectorAll('[data-page]'));
+  const filtros = {}; // id do alvo -> função que aplica o filtro
+
+  // ----- filtros de projetos -----
+  document.querySelectorAll('[data-filters]').forEach((group) => {
+    const target = document.getElementById(group.dataset.filters);
+    if (!target) return;
+    const items = target.querySelectorAll('[data-cat]');
+    const empty = document.getElementById(group.dataset.filters + '-vazio');
+    const apply = (cat) => {
+      let shown = 0;
+      items.forEach((el) => {
+        const match = cat === 'todos' || el.dataset.cat.split(' ').includes(cat);
+        el.hidden = !match;
+        if (match) shown++;
+      });
+      if (empty) empty.hidden = shown > 0;
+      group.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cat === cat)));
+    };
+    group.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => apply(b.dataset.cat)));
+    filtros[group.dataset.filters] = apply;
+  });
+
+  // ----- roteador -----
+  function route(forcado) {
+    const hash = decodeURIComponent((typeof forcado === 'string' ? forcado : location.hash).slice(1)) || 'inicio';
+    const [caminho, query] = hash.split('?');
+    const [nome, ancora] = caminho.split('/');
+    const params = new URLSearchParams(query || '');
+    const atual = pages.find((p) => p.dataset.page === nome) || pages[0];
+    const trocouPagina = atual.hidden;
+
+    pages.forEach((p) => (p.hidden = p !== atual));
+    document.title = atual.dataset.title;
+
+    document.querySelectorAll('a[href^="#"]').forEach((a) => {
+      const destino = a.getAttribute('href').slice(1).split(/[/?]/)[0];
+      const marcar = a.dataset.nav !== undefined && destino === atual.dataset.page;
+      if (marcar) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    });
+
+    const cat = params.get('categoria');
+    if (cat) atual.querySelectorAll('[data-filters]').forEach((g) => filtros[g.dataset.filters] && g.querySelector(`[data-cat="${cat}"]`) && filtros[g.dataset.filters](cat));
+
+    const tipo = params.get('tipo');
+    const form = document.getElementById('leadForm');
+    if (tipo && form && atual.contains(form)) {
+      const opt = Array.from(form.tipo_projeto.options).find((o) => o.value === tipo);
+      if (opt) form.tipo_projeto.value = opt.value;
+    }
+
+    const alvo = ancora && document.getElementById(ancora);
+    // ao trocar de página o salto é imediato; dentro da mesma página, rolagem suave
+    const behavior = trocouPagina ? 'instant' : 'smooth';
+    if (alvo && atual.contains(alvo)) alvo.scrollIntoView({ behavior });
+    else if (trocouPagina) window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  window.addEventListener('hashchange', () => route());
+  window.addEventListener('popstate', () => route());
+  window.nexoRoute = route;
+  route();
+})();
+
+// ===== Menu lateral (mobile) =====
+(function () {
+  const body = document.body;
+  const openBtn = document.getElementById('menuOpen');
+  const closeBtn = document.getElementById('menuClose');
+  const drawer = document.getElementById('drawer');
+  const close = () => {
+    body.classList.remove('menu-open');
+    openBtn.setAttribute('aria-expanded', 'false');
+  };
+  openBtn.addEventListener('click', () => {
+    body.classList.add('menu-open');
+    openBtn.setAttribute('aria-expanded', 'true');
+    closeBtn.focus({ preventScroll: true });
+  });
+  closeBtn.addEventListener('click', close);
+  document.getElementById('overlay').addEventListener('click', close);
+  drawer.querySelectorAll('a').forEach((a) => a.addEventListener('click', close));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && body.classList.contains('menu-open')) {
+      close();
+      openBtn.focus({ preventScroll: true });
+    }
+  });
+})();
+
+// ===== Visão de negócio / Arquitetura nos cases =====
+document.querySelectorAll('.view-toggle').forEach((toggle) => {
+  const card = toggle.closest('.case-detail');
+  toggle.querySelectorAll('button').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      toggle.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      card.querySelectorAll('.pane').forEach((p) => (p.hidden = p.dataset.view !== btn.dataset.view));
+    });
+  });
+});
+
+// ===== Formulário de orçamento =====
+(function () {
+  const form = document.getElementById('leadForm');
+  if (!form) return;
+  const ok = document.getElementById('ok');
+  const erro = document.getElementById('erro');
+  if (new URLSearchParams(location.search).has('enviado')) ok.classList.add('show');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    ok.classList.remove('show');
+    erro.classList.remove('show');
+    const botao = form.querySelector('button[type="submit"]');
+    botao.disabled = true;
+    try {
+      // O action aponta para /api/leads, que grava o pedido no painel
+      if (form.getAttribute('action')) {
+        const r = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+        if (!r.ok) throw new Error('falha no envio');
+      }
+      ok.classList.add('show');
+      form.reset();
+      ok.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    } catch (_) {
+      erro.classList.add('show');
+    } finally {
+      botao.disabled = false;
+    }
+  });
+})();
+
+document.querySelectorAll('[data-ano]').forEach((el) => (el.textContent = new Date().getFullYear()));
+
+// ===== Modo foco: abra o site com ?foco para testar a landing sem menu =====
+if (new URLSearchParams(location.search).has('foco')) document.body.classList.add('foco');
+
+// ===== Revelar ao rolar =====
+(function () {
+  const els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) { els.forEach((el) => el.classList.add('in')); return; }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  els.forEach((el) => io.observe(el));
+})();
+
+// ===== Inclinação 3D leve no mouse (só em telas com mouse e sem "reduzir movimento") =====
+(function () {
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.querySelectorAll('[data-tilt]').forEach((el) => {
+    const max = Number(el.dataset.tilt) || 6;
+    el.addEventListener('mousemove', (e) => {
+      const r = el.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      el.style.transform = `perspective(900px) rotateX(${(-y * max).toFixed(2)}deg) rotateY(${(x * max).toFixed(2)}deg)`;
+    });
+    el.addEventListener('mouseleave', () => (el.style.transform = ''));
+  });
+})();
+
+// ===== Demo de chat com IA =====
+// Respostas simuladas para demonstração. Para usar uma IA de verdade, coloque em CHAT_API
+// a URL de um endpoint seu que receba { mensagem } e devolva { resposta } (ex.: no painel admin).
+const CHAT_API = '';
+(function () {
+  const base = [
+    { k: ['oi', 'ola', 'bom dia', 'boa tarde', 'boa noite', 'eai', 'e ai'], a: 'Oi! 👋 Sou a demonstração do assistente da TechSystems AI. Pergunte sobre sites, apps, sistemas, IA ou preços.' },
+    { k: ['preco', 'precos', 'custa', 'valor', 'quanto', 'pacote', 'plano'], a: 'Os valores de referência de cada pacote (site, sistema, agente de IA e manutenção) estão em <a href="#inicio/precos">Preços</a>. O valor final sai depois de entender o seu escopo.' },
+    { k: ['whatsapp', 'zap', 'wpp', 'automacao', 'automatizar', 'automatiza'], a: 'Sim! Dá para colocar um agente de IA no WhatsApp que responde clientes, agenda horários e registra pedidos no seu sistema, 24 horas por dia. Veja em <a href="#ia">IA &amp; Automação</a>.' },
+    { k: ['prazo', 'tempo', 'demora', 'quando', 'semanas', 'dias'], a: 'Uma landing page costuma ficar pronta em poucas semanas. Sistemas e apps são entregues em etapas, com um link para você acompanhar. O prazo exato vem na proposta.' },
+    { k: ['app', 'aplicativo', 'android', 'ios', 'celular', 'mobile'], a: 'Faço apps para Android e iOS com uma base de código só, com login, notificações e painel de gestão. Veja exemplos em <a href="#projetos?categoria=mobile">Projetos</a>.' },
+    { k: ['sistema', 'erp', 'crm', 'estoque', 'agenda', 'agendamento', 'financeiro', 'gestao', 'painel'], a: 'Sistemas sob medida para organizar a operação: estoque, vendas, agenda, financeiro e o que mais o seu negócio precisar. Veja em <a href="#solucoes/sistemas">Soluções</a>.' },
+    { k: ['site', 'landing', 'pagina', 'seo', 'google', 'loja'], a: 'Sites rápidos, bonitos no celular e bem posicionados no Google e nas buscas feitas por IA. Veja em <a href="#solucoes/web">Soluções</a>.' },
+    { k: ['ia', 'inteligencia', 'agente', 'chatbot', 'bot', 'gpt', 'llm'], a: 'Este chat é uma demonstração simples. Um agente real é treinado com os dados do seu negócio e conectado aos seus sistemas: responde clientes, lê documentos e automatiza tarefas.' },
+    { k: ['orcamento', 'contratar', 'proposta', 'contato', 'falar'], a: 'Bora! Preencha o <a href="#orcamento">formulário de orçamento</a> ou chame no WhatsApp. Você recebe um retorno com os próximos passos.' },
+  ];
+  const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9 ]/g, ' ');
+  const responder = (txt) => {
+    const t = ' ' + norm(txt) + ' ';
+    let melhor = null, pontos = 0;
+    base.forEach((item) => {
+      const p = item.k.filter((k) => t.includes(' ' + k + ' ') || t.includes(' ' + k)).length;
+      if (p > pontos) { pontos = p; melhor = item; }
+    });
+    return melhor ? melhor.a : 'Boa pergunta! Essa eu prefiro responder pessoalmente: <a href="#orcamento">peça um orçamento</a> ou chame no WhatsApp.';
+  };
+
+  document.querySelectorAll('[data-chat]').forEach((chat) => {
+    const log = chat.querySelector('.chat-log');
+    const form = chat.querySelector('.chat-form');
+    const input = form.querySelector('input');
+    let ocupado = false;
+
+    const add = (html, quem) => {
+      const b = document.createElement('div');
+      b.className = 'msg-b ' + quem;
+      if (quem === 'user') b.textContent = html; else b.innerHTML = html;
+      log.appendChild(b);
+      log.scrollTop = log.scrollHeight;
+      return b;
+    };
+    const perguntar = async (txt) => {
+      if (!txt.trim() || ocupado) return;
+      ocupado = true;
+      add(txt, 'user');
+      const digitando = add('<span class="typing" aria-label="digitando"><i></i><i></i><i></i></span>', 'bot');
+      let resposta;
+      try {
+        if (CHAT_API) {
+          const r = await fetch(CHAT_API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mensagem: txt }) });
+          resposta = (await r.json()).resposta;
+        }
+      } catch (_) { /* cai na resposta simulada */ }
+      await new Promise((r) => setTimeout(r, 650 + Math.random() * 500));
+      digitando.innerHTML = resposta ? resposta.replace(/</g, '&lt;') : responder(txt);
+      log.scrollTop = log.scrollHeight;
+      ocupado = false;
+    };
+
+    add('Oi! Sou uma <b>demonstração</b> de assistente com IA. Pergunte algo como “quanto custa um site?” 👇', 'bot');
+    chat.querySelectorAll('.chat-quick button').forEach((b) => b.addEventListener('click', () => perguntar(b.textContent)));
+    form.addEventListener('submit', (e) => { e.preventDefault(); const v = input.value; input.value = ''; perguntar(v); });
+  });
+})();
+
+// ===== Tela de carregamento com a logo =====
+// Aparece ao abrir o site e quando o cliente clica para ir a outra página ou em um botão de acesso.
+(function () {
+  const loader = document.getElementById('loader');
+  if (!loader) return;
+  const rapido = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const show = () => {
+    loader.classList.remove('hide', 'run');
+    void loader.offsetWidth; // reinicia a animação
+    loader.classList.add('run');
+  };
+  const hide = () => loader.classList.add('hide');
+
+  // abertura do site
+  const inicio = performance.now();
+  let fechado = false;
+  const fechar = () => {
+    if (fechado) return;
+    fechado = true;
+    setTimeout(hide, Math.max(0, (rapido ? 300 : 1300) - (performance.now() - inicio)));
+  };
+  if (document.readyState === 'complete') fechar(); else window.addEventListener('load', fechar);
+  setTimeout(fechar, 3500); // segurança: nunca prende o visitante
+
+  // cliques em links internos e botões de acesso
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    const href = a.getAttribute('href');
+    if (href === '#') return;
+    const destino = href.slice(1).split(/[/?]/)[0] || 'inicio';
+    const atual = document.querySelector('[data-page]:not([hidden])');
+    const mesmaPagina = atual && atual.dataset.page === destino;
+    e.preventDefault();
+    // troca o endereço sem depender do navegador (funciona também dentro de janelas de prévia)
+    const ir = () => {
+      try { history.pushState(null, '', href); } catch (_) { try { location.hash = href; } catch (__) {} }
+      window.nexoRoute && window.nexoRoute(href);
+    };
+    if (mesmaPagina && !a.classList.contains('btn')) { ir(); return; } // rolagem dentro da página: sem tela de carregamento
+    show();
+    setTimeout(() => {
+      ir();
+      setTimeout(hide, 200);
+    }, rapido ? 150 : 750);
+  });
+})();
+</script>
+</body>
+</html>
