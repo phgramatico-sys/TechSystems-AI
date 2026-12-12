@@ -1,11 +1,11 @@
 import { createClient } from '@/lib/supabase/server';
 import { CONFIG_GRUPOS } from '@/lib/constants';
-import { saveConfig } from '../actions';
+import { saveConfig, changePassword } from '../actions';
 
 export const dynamic = 'force-dynamic';
 
-export default async function ConfigPage({ searchParams }: { searchParams: Promise<{ salvo?: string }> }) {
-  const { salvo } = await searchParams;
+export default async function ConfigPage({ searchParams }: { searchParams: Promise<{ salvo?: string; senha?: string; senha_erro?: string }> }) {
+  const { salvo, senha, senha_erro } = await searchParams;
   const supabase = await createClient();
   const { data } = await supabase.from('configuracoes_site').select('chave, valor');
   const valores: Record<string, string> = {};
@@ -14,6 +14,7 @@ export default async function ConfigPage({ searchParams }: { searchParams: Promi
   const chaves = CONFIG_GRUPOS.flatMap((g) => g.campos.map((c) => c.chave)).join(',');
 
   return (
+    <>
     <form action={saveConfig} style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
       <input type="hidden" name="__chaves" value={chaves} />
       <div className="page-head">
@@ -58,5 +59,26 @@ export default async function ConfigPage({ searchParams }: { searchParams: Promi
         ))}
       </div>
     </form>
+
+    <form action={changePassword} className="card" id="senha" style={{ marginTop: 24, maxWidth: 520 }}>
+      <h2>Trocar senha</h2>
+      <p className="hint">A senha que você usa para entrar no painel. Use pelo menos 12 caracteres com letras, números e símbolos.</p>
+      {senha === 'ok' && <p className="alert-ok">Senha alterada com sucesso.</p>}
+      {senha_erro && <p className="alert-err">{senha_erro}</p>}
+      <label>
+        Senha atual
+        <input type="password" name="senha_atual" autoComplete="current-password" required />
+      </label>
+      <label>
+        Nova senha
+        <input type="password" name="senha_nova" autoComplete="new-password" minLength={8} required />
+      </label>
+      <label>
+        Confirmar nova senha
+        <input type="password" name="senha_confirma" autoComplete="new-password" minLength={8} required />
+      </label>
+      <button className="btn" type="submit">Salvar nova senha</button>
+    </form>
+    </>
   );
 }

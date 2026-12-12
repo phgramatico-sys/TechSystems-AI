@@ -50,6 +50,29 @@ export async function signOut() {
   redirect('/login');
 }
 
+export async function changePassword(fd: FormData) {
+  const supabase = await createClient();
+  const { data } = await supabase.auth.getUser();
+  if (!data.user?.email) redirect('/login');
+
+  const atual = (fd.get('senha_atual') as string) ?? '';
+  const nova = (fd.get('senha_nova') as string) ?? '';
+  const confirma = (fd.get('senha_confirma') as string) ?? '';
+  const erro = (msg: string) => redirect('/admin/config?senha_erro=' + encodeURIComponent(msg) + '#senha');
+
+  if (nova.length < 8) erro('A nova senha precisa ter pelo menos 8 caracteres.');
+  if (nova !== confirma) erro('A confirmação não bate com a nova senha.');
+  if (nova === atual) erro('A nova senha precisa ser diferente da atual.');
+
+  // confere a senha atual antes de trocar
+  const { error: errLogin } = await supabase.auth.signInWithPassword({ email: data.user.email, password: atual });
+  if (errLogin) erro('Senha atual incorreta.');
+
+  const { error } = await supabase.auth.updateUser({ password: nova });
+  if (error) erro('Não foi possível trocar a senha: ' + error.message);
+  redirect('/admin/config?senha=ok#senha');
+}
+
 // ---------- leads ----------
 
 export async function updateLead(fd: FormData) {
