@@ -5,7 +5,8 @@ import { createPublicClient } from '@/lib/supabase/admin';
  * Conteúdo público para o site: só o que está publicado/ativo (garantido pelo RLS).
  * GET /api/conteudo → { servicos, cases, destaques, faqs, stack, config }
  */
-export const revalidate = 60;
+// Roda a cada pedido (não na hora do build), para o deploy não depender do Supabase.
+export const dynamic = 'force-dynamic';
 
 const CHAVES_PUBLICAS = [
   'hero_titulo',
@@ -22,6 +23,9 @@ const CHAVES_PUBLICAS = [
 ];
 
 export async function GET() {
+  if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
+    return NextResponse.json({ erro: 'Supabase não configurado' }, { status: 503 });
+  }
   const supabase = createPublicClient();
   const [servicos, cases, faqs, stack, config] = await Promise.all([
     supabase.from('servicos').select('titulo, slug, categoria, resumo, descricao_detalhada, icone').order('ordem_exibicao'),
