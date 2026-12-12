@@ -1,0 +1,1156 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel — TechSystems AI admin</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2563EB">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none'%3E%3Crect width='48' height='48' rx='12' fill='%232563EB'/%3E%3Cpath d='M24 3.5 41.8 13.75v20.5L24 44.5 6.2 34.25v-20.5Z' stroke='%23FFFFFF' stroke-width='3' stroke-linejoin='round' transform='translate(4.8 4.8) scale(.8)'/%3E%3Cpath d='M16.5 19h15M24 19v12' stroke='%23FFFFFF' stroke-width='3.2' stroke-linecap='round'/%3E%3Ccircle cx='24' cy='31' r='3' fill='%237DD3FC'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F5F8FE; --surface: #FFFFFF; --surface2: #F8FAFE; --hover: #F0F5FD;
+  --border: #E2E8F3; --border2: #CDD7E6;
+  --text: #0B1530; --soft: #2C3A57; --muted: #56637E;
+  --accent: #2563EB; --accent-dark: #1D4ED8; --accent-soft: #EFF6FF; --accent-line: #BFDBFE;
+  --shadow: 0 1px 2px rgba(11, 21, 48, .04), 0 6px 20px rgba(11, 21, 48, .05);
+  --overlay: rgba(11, 21, 48, .35);
+  --blue-bg: #EFF6FF; --blue-fg: #1D4ED8; --blue-bd: #BFDBFE;
+  --amber-bg: #FFFBEB; --amber-fg: #92400E; --amber-bd: #FDE68A;
+  --green-bg: #ECFDF5; --green-fg: #047857; --green-bd: #A7F3D0;
+  --red-bg: #FEF2F2; --red-fg: #B91C1C; --red-bd: #FECACA;
+  --gray-bg: #F1F5F9; --gray-fg: #475569; --gray-bd: #CBD5E1;
+  --display: 'Space Grotesk', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+  --side: 272px;
+}
+[data-theme="dark"] {
+  --bg: #090D16; --surface: #111827; --surface2: #0F1522; --hover: #172033;
+  --border: #1F2937; --border2: #2B3748;
+  --text: #F1F5F9; --soft: #CBD5E1; --muted: #94A3B8;
+  --accent: #3B82F6; --accent-dark: #60A5FA; --accent-soft: rgba(59, 130, 246, .14); --accent-line: rgba(59, 130, 246, .4);
+  --shadow: 0 1px 2px rgba(0, 0, 0, .3);
+  --overlay: rgba(0, 0, 0, .55);
+  --blue-bg: rgba(59, 130, 246, .14); --blue-fg: #93C5FD; --blue-bd: rgba(59, 130, 246, .35);
+  --amber-bg: rgba(245, 158, 11, .12); --amber-fg: #FCD34D; --amber-bd: rgba(245, 158, 11, .35);
+  --green-bg: rgba(16, 185, 129, .12); --green-fg: #6EE7B7; --green-bd: rgba(16, 185, 129, .35);
+  --red-bg: rgba(239, 68, 68, .12); --red-fg: #FCA5A5; --red-bd: rgba(239, 68, 68, .35);
+  --gray-bg: rgba(148, 163, 184, .1); --gray-fg: #CBD5E1; --gray-bd: rgba(148, 163, 184, .3);
+}
+* { box-sizing: border-box; }
+html { color-scheme: light; }
+[data-theme="dark"] { color-scheme: dark; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: Inter, system-ui, sans-serif; font-size: 15px; line-height: 1.5; transition: background .2s, color .2s; }
+a { color: var(--accent); }
+h1, h2, h3 { margin: 0; font-family: var(--display); letter-spacing: -.02em; }
+h1 { font-size: 28px; }
+h2 { font-size: 17px; }
+p { margin: 0; }
+.mono { font-family: var(--mono); }
+.muted { color: var(--muted); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+
+/* ---------- layout ---------- */
+.app { display: grid; grid-template-columns: var(--side) minmax(0, 1fr); min-height: 100vh; transition: grid-template-columns .2s; }
+body.collapsed .app { grid-template-columns: 76px minmax(0, 1fr); }
+.sidebar { position: sticky; top: 0; height: 100vh; overflow-y: auto; overflow-x: hidden; background: var(--surface); border-right: 1px solid var(--border); padding: 16px 12px; display: flex; flex-direction: column; gap: 12px; z-index: 30; }
+.main { min-width: 0; display: flex; flex-direction: column; }
+.topbar { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 12px; padding: 12px 28px; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+.page { padding: 28px; display: flex; flex-direction: column; gap: 22px; max-width: 1320px; width: 100%; }
+.page-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px; }
+.page-head p { color: var(--muted); margin-top: 4px; }
+.crumb { font-size: 13px; color: var(--muted); font-family: var(--mono); }
+.crumb a { color: var(--muted); text-decoration: none; }
+
+/* ---------- brand & sidebar ---------- */
+.brand { display: flex; align-items: center; gap: 10px; padding: 2px 8px; text-decoration: none; color: var(--text); font-family: var(--display); font-weight: 700; font-size: 20px; letter-spacing: -.03em; white-space: nowrap; }
+.brand span { color: var(--accent); }
+.brand small { font-family: var(--mono); font-size: 11px; font-weight: 500; color: var(--muted); background: var(--surface2); border: 1px solid var(--border); padding: 2px 6px; border-radius: 6px; }
+.side-top { display: flex; align-items: center; justify-content: space-between; }
+.collapse-btn { width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--muted); cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.collapse-btn:hover { color: var(--text); }
+.nav-label { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 12px 12px 4px; white-space: nowrap; }
+.nav-item { display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 12px; border-radius: 10px; color: var(--soft); font: inherit; font-size: 14.5px; font-weight: 500; background: none; border: 0; cursor: pointer; text-decoration: none; text-align: left; white-space: nowrap; }
+.nav-item svg { flex-shrink: 0; color: var(--muted); }
+.nav-item:hover { background: var(--hover); color: var(--text); }
+.nav-item[aria-current="page"] { background: var(--accent-soft); color: var(--accent); font-weight: 600; box-shadow: inset 3px 0 0 var(--accent); }
+.nav-item[aria-current="page"] svg, .nav-toggle.has-active svg { color: var(--accent); }
+.nav-toggle.has-active { color: var(--text); font-weight: 600; }
+.nav-item .txt { overflow: hidden; text-overflow: ellipsis; }
+.chev { margin-left: auto; transition: transform .2s; flex-shrink: 0; }
+.nav-toggle[aria-expanded="true"] .chev { transform: rotate(90deg); }
+.count { margin-left: auto; font-size: 11.5px; font-weight: 700; padding: 1px 7px; border-radius: 999px; background: var(--accent); color: #fff; }
+.count.warn { background: #F59E0B; color: #3B2100; }
+.count + .chev { margin-left: 4px; }
+.sub { display: none; flex-direction: column; gap: 1px; margin: 2px 0 6px 21px; padding-left: 12px; border-left: 1px solid var(--border); }
+.nav-group.open .sub { display: flex; }
+.sub a { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 8px; font-size: 13.5px; color: var(--muted); text-decoration: none; white-space: nowrap; }
+.sub a:hover { background: var(--hover); color: var(--text); }
+.sub a[aria-current="page"] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.sub a .n { font-family: var(--mono); font-size: 11.5px; }
+.sub a.add { color: var(--accent); font-weight: 600; }
+.side-foot { margin-top: auto; border-top: 1px solid var(--border); padding-top: 10px; display: flex; flex-direction: column; gap: 2px; }
+.me { display: flex; align-items: center; gap: 10px; padding: 8px 12px; font-size: 13px; color: var(--muted); white-space: nowrap; }
+.avatar { width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; flex-shrink: 0; }
+body.collapsed .sidebar .txt, body.collapsed .sidebar .nav-label, body.collapsed .sidebar .sub, body.collapsed .sidebar .chev,
+body.collapsed .sidebar .count, body.collapsed .brand b, body.collapsed .brand small, body.collapsed .me span { display: none; }
+body.collapsed .side-top { flex-direction: column; gap: 10px; }
+body.collapsed .nav-item { justify-content: center; padding: 10px; }
+body.collapsed .nav-group.has-current > .nav-toggle { background: var(--accent-soft); }
+
+/* ---------- topbar ---------- */
+.search-btn { flex: 1; max-width: 520px; display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--muted); font: inherit; font-size: 14px; cursor: pointer; text-align: left; }
+.search-btn:hover { border-color: var(--border2); }
+kbd { font-family: var(--mono); font-size: 11px; padding: 2px 6px; border-radius: 6px; border: 1px solid var(--border2); background: var(--surface2); color: var(--muted); margin-left: auto; }
+.top-actions { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+.icon-btn { width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--soft); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.icon-btn:hover { color: var(--text); border-color: var(--border2); }
+.menu-mobile { display: none; }
+
+/* ---------- componentes ---------- */
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 14px; box-shadow: var(--shadow); }
+.grid { display: grid; gap: 16px; }
+.g5 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+.g4 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+.g3 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+.g2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+.kpi { gap: 6px; border-top: 3px solid var(--accent); }
+.kpi .label { font-family: var(--mono); font-size: 11.5px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.kpi .value { font-family: var(--display); font-size: 26px; font-weight: 700; letter-spacing: -.02em; }
+.kpi .sub2 { font-size: 13.5px; color: var(--muted); }
+.up { color: var(--green-fg); font-weight: 600; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; background: var(--accent); color: #fff; border: 1px solid var(--accent); font: inherit; font-weight: 600; font-size: 14px; padding: 9px 14px; border-radius: 10px; cursor: pointer; text-decoration: none; white-space: nowrap; transition: background .15s, box-shadow .15s; }
+.btn:hover { background: var(--accent-dark); border-color: var(--accent-dark); color: #fff; box-shadow: 0 6px 18px rgba(37, 99, 235, .25); }
+.btn-ghost { background: var(--surface); color: var(--text); border-color: var(--border2); }
+.btn-ghost:hover { background: var(--hover); color: var(--text); border-color: var(--border2); box-shadow: none; }
+.btn-wa { background: #16A34A; border-color: #16A34A; }
+.btn-wa:hover { background: #15803D; border-color: #15803D; box-shadow: none; }
+.btn-danger { background: var(--surface); color: var(--red-fg); border-color: var(--red-bd); }
+.btn-danger:hover { background: var(--red-bg); color: var(--red-fg); border-color: var(--red-bd); box-shadow: none; }
+.btn-sm { font-size: 13px; padding: 6px 11px; border-radius: 8px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.badge { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 999px; border: 1px solid; white-space: nowrap; }
+.badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.b-blue { background: var(--blue-bg); color: var(--blue-fg); border-color: var(--blue-bd); }
+.b-amber { background: var(--amber-bg); color: var(--amber-fg); border-color: var(--amber-bd); }
+.b-green { background: var(--green-bg); color: var(--green-fg); border-color: var(--green-bd); }
+.b-red { background: var(--red-bg); color: var(--red-fg); border-color: var(--red-bd); }
+.b-gray { background: var(--gray-bg); color: var(--gray-fg); border-color: var(--gray-bd); }
+.chip { display: inline-flex; align-items: center; gap: 4px; font-family: var(--mono); font-size: 12px; padding: 3px 8px; border: 1px solid var(--border); border-radius: 7px; background: var(--surface2); color: var(--soft); }
+.chip button { border: 0; background: none; color: var(--muted); cursor: pointer; padding: 0 2px; font-size: 14px; line-height: 1; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.filters { display: flex; flex-wrap: wrap; gap: 6px; }
+.filters a, .filters button { font: inherit; font-size: 13.5px; font-weight: 600; padding: 7px 12px; border-radius: 999px; text-decoration: none; background: var(--surface); color: var(--soft); border: 1px solid var(--border2); cursor: pointer; }
+.filters [aria-current="true"], .filters [aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+.seg { display: inline-flex; background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; padding: 3px; }
+.seg button { border: 0; background: none; font: inherit; font-size: 13px; font-weight: 600; color: var(--muted); padding: 6px 12px; border-radius: 7px; cursor: pointer; display: flex; align-items: center; gap: 6px; }
+.seg button[aria-pressed="true"] { background: var(--surface); color: var(--text); box-shadow: var(--shadow); }
+.switch { width: 40px; height: 24px; border-radius: 999px; border: 0; padding: 3px; background: var(--border2); cursor: pointer; display: inline-flex; flex-shrink: 0; transition: background .15s; }
+.switch::after { content: ''; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: transform .15s; box-shadow: 0 1px 2px rgba(0, 0, 0, .2); }
+.switch[aria-checked="true"] { background: var(--accent); }
+.switch[aria-checked="true"]::after { transform: translateX(16px); }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-top: 1px solid var(--border); }
+.row:first-of-type { border-top: 0; }
+.row .meta { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.row .meta small { color: var(--muted); font-size: 13.5px; }
+.empty { color: var(--muted); text-align: center; padding: 26px; }
+
+/* tabelas */
+.table-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow-x: auto; box-shadow: var(--shadow); }
+table { width: 100%; min-width: 760px; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+th { font-family: var(--mono); font-size: 11.5px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); background: var(--surface2); font-weight: 500; }
+tr:last-child td { border-bottom: 0; }
+tbody tr.click { cursor: pointer; }
+tbody tr.click:hover { background: var(--hover); }
+tr.dragging { opacity: .4; }
+tr.drop-over td { box-shadow: inset 0 2px 0 var(--accent); }
+.handle { cursor: grab; color: var(--muted); font-size: 16px; user-select: none; }
+
+/* kanban */
+.kanban { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(250px, 1fr); gap: 14px; overflow-x: auto; padding-bottom: 6px; }
+.col { background: var(--surface2); border: 1px solid var(--border); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 10px; min-height: 260px; }
+.col.over { border-color: var(--accent); background: var(--accent-soft); }
+.col-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-weight: 600; font-size: 14px; }
+.col-head .n { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.kcard { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 8px; cursor: grab; box-shadow: var(--shadow); }
+.kcard:hover { border-color: var(--border2); }
+.kcard.dragging { opacity: .45; }
+.kcard b { font-size: 14px; }
+.kcard small { color: var(--muted); font-size: 12.5px; }
+.kcard .foot { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+
+/* barras e funil */
+.bars { display: flex; flex-direction: column; gap: 12px; }
+.bar { display: grid; grid-template-columns: 170px 1fr 52px; align-items: center; gap: 12px; font-size: 14px; }
+.bar .track { height: 10px; border-radius: 999px; background: var(--surface2); border: 1px solid var(--border); overflow: hidden; }
+.bar .fill { height: 100%; border-radius: 999px; background: var(--accent); transform-origin: left; animation: grow .8s cubic-bezier(.2, .7, .2, 1) both; }
+.bar .pct { font-family: var(--mono); font-size: 13px; text-align: right; color: var(--soft); }
+@keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.funnel { display: flex; flex-direction: column; gap: 8px; }
+.fstep { display: flex; align-items: center; gap: 12px; }
+.fstep .fb { height: 40px; border-radius: 8px; background: var(--accent); color: #fff; display: flex; align-items: center; padding: 0 12px; font-weight: 600; font-size: 14px; white-space: nowrap; min-width: 120px; animation: grow .8s cubic-bezier(.2, .7, .2, 1) both; transform-origin: left; }
+.fstep:nth-child(2) .fb { background: #3B82F6; } .fstep:nth-child(3) .fb { background: #60A5FA; } .fstep:nth-child(4) .fb { background: #93C5FD; color: #0B1530; }
+.fstep small { color: var(--muted); font-family: var(--mono); font-size: 12.5px; }
+.progress { height: 8px; background: var(--surface2); border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
+.progress span { display: block; height: 100%; background: var(--accent); border-radius: 999px; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.steps li { display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; color: var(--muted); }
+.steps li::before { content: ''; height: 6px; border-radius: 999px; background: var(--border); }
+.steps li.done::before { background: var(--accent); }
+.steps li.current::before { background: #60A5FA; }
+.steps li.current { color: var(--text); font-weight: 700; }
+
+/* alertas */
+.alert { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface2); }
+.alert .ico { width: 34px; height: 34px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.alert .txt { flex: 1; min-width: 0; font-size: 14px; }
+.alert .txt small { display: block; color: var(--muted); font-size: 13px; }
+
+/* formulários */
+label { display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; font-weight: 600; color: var(--soft); }
+input, select, textarea { font: inherit; font-size: 14px; font-weight: 400; color: var(--text); padding: 9px 11px; border: 1px solid var(--border2); border-radius: 10px; background: var(--surface); width: 100%; }
+input:focus, select:focus, textarea:focus { outline: 3px solid color-mix(in srgb, var(--accent) 22%, transparent); border-color: var(--accent); }
+textarea { resize: vertical; }
+.hint { font-weight: 400; color: var(--muted); font-size: 12.5px; }
+.form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 14px; }
+.toggle-line { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 10px 0; border-top: 1px solid var(--border); }
+.toggle-line:first-of-type { border-top: 0; }
+.toggle-line b { display: block; font-size: 14px; }
+.toggle-line small { color: var(--muted); font-size: 13px; }
+.secret { display: flex; gap: 8px; align-items: center; }
+.secret code { flex: 1; font-family: var(--mono); font-size: 12.5px; background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* linha do tempo */
+.timeline { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.timeline li { position: relative; padding-left: 20px; font-size: 14px; }
+.timeline li::before { content: ''; position: absolute; left: 3px; top: 7px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.timeline li::after { content: ''; position: absolute; left: 6.5px; top: 18px; bottom: -14px; width: 1px; background: var(--border); }
+.timeline li:last-child::after { display: none; }
+.timeline small { display: block; color: var(--muted); font-family: var(--mono); font-size: 11.5px; }
+
+/* gaveta lateral */
+.scrim { position: fixed; inset: 0; background: var(--overlay); z-index: 60; opacity: 0; pointer-events: none; transition: opacity .2s; }
+.scrim.on { opacity: 1; pointer-events: auto; }
+.drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(520px, 100vw); background: var(--surface); border-left: 1px solid var(--border); z-index: 61; display: flex; flex-direction: column; transform: translateX(100%); transition: transform .25s cubic-bezier(.2, .7, .2, 1); visibility: hidden; }
+.drawer.on { transform: none; visibility: visible; }
+.drawer-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 16px 20px; border-bottom: 1px solid var(--border); }
+.drawer-body { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 18px; }
+.drawer-foot { padding: 14px 20px; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+dl.info { margin: 0; display: grid; grid-template-columns: 140px 1fr; gap: 8px 14px; font-size: 14px; }
+dl.info dt { color: var(--muted); }
+dl.info dd { margin: 0; }
+
+/* paleta de comandos */
+.palette { position: fixed; inset: 0; z-index: 70; display: none; align-items: flex-start; justify-content: center; padding-top: 12vh; background: var(--overlay); }
+.palette.on { display: flex; }
+.palette-box { width: min(640px, 94vw); background: var(--surface); border: 1px solid var(--border); border-radius: 16px; box-shadow: 0 30px 80px rgba(0, 0, 0, .25); overflow: hidden; }
+.palette-box input { border: 0; border-bottom: 1px solid var(--border); border-radius: 0; padding: 16px 18px; font-size: 16px; outline: none; }
+.palette-list { max-height: 50vh; overflow-y: auto; padding: 6px; }
+.palette-list .grp { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding: 10px 12px 4px; }
+.palette-list button { width: 100%; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 0; background: none; border-radius: 10px; font: inherit; font-size: 14px; color: var(--text); cursor: pointer; text-align: left; }
+.palette-list button small { margin-left: auto; color: var(--muted); font-size: 12.5px; }
+.palette-list button.sel { background: var(--accent-soft); color: var(--accent); }
+.palette-foot { padding: 8px 14px; border-top: 1px solid var(--border); font-size: 12px; color: var(--muted); display: flex; gap: 14px; }
+
+/* prévia no site */
+.preview-modal { position: fixed; inset: 0; z-index: 80; display: none; align-items: center; justify-content: center; background: var(--overlay); padding: 20px; }
+.preview-modal.on { display: flex; }
+.preview-box { background: var(--surface); border-radius: 18px; padding: 18px; width: min(1000px, 100%); max-height: 92vh; overflow: auto; display: flex; flex-direction: column; gap: 14px; }
+.pv-frame { margin: 0 auto; border: 1px solid var(--border2); border-radius: 14px; background: #F7FAFF; padding: 18px; transition: width .25s; color: #0B1530; }
+.pv-card { background: #fff; border: 1px solid #E2E8F3; border-radius: 18px; overflow: hidden; }
+.pv-shot { aspect-ratio: 16 / 9; background: #EEF4FD; display: flex; align-items: center; justify-content: center; color: #56637E; font-size: 13px; }
+.pv-info { padding: 18px; display: flex; flex-direction: column; gap: 8px; }
+
+/* toast */
+.toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); background: var(--text); color: var(--bg); padding: 11px 16px; border-radius: 12px; font-size: 14px; font-weight: 500; opacity: 0; transition: opacity .2s, transform .2s; z-index: 90; pointer-events: none; }
+.toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+/* tela de carregamento */
+.loader { position: fixed; inset: 0; z-index: 100; background: var(--bg); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; transition: opacity .3s, visibility .3s; }
+.loader.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+.loader .ld-word { font-family: var(--display); font-weight: 700; font-size: 24px; letter-spacing: -.03em; }
+.loader .ld-word span { color: var(--accent); }
+.loader .ld-word small { font-family: var(--mono); font-size: 12px; font-weight: 500; color: var(--muted); margin-left: 6px; }
+.loader .ld-bar { width: 132px; height: 3px; border-radius: 9px; background: var(--border); overflow: hidden; }
+.loader .ld-bar i { display: block; width: 40%; height: 100%; border-radius: 9px; background: var(--accent); animation: lgBar 1s ease-in-out infinite; }
+.loader.run .lg-tile { transform-box: fill-box; transform-origin: center; animation: lgTile .5s cubic-bezier(.2, .9, .3, 1.2) both; }
+.loader.run .lg-n { stroke-dasharray: 72; stroke-dashoffset: 72; animation: lgDraw .6s .25s cubic-bezier(.6, 0, .2, 1) forwards; }
+.loader.run .lg-dot { transform-box: fill-box; transform-origin: center; animation: lgPop .35s .75s cubic-bezier(.2, .9, .3, 1.4) both; }
+.loader.run .ld-word { animation: lgFade .45s .45s ease both; }
+@keyframes lgTile { from { transform: scale(.4) rotate(-12deg); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes lgDraw { to { stroke-dashoffset: 0; } }
+@keyframes lgPop { from { transform: scale(0); } to { transform: scale(1); } }
+@keyframes lgFade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes lgBar { from { transform: translateX(-110%); } to { transform: translateX(260%); } }
+
+.note { font-size: 12.5px; color: var(--muted); background: var(--accent-soft); border: 1px solid var(--accent-line); padding: 6px 10px; border-radius: 8px; white-space: nowrap; }
+
+@media (max-width: 1000px) {
+  .app, body.collapsed .app { grid-template-columns: minmax(0, 1fr); }
+  .sidebar { position: fixed; left: 0; top: 0; bottom: 0; width: min(300px, 86vw); transform: translateX(-100%); transition: transform .25s; box-shadow: 0 0 40px rgba(0, 0, 0, .2); }
+  body.side-open .sidebar { transform: none; }
+  body.collapsed .sidebar .txt, body.collapsed .sidebar .nav-label, body.collapsed .sidebar .chev, body.collapsed .sidebar .count, body.collapsed .brand b, body.collapsed .brand small, body.collapsed .me span { display: initial; }
+  .collapse-btn { display: none; }
+  .menu-mobile { display: flex; }
+  .topbar { padding: 10px 16px; }
+  .page { padding: 20px 16px; }
+  .note { display: none; }
+  .search-btn span.full, .search-btn kbd { display: none; }
+  .fstep .fb { min-width: max-content; }
+  .bar { grid-template-columns: 110px 1fr 44px; }
+  dl.info { grid-template-columns: 1fr; gap: 2px 0; }
+  dl.info dd { margin-bottom: 8px; }
+}
+@media (max-width: 640px) {
+  .top-actions .btn .lbl { display: none; }
+  .steps li { font-size: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .loader.run .lg-n { stroke-dashoffset: 0; }
+}
+
+/* ===== logo de linhas finas ===== */
+.loader.run .lg-hex { stroke-dasharray: 130; stroke-dashoffset: 130; animation: lgDraw .8s cubic-bezier(.6, 0, .2, 1) forwards; }
+.loader.run .lg-hex2 { stroke-dasharray: 92; stroke-dashoffset: 92; animation: lgDraw .7s .2s cubic-bezier(.6, 0, .2, 1) forwards; }
+.loader.run .lg-n { stroke-dasharray: 40; stroke-dashoffset: 40; animation: lgDraw .5s .55s cubic-bezier(.6, 0, .2, 1) forwards, lgShow .01s .55s both; }
+@keyframes lgShow { from { opacity: 0; } to { opacity: 1; } }
+.loader.run .lg-dot { transform-box: fill-box; transform-origin: center; animation: lgPop .35s .9s cubic-bezier(.2, .9, .3, 1.4) both; }
+.loader.run .lg-dot:nth-of-type(2) { animation-delay: .98s; }
+.loader.run .lg-dot:nth-of-type(3) { animation-delay: 1.06s; }
+.loader .ld-word { font-weight: 500; }
+.loader .ld-word span { font-weight: 700; }
+
+.brand b { font-weight: 500; letter-spacing: -.02em; }
+.brand span { font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="loader run" id="loader" role="status" aria-label="Carregando"><svg width="84" height="84" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path class="lg-hex" d="M24 3.5 41.8 13.75v20.5L24 44.5 6.2 34.25v-20.5Z" fill="#2563EB" fill-opacity=".06" stroke="#2563EB" stroke-width="2" stroke-linejoin="round"/><path class="lg-hex2" d="M24 9.5 36.6 16.75v14.5L24 38.5 11.4 31.25v-14.5Z" stroke="#2563EB" stroke-opacity=".35" stroke-width="1" stroke-linejoin="round"/><path class="lg-n" d="M14.5 17.5h19M24 17.5v16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle class="lg-dot" cx="14.5" cy="17.5" r="2.6" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8"/><circle class="lg-dot" cx="33.5" cy="17.5" r="2.6" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8"/><circle class="lg-dot" cx="24" cy="33.5" r="2.6" fill="#38BDF8" stroke="#2563EB" stroke-width="1.8"/></svg><div class="ld-word">TechSystems <span>AI</span><small>admin</small></div><div class="ld-bar"><i></i></div></div>
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn menu-mobile" type="button" data-act="menu-mobile" aria-label="Abrir menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <button class="search-btn" type="button" data-act="paleta" aria-label="Buscar (Ctrl+K)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Buscar<span class="full"> lead, projeto ou case…</span></span><kbd>Ctrl K</kbd></button>
+      <span class="note">Prévia com dados de exemplo · nada é salvo</span>
+      <div class="top-actions">
+        <a class="btn btn-ghost" href="#case/novo">+ <span class="lbl">Novo case</span></a>
+        <button class="btn" type="button" data-act="novo-lead">+ <span class="lbl">Lead</span></button>
+        <button class="icon-btn" id="tema" type="button" data-act="tema" aria-label="Usar tema escuro"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      </div>
+    </header>
+    <main class="page" id="view"></main>
+  </div>
+</div>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Detalhes"></aside>
+<div class="palette" id="paleta" role="dialog" aria-modal="true" aria-label="Busca rápida"><div class="palette-box"><label class="sr-only" for="pal-in">Buscar</label><input id="pal-in" type="text" placeholder="Buscar lead, projeto, case ou página…" autocomplete="off"><div class="palette-list"></div><div class="palette-foot"><span>↑↓ navegar</span><span>Enter abrir</span><span>Esc fechar</span></div></div></div>
+<div class="preview-modal" id="preview"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+/* ===================== TechSystems AI · Painel admin (protótipo navegável) ===================== */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const brl = (v) => Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+const brl0 = (v) => Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+const rapido = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- vocabulário ---------- */
+const ETAPAS = [
+  { id: 'descoberta', label: 'Descoberta' }, { id: 'prototipo', label: 'Protótipo' }, { id: 'dev', label: 'Desenvolvimento' },
+  { id: 'testes', label: 'Testes' }, { id: 'producao', label: 'Produção' },
+];
+const LEAD_ST = [
+  { id: 'novo', label: 'Novo', cor: 'blue' }, { id: 'em_contato', label: 'Em contato', cor: 'gray' },
+  { id: 'proposta', label: 'Proposta enviada', cor: 'amber' }, { id: 'ganho', label: 'Ganho', cor: 'green' }, { id: 'perdido', label: 'Perdido', cor: 'red' },
+];
+const PROP_ST = [
+  { id: 'rascunho', label: 'Rascunho', cor: 'blue' }, { id: 'enviada', label: 'Enviada', cor: 'amber' },
+  { id: 'aceita', label: 'Aceita', cor: 'green' }, { id: 'recusada', label: 'Recusada', cor: 'red' },
+];
+const PARC_ST = { pago: ['Pago', 'green'], pendente: ['Pendente', 'amber'], avencer: ['A vencer', 'blue'], atrasado: ['Atrasado', 'red'] };
+const TIPOS = { sistema: 'Sistemas Web & ERP', ia: 'Integração com IA', mobile: 'Apps Mobile', site: 'Sites institucionais' };
+const st = (list, id) => list.find((x) => x.id === id) || list[0];
+const badge = (label, cor) => `<span class="badge b-${cor}">${esc(label)}</span>`;
+
+/* ---------- dados de exemplo ---------- */
+const DB = {
+  leads: [
+    { id: 1, nome: 'Clínica OdontoPrime', contato: 'Dra. Renata', email: 'contato@odontoprime.exemplo', whats: '5511900000001', tipo: 'ia', interesse: 'Sistema + WhatsApp IA', faixa: 'R$ 15k – R$ 30k', prazo: '1 a 3 meses', status: 'novo', min: 18, origem: 'Google (orgânico)', desc: 'Agendamento online e um assistente de IA no WhatsApp que confirma e remarca consultas.', notas: [] },
+    { id: 2, nome: 'Distribuidora Sul', contato: 'Marcos', email: 'marcos@distsul.exemplo', whats: '5551900000002', tipo: 'sistema', interesse: 'Sistema de pedidos B2B', faixa: 'R$ 10k – R$ 15k', prazo: '1 a 3 meses', status: 'proposta', min: 60 * 24 * 6, origem: 'LinkedIn', desc: 'Portal para representantes lançarem pedidos e acompanharem estoque.', notas: [{ t: '12/12 · 14:00', txt: 'Reunião feita. Precisa integrar com o ERP atual (API REST).' }, { t: '13/12 · 10:20', txt: 'Proposta de R$ 12k enviada por e-mail.' }] },
+    { id: 3, nome: 'Loja Horizonte', contato: 'Marina', email: 'marina@horizonte.exemplo', whats: '5521900000003', tipo: 'site', interesse: 'Site + catálogo', faixa: 'R$ 5k – R$ 10k', prazo: 'Até 1 mês', status: 'em_contato', min: 60 * 26, origem: 'Instagram', desc: 'Site institucional com catálogo e pedidos pelo WhatsApp.', notas: [{ t: '10/12 · 09:00', txt: 'Pediu exemplos de catálogos já feitos.' }] },
+    { id: 4, nome: 'Prado Contábil', contato: 'Paula', email: 'paula@prado.exemplo', whats: '5541900000004', tipo: 'ia', interesse: 'Extração de notas com IA', faixa: 'R$ 10k – R$ 20k', prazo: '1 a 3 meses', status: 'ganho', min: 60 * 24 * 12, origem: 'Indicação', desc: 'Ler notas fiscais e contratos e preencher o sistema automaticamente.', notas: [{ t: '02/12 · 16:00', txt: 'Proposta aceita. Entrada paga.' }] },
+    { id: 5, nome: 'Academia Movimento', contato: 'Rafael', email: 'rafael@movimento.exemplo', whats: '5531900000005', tipo: 'mobile', interesse: 'App de treinos', faixa: 'R$ 15k – R$ 30k', prazo: 'Mais de 3 meses', status: 'novo', min: 190, origem: 'GitHub', desc: 'App para alunos verem treinos, agendarem aulas e pagarem a mensalidade.', notas: [] },
+    { id: 6, nome: 'Transportes Rota', contato: 'Sérgio', email: 'sergio@rota.exemplo', whats: '5511900000006', tipo: 'sistema', interesse: 'Rastreio de entregas', faixa: 'A definir', prazo: 'Flexível', status: 'perdido', min: 60 * 24 * 20, origem: 'Google (orgânico)', desc: 'Painel de rastreio com avisos automáticos para clientes.', notas: [{ t: '28/11 · 11:00', txt: 'Optou por um sistema pronto. Retomar em 6 meses.' }] },
+    { id: 7, nome: 'Café Aroma', contato: 'Júlia', email: 'julia@aroma.exemplo', whats: '5511900000007', tipo: 'site', interesse: 'Landing page', faixa: 'Até R$ 5 mil', prazo: 'Até 1 mês', status: 'novo', min: 42, origem: 'Campanha UTM', desc: 'Landing page para o lançamento de uma linha de cafés especiais.', notas: [] },
+    { id: 8, nome: 'Imobiliária Lar', contato: 'Bruno', email: 'bruno@lar.exemplo', whats: '5511900000008', tipo: 'sistema', interesse: 'CRM de imóveis', faixa: 'R$ 15k – R$ 30k', prazo: '1 a 3 meses', status: 'em_contato', min: 60 * 50, origem: 'LinkedIn', desc: 'CRM para corretores com agenda de visitas e funil de vendas.', notas: [] },
+  ],
+  propostas: [
+    { id: 1, lead: 2, titulo: 'Sistema de pedidos B2B', status: 'enviada', dias: 4, prazo: '8 semanas', validade: '15 dias', pagamento: '40% entrada · 30% homologação · 30% entrega', escopo: 'Portal web para representantes, integração com o ERP via API e painel administrativo.', itens: [['Descoberta e protótipo', 2400], ['Backend, integrações e painel', 6800], ['Portal do representante', 2800]] },
+    { id: 2, lead: 1, titulo: 'Agendamento + assistente IA no WhatsApp', status: 'rascunho', dias: 0, prazo: '6 semanas', validade: '15 dias', pagamento: '40% entrada · 30% homologação · 30% entrega', escopo: 'Sistema de agenda, agente de IA treinado com os dados da clínica e integração com WhatsApp.', itens: [['Sistema de agendamento', 9000], ['Agente de IA + WhatsApp', 8500]] },
+    { id: 3, lead: 3, titulo: 'Site + catálogo', status: 'enviada', dias: 1, prazo: '3 semanas', validade: '10 dias', pagamento: '50% entrada · 50% entrega', escopo: 'Site institucional responsivo com catálogo e botão de pedido no WhatsApp.', itens: [['Design e desenvolvimento', 5200], ['Catálogo com painel', 2300]] },
+    { id: 4, lead: 4, titulo: 'Extração de notas com IA', status: 'aceita', dias: 12, prazo: '6 semanas', validade: '15 dias', pagamento: '40% entrada · 30% homologação · 30% entrega', escopo: 'Leitura de notas e contratos com IA, revisão humana e envio ao sistema.', itens: [['Pipeline de extração', 9800], ['Painel de revisão', 4200]] },
+  ],
+  projetos: [
+    { id: 1, nome: 'App Farmácia v1', cliente: 'Farmácia Vida', etapa: 'testes', prazo: 'amanhã', dias: 1, repo: 'github.com/seu-usuario/app-farmacia', hml: 'https://hml.app-farmacia.exemplo', prod: '', env: [['API_URL', 'https://api.app-farmacia.exemplo'], ['SUPABASE_ANON_KEY', 'eyJhbGciOi…exemplo'], ['PAGAMENTOS_TOKEN', 'tok_test_…exemplo']], check: [['Login e cadastro', true], ['Carrinho e checkout', true], ['Pagamento Pix', false], ['Publicação nas lojas', false]] },
+    { id: 2, nome: 'ERP Comercial & Frente de Caixa', cliente: 'Comercial Silva', etapa: 'dev', prazo: '20/12', dias: 9, repo: 'github.com/seu-usuario/erp-comercial', hml: 'https://hml.erp.exemplo', prod: '', env: [['DATABASE_URL', 'postgres://…exemplo']], check: [['Vendas', true], ['Estoque', true], ['Relatórios', false], ['Permissões por perfil', false]] },
+    { id: 3, nome: 'Agente IA de Triagem', cliente: 'Clínica Bem Estar', etapa: 'prototipo', prazo: '05/01', dias: 25, repo: 'github.com/seu-usuario/agente-triagem', hml: '', prod: '', env: [['LLM_API_KEY', 'sk-…exemplo']], check: [['Base de conhecimento', true], ['Fluxo de triagem', false], ['Integração WhatsApp', false]] },
+    { id: 4, nome: 'Extração de notas com IA', cliente: 'Prado Contábil', etapa: 'descoberta', prazo: '20/01', dias: 40, repo: '', hml: '', prod: '', env: [], check: [['Levantar tipos de documento', false], ['Definir campos', false]] },
+    { id: 5, nome: 'Catálogo Automotivo', cliente: 'Auto Peças Norte', etapa: 'producao', prazo: 'entregue', dias: 99, repo: 'github.com/seu-usuario/catalogo-auto', hml: '', prod: 'https://catalogo.exemplo', env: [], check: [['Catálogo', true], ['Busca por modelo', true], ['Painel admin', true]] },
+  ],
+  parcelas: [
+    { id: 1, proj: 1, desc: '40% Entrada', valor: 7200, venc: '05/11', status: 'pago' },
+    { id: 2, proj: 1, desc: '30% Homologação', valor: 5400, venc: '12/12', status: 'pendente' },
+    { id: 3, proj: 1, desc: '30% Entrega', valor: 5400, venc: '20/12', status: 'avencer' },
+    { id: 4, proj: 2, desc: '40% Entrada', valor: 8800, venc: '20/11', status: 'pago' },
+    { id: 5, proj: 2, desc: '30% Homologação', valor: 6600, venc: '08/12', status: 'atrasado' },
+    { id: 6, proj: 3, desc: '50% Entrada', valor: 6000, venc: '01/12', status: 'pago' },
+    { id: 7, proj: 4, desc: '40% Entrada', valor: 5600, venc: '03/12', status: 'pago' },
+    { id: 8, proj: 4, desc: '30% Homologação', valor: 4200, venc: '10/01', status: 'avencer' },
+  ],
+  contratos: [
+    { id: 1, cliente: 'Auto Peças Norte', plano: 'Suporte & evolução', valor: 690, prox: '10/01', ativo: true },
+    { id: 2, cliente: 'Farmácia Vida', plano: 'Hospedagem + monitoramento', valor: 290, prox: '15/01', ativo: true },
+    { id: 3, cliente: 'Clínica Bem Estar', plano: 'Agente IA (uso + manutenção)', valor: 480, prox: '05/01', ativo: true },
+  ],
+  cases: [
+    { id: 1, titulo: 'App & Backoffice Farmácia', segmento: 'Farmácia', categoria: 'Mobile + Web', stack: ['Flutter', 'Python', 'PostgreSQL'], home: true, publicado: true, desafio: 'Pedidos por telefone e estoque desencontrado entre lojas.', solucao: 'App de pedidos com backoffice único para estoque e entregas.', resultado: '[SEU RESULTADO]', arquitetura: 'App Flutter → API Python → PostgreSQL; painel web para a equipe.', demo: '', repo: '' },
+    { id: 2, titulo: 'ERP Comercial & Frente de Caixa', segmento: 'Varejo', categoria: 'Sistema Web', stack: ['React', 'Node.js', 'SQL'], home: true, publicado: true, desafio: 'Caixa e estoque em sistemas separados.', solucao: 'ERP leve com PDV integrado e relatórios.', resultado: '[SEU RESULTADO]', arquitetura: 'React + API Node.js + banco SQL.', demo: '', repo: '' },
+    { id: 3, titulo: 'Agente IA de Triagem & Suporte', segmento: 'Saúde', categoria: 'Inteligência Artificial', stack: ['Python', 'LLM', 'API'], home: true, publicado: true, desafio: 'Equipe sobrecarregada com perguntas repetidas.', solucao: 'Agente de IA com base de conhecimento e passagem para humano.', resultado: '[SEU RESULTADO]', arquitetura: 'Python + LLM via API + busca semântica (RAG).', demo: '', repo: '' },
+    { id: 4, titulo: 'Plataforma Catálogo Automotivo', segmento: 'Autopeças', categoria: 'Site + Admin', stack: ['HTML/JS', 'SQLite'], home: false, publicado: false, desafio: 'Clientes não achavam a peça certa.', solucao: 'Catálogo com busca por modelo e painel de cadastro.', resultado: '[SEU RESULTADO]', arquitetura: 'Site estático + API leve + SQLite.', demo: '', repo: '' },
+  ],
+  servicos: [
+    { id: 1, titulo: 'Sistemas Web & ERP/CRM', ativo: true, captando: true, destaque: true },
+    { id: 2, titulo: 'Sites & aplicações web', ativo: true, captando: false, destaque: false },
+    { id: 3, titulo: 'Apps mobile', ativo: true, captando: true, destaque: false },
+    { id: 4, titulo: 'IA & automação', ativo: true, captando: true, destaque: true },
+  ],
+  stack: {
+    'Frontend / Mobile': ['React', 'Next.js', 'Flutter', 'React Native'],
+    'Backend / APIs': ['Node.js', 'Python', 'FastAPI'],
+    'Banco de dados / Cloud': ['PostgreSQL', 'Supabase', 'Docker', 'AWS'],
+    'Inteligência Artificial': ['OpenAI / LLM', 'RAG', 'Embeddings'],
+  },
+  faqs: [
+    { id: 1, q: 'Quanto tempo leva um projeto?', a: 'Depende do escopo; sites levam [X semanas].', ativo: true },
+    { id: 2, q: 'Como funciona o pagamento?', a: '[Ex.: 40% entrada, 30% homologação, 30% entrega].', ativo: true },
+    { id: 3, q: 'Vocês dão suporte depois da entrega?', a: 'Sim, com garantia e planos mensais.', ativo: true },
+    { id: 4, q: 'O código fica comigo?', a: '[Defina conforme seu contrato].', ativo: false },
+  ],
+  ia: {
+    ativo: true, modelo: 'Modelo rápido (baixo custo)',
+    prompt: 'Você é o assistente comercial da TechSystems AI. Responda em português, de forma curta e simpática. Explique os serviços (sistemas, sites, apps e IA), nunca invente preços: indique a seção de Preços ou ofereça o formulário de orçamento. Se a pessoa quiser falar com humano, passe o link do WhatsApp.',
+    saudacao: 'Oi! Sou o assistente da TechSystems AI. Posso te ajudar a entender qual solução faz sentido para o seu negócio?',
+    porIp: 20, porSessao: 12, tokens: 400, orcamento: 150, gasto: 38.4,
+    historico: [['Quanto custa um site?', 42, 'há 2 h'], ['Vocês fazem automação no WhatsApp?', 31, 'há 40 min'], ['Quanto tempo leva um app?', 18, 'ontem'], ['Vocês fazem loja virtual?', 11, 'há 3 h'], ['Dá para integrar com meu ERP?', 9, 'há 1 dia'], ['Atendem fora de SP?', 6, 'há 2 dias']],
+  },
+  analytics: {
+    visitas: 1420, cliques: 184, leads: 22, fechados: 6,
+    origem: [['Google (orgânico)', 38], ['LinkedIn', 22], ['Indicação', 15], ['Instagram', 12], ['GitHub', 8], ['Campanhas (UTM)', 5]],
+    paginas: [['Início', '/', 980, '0:48'], ['Projetos', '/#projetos', 512, '1:32'], ['IA & Automação', '/#ia', 344, '1:10'], ['Preços', '/#inicio/precos', 301, '0:55'], ['Orçamento', '/#orcamento', 210, '1:45'], ['Sobre', '/#sobre', 126, '0:40']],
+  },
+  config: {
+    webhooks: [
+      { id: 'whatsapp', canal: 'WhatsApp', ativo: true, alvo: '+55 (00) 00000-0000' },
+      { id: 'telegram', canal: 'Telegram', ativo: false, alvo: '' },
+      { id: 'discord', canal: 'Discord', ativo: true, alvo: 'https://discord.com/api/webhooks/…' },
+      { id: 'email', canal: 'E-mail', ativo: true, alvo: 'voce@exemplo.com' },
+    ],
+    dois: true, magic: false, backupAuto: true, ultimoBackup: 'hoje, 03:00',
+    sessoes: [['Chrome · Windows', 'São Paulo · agora', true], ['Safari · iPhone', 'São Paulo · há 2 h', false]],
+  },
+};
+const lead = (id) => DB.leads.find((l) => l.id === Number(id));
+const totalProp = (p) => p.itens.reduce((s, i) => s + Number(i[1] || 0), 0);
+const tempo = (min) => (min < 60 ? `há ${min} min` : min < 60 * 24 ? `há ${Math.round(min / 60)} h` : `há ${Math.round(min / 1440)} dias`);
+
+/* ---------- ícones ---------- */
+const I = {
+  dash: '<path d="M3 13h8V3H3zM13 21h8V11h-8zM3 21h8v-6H3zM13 3v6h8V3z"/>',
+  leads: '<path d="M4 4h16v12H5.2L4 17.2z"/><path d="M8 9h8M8 12h5"/>',
+  propostas: '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>',
+  projetos: '<path d="M3 7h18M3 12h18M3 17h12"/><circle cx="19" cy="17" r="2"/>',
+  financeiro: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>',
+  portfolio: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5"/>',
+  conteudo: '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>',
+  ia: '<rect x="5" y="7" width="14" height="12" rx="3"/><path d="M12 3v4M9 12h.01M15 12h.01M9 16h6"/>',
+  analytics: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  config: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',
+  site: '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
+  sair: '<path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 16l4-4-4-4M14 12H4"/>',
+  busca: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
+  sol: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  lua: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
+  menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
+  fechar: '<path d="M6 6l12 12M18 6L6 18"/>',
+  colapsar: '<path d="M15 6l-6 6 6 6"/>',
+  chev: '<path d="M9 6l6 6-6 6"/>',
+  lista: '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
+  kanban: '<rect x="3" y="4" width="5" height="16" rx="1"/><rect x="10" y="4" width="5" height="10" rx="1"/><rect x="17" y="4" width="4" height="13" rx="1"/>',
+  alerta: '<path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>',
+  relogio: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  pacote: '<path d="M21 8l-9-5-9 5 9 5 9-5zM3 8v8l9 5 9-5V8"/>',
+  wa: '<path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.5A8.4 8.4 0 1 1 21 11.5z"/>',
+  olho: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  copiar: '<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>',
+  mais: '<path d="M12 5v14M5 12h14"/>',
+};
+const ico = (k, s = 18) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k]}</svg>`;
+const LOGO = (s) => `<svg width="${s}" height="${s}" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path class="lg-hex" d="M24 3.5 41.8 13.75v20.5L24 44.5 6.2 34.25v-20.5Z" fill="#2563EB" fill-opacity=".06" stroke="#2563EB" stroke-width="2" stroke-linejoin="round"/><path class="lg-hex2" d="M24 9.5 36.6 16.75v14.5L24 38.5 11.4 31.25v-14.5Z" stroke="#2563EB" stroke-opacity=".35" stroke-width="1" stroke-linejoin="round"/><path class="lg-n" d="M14.5 17.5h19M24 17.5v16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle class="lg-dot" cx="14.5" cy="17.5" r="2.6" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8"/><circle class="lg-dot" cx="33.5" cy="17.5" r="2.6" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8"/><circle class="lg-dot" cx="24" cy="33.5" r="2.6" fill="#38BDF8" stroke="#2563EB" stroke-width="1.8"/></svg>`;
+
+/* ---------- menu lateral ---------- */
+function MENU() {
+  const c = (s) => DB.leads.filter((l) => l.status === s).length;
+  const pc = (s) => DB.propostas.filter((p) => p.status === s).length;
+  const ec = (e) => DB.projetos.filter((p) => p.etapa === e).length;
+  const novos = c('novo');
+  return [
+    { rot: 'Visão geral', itens: [{ id: 'dash', label: 'Dashboard', href: '#dash' }] },
+    { rot: 'Comercial', itens: [
+      { id: 'leads', label: 'Leads & CRM', badge: novos, warn: true, subs: [['Todos', '#leads', DB.leads.length], ['Novos', '#leads?f=novo', novos], ['Em contato', '#leads?f=em_contato', c('em_contato')], ['Proposta enviada', '#leads?f=proposta', c('proposta')], ['Ganhos', '#leads?f=ganho', c('ganho')], ['Perdidos', '#leads?f=perdido', c('perdido')], ['Funil (Kanban)', '#leads?view=kanban']] },
+      { id: 'propostas', label: 'Propostas', badge: pc('enviada'), subs: [['Todas', '#propostas', DB.propostas.length], ['Rascunhos', '#propostas?f=rascunho', pc('rascunho')], ['Enviadas', '#propostas?f=enviada', pc('enviada')], ['Aceitas', '#propostas?f=aceita', pc('aceita')], ['Recusadas', '#propostas?f=recusada', pc('recusada')], ['+ Nova proposta', '#proposta/nova', null, true]] },
+    ] },
+    { rot: 'Entrega', itens: [
+      { id: 'projetos', label: 'Projetos Ativos', subs: [['Kanban de etapas', '#projetos'], ['Lista', '#projetos?view=lista'], ...ETAPAS.map((e) => [e.label, `#projetos?view=lista&etapa=${e.id}`, ec(e.id)])] },
+      { id: 'financeiro', label: 'Financeiro & Contratos', subs: [['Recebíveis', '#financeiro'], ['Atrasados', '#financeiro?f=atrasado', DB.parcelas.filter((p) => p.status === 'atrasado').length], ['A receber', '#financeiro?f=areceber'], ['Contratos de manutenção', '#financeiro?tab=contratos', DB.contratos.length]] },
+    ] },
+    { rot: 'Site & portfólio', itens: [
+      { id: 'portfolio', label: 'Portfólio & Cases', subs: [['Todos os cases', '#portfolio', DB.cases.length], ['Publicados', '#portfolio?f=publicados', DB.cases.filter((x) => x.publicado).length], ['Rascunhos', '#portfolio?f=rascunhos', DB.cases.filter((x) => !x.publicado).length], ['Destaques da home', '#portfolio?f=home', DB.cases.filter((x) => x.home).length], ['+ Novo case', '#case/novo', null, true]] },
+      { id: 'conteudo', label: 'Serviços & Stack', subs: [['Frentes de serviço', '#conteudo'], ['Matriz de tecnologias', '#conteudo?tab=stack'], ['Perguntas frequentes', '#conteudo?tab=faq', DB.faqs.length]] },
+      { id: 'ia', label: 'Demos & IA', subs: [['Agente do site', '#ia'], ['Limites de uso', '#ia/limites'], ['Histórico de perguntas', '#ia/historico']] },
+    ] },
+    { rot: 'Dados & sistema', itens: [
+      { id: 'analytics', label: 'Analytics & Conversão', subs: [['Visão geral', '#analytics'], ['Origem dos leads', '#analytics/origem'], ['Páginas mais vistas', '#analytics/paginas'], ['Funil do site', '#analytics/funil']] },
+      { id: 'config', label: 'Configurações', subs: [['SEO global', '#config'], ['Contatos', '#config/contatos'], ['Webhooks', '#config/webhooks'], ['Segurança (2FA)', '#config/seguranca'], ['Backup', '#config/backup']] },
+    ] },
+  ];
+}
+const PAI = { proposta: 'propostas', case: 'portfolio' };
+const abertos = {};
+
+function renderSidebar() {
+  const nav = MENU().map((g) => `<p class="nav-label">${g.rot}</p>` + g.itens.map((it) => {
+    if (!it.subs) return `<a class="nav-item" href="${it.href}" data-nav title="${it.label}">${ico(it.id)}<span class="txt">${it.label}</span></a>`;
+    const badgeH = it.badge ? `<span class="count${it.warn ? '' : ''}">${it.badge}</span>` : '';
+    const subs = it.subs.map(([l, h, n, add]) => `<a href="${h}" data-nav${add ? ' class="add"' : ''}>${l}${n !== undefined && n !== null ? `<span class="n">${n}</span>` : ''}</a>`).join('');
+    return `<div class="nav-group${abertos[it.id] ? ' open' : ''}" data-group="${it.id}"><button type="button" class="nav-item nav-toggle" aria-expanded="${!!abertos[it.id]}" title="${it.label}">${ico(it.id)}<span class="txt">${it.label}</span>${badgeH}<svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I.chev}</svg></button><div class="sub">${subs}</div></div>`;
+  }).join('')).join('');
+  $('#sidebar').innerHTML = `
+    <div class="side-top"><a class="brand" href="#dash" data-nav>${LOGO(30)}<b>TechSystems <span>AI</span></b><small>admin</small></a>
+      <button class="collapse-btn" type="button" data-act="colapsar" aria-label="Recolher menu" title="Recolher menu">${ico('colapsar', 16)}</button></div>
+    <nav class="side-nav" aria-label="Menu do painel">${nav}</nav>
+    <div class="side-foot">
+      <a class="nav-item" href="https://SEU-USUARIO.github.io" target="_blank" rel="noopener" title="Ver o site">${ico('site')}<span class="txt">Ver o site ↗</span></a>
+      <div class="me"><span class="avatar" aria-hidden="true">V</span><span>voce@exemplo.com</span></div>
+      <button class="nav-item" type="button" data-act="sair" title="Sair">${ico('sair')}<span class="txt">Sair</span></button>
+    </div>`;
+}
+
+/* ---------- utilidades de interface ---------- */
+function toast(msg) {
+  const t = $('#toast'); t.textContent = msg; t.classList.add('on');
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('on'), 2400);
+}
+function drawer(titulo, corpo, rodape = '') {
+  $('#drawer').innerHTML = `<div class="drawer-head"><h2>${titulo}</h2><button class="icon-btn" type="button" data-act="fechar-drawer" aria-label="Fechar">${ico('fechar')}</button></div>
+    <div class="drawer-body">${corpo}</div>${rodape ? `<div class="drawer-foot">${rodape}</div>` : ''}`;
+  $('#drawer').classList.add('on'); $('#scrim').classList.add('on');
+  setTimeout(() => $('#drawer .drawer-head button').focus(), 50);
+}
+function fecharDrawer() { $('#drawer').classList.remove('on'); $('#scrim').classList.remove('on'); }
+const sw = (on, act, id, label) => `<button type="button" class="switch" role="switch" aria-checked="${!!on}" data-act="${act}" data-id="${id}" aria-label="${esc(label)}"></button>`;
+async function copiar(txt) {
+  try { await navigator.clipboard.writeText(txt); toast('Copiado!'); } catch (_) { toast('Não foi possível copiar nesta prévia'); }
+}
+
+/* ---------- tela de carregamento ---------- */
+const loader = () => $('#loader');
+function showLoader() { const l = loader(); l.classList.remove('hide', 'run'); void l.offsetWidth; l.classList.add('run'); }
+function hideLoader() { loader().classList.add('hide'); }
+
+/* ===================== TELAS ===================== */
+const V = {};
+
+/* ---- Dashboard ---- */
+V.dash = () => {
+  const enviadas = DB.propostas.filter((p) => p.status === 'enviada');
+  const negociacao = enviadas.reduce((s, p) => s + totalProp(p), 0);
+  const ganhos = DB.leads.filter((l) => l.status === 'ganho').length;
+  const decididos = DB.leads.filter((l) => ['ganho', 'perdido', 'proposta'].includes(l.status)).length;
+  const ativos = DB.projetos.filter((p) => p.etapa !== 'producao');
+  const receita = DB.parcelas.filter((p) => p.status !== 'pago').reduce((s, p) => s + p.valor, 0);
+  const alertas = [
+    ...DB.leads.filter((l) => l.status === 'novo').sort((a, b) => b.min - a.min).map((l) => ({ cor: l.min > 120 ? 'red' : 'blue', tag: l.min > 120 ? 'Sem resposta' : 'Novo lead', ico: 'leads', titulo: `${l.nome} — ${l.interesse}`, sub: `Recebido ${tempo(l.min)}${l.min > 120 ? ' · passou de 2 h sem primeiro contato' : ''}`, href: `#leads?lead=${l.id}`, acao: 'Responder' })),
+    ...enviadas.filter((p) => p.dias > 3).map((p) => ({ cor: 'amber', tag: 'Follow-up', ico: 'relogio', titulo: `${lead(p.lead).nome} — Proposta ${brl0(totalProp(p))}`, sub: `Enviada há ${p.dias} dias sem resposta`, href: `#proposta/${p.id}`, acao: 'Ver proposta' })),
+    ...DB.projetos.filter((p) => p.dias <= 2 && p.etapa !== 'producao').map((p) => ({ cor: 'amber', tag: 'Entrega', ico: 'pacote', titulo: `${p.nome} — ${st(ETAPAS, p.etapa).label}`, sub: `Prazo: ${p.prazo}`, href: `#projetos?projeto=${p.id}`, acao: 'Abrir' })),
+    ...DB.parcelas.filter((p) => p.status === 'atrasado').map((p) => ({ cor: 'red', tag: 'Atrasado', ico: 'financeiro', titulo: `${DB.projetos.find((x) => x.id === p.proj).nome} — ${p.desc}`, sub: `${brl(p.valor)} · venceu em ${p.venc}`, href: '#financeiro?f=atrasado', acao: 'Cobrar' })),
+  ];
+  const porTipo = Object.keys(TIPOS).map((k) => [TIPOS[k], DB.leads.filter((l) => l.tipo === k).length]);
+  const tot = porTipo.reduce((s, x) => s + x[1], 0) || 1;
+  const A = DB.analytics;
+  const cor = { red: 'var(--red-fg)', amber: 'var(--amber-fg)', blue: 'var(--blue-fg)' };
+  const bgc = { red: 'var(--red-bg)', amber: 'var(--amber-bg)', blue: 'var(--blue-bg)' };
+  return `
+  <div class="page-head"><div><span class="crumb">Visão geral · dezembro 2026</span><h1>Painel do desenvolvedor</h1></div>
+</div>
+  <div class="grid g5">
+    <div class="card kpi"><span class="label">Leads no mês</span><span class="value">${DB.leads.length} contatos</span><span class="sub2"><span class="up">+37%</span> vs. novembro</span></div>
+    <div class="card kpi"><span class="label">Em negociação</span><span class="value mono" style="font-size:22px">${brl(negociacao)}</span><span class="sub2">${enviadas.length} propostas abertas</span></div>
+    <div class="card kpi"><span class="label">Taxa de fechamento</span><span class="value">${Math.round((ganhos / (decididos || 1)) * 100)}%</span><span class="sub2">${ganhos} ganhos de ${decididos} decididos</span></div>
+    <div class="card kpi"><span class="label">Projetos ativos</span><span class="value">${ativos.length} projetos</span><span class="sub2">em execução · ${DB.projetos.filter((p) => p.etapa === 'testes').length} em testes</span></div>
+    <div class="card kpi"><span class="label">Receita prevista</span><span class="value mono" style="font-size:22px">${brl0(receita)}</span><span class="sub2">parcelas a receber</span></div>
+  </div>
+  <section class="card"><div class="page-head" style="align-items:center"><h2>${ico('alerta', 16)} Ações prioritárias</h2><span class="muted" style="font-size:13px">${alertas.length} itens</span></div>
+    ${alertas.map((a) => `<div class="alert"><span class="ico" style="background:${bgc[a.cor]};color:${cor[a.cor]}">${ico(a.ico)}</span><div class="txt"><span class="badge b-${a.cor}" style="margin-bottom:4px">${a.tag}</span><br>${esc(a.titulo)}<small>${esc(a.sub)}</small></div><a class="btn btn-ghost btn-sm" href="${a.href}">${a.acao}</a></div>`).join('')}
+  </section>
+  <div class="grid g2">
+    <section class="card"><h2>Demanda por tipo de solução</h2><div class="bars">${porTipo.map(([n, v]) => { const p = Math.round((v / tot) * 100); return `<div class="bar"><span>${n}</span><div class="track"><div class="fill" style="width:${p}%"></div></div><span class="pct">${p}%</span></div>`; }).join('')}</div></section>
+    <section class="card"><h2>Funil do site (30 dias)</h2>${funil(A)}</section>
+  </div>`;
+};
+function funil(A) {
+  const passos = [['Visitas únicas', A.visitas, ''], ['Cliques em orçamento', A.cliques, `${((A.cliques / A.visitas) * 100).toFixed(1)}%`], ['Leads enviados', A.leads, `${((A.leads / A.cliques) * 100).toFixed(1)}%`], ['Propostas fechadas', A.fechados, `${((A.fechados / A.leads) * 100).toFixed(1)}%`]];
+  return `<div class="funnel">${passos.map(([n, v, p], i) => `<div class="fstep"><div class="fb" style="width:${Math.max(28, 100 - i * 22)}%">${v.toLocaleString('pt-BR')} · ${n}</div><small>${p}</small></div>`).join('')}</div>`;
+}
+
+/* ---- Leads & CRM ---- */
+V.leads = (p) => {
+  const f = p.get('f') || '';
+  const view = p.get('view') || 'lista';
+  const lista = DB.leads.filter((l) => !f || l.status === f);
+  const filtros = [['', 'Todos', DB.leads.length], ...LEAD_ST.map((s) => [s.id, s.label, DB.leads.filter((l) => l.status === s.id).length])];
+  const head = `<div class="page-head"><div><h1>Leads & CRM</h1><p>Contatos vindos do site. Clique em um lead para atender sem sair da lista.</p></div>
+    <div class="actions"><div class="seg" role="group" aria-label="Visualização">
+      <button type="button" data-act="view" data-view="lista" aria-pressed="${view === 'lista'}">${ico('lista', 15)} Lista</button>
+      <button type="button" data-act="view" data-view="kanban" aria-pressed="${view === 'kanban'}">${ico('kanban', 15)} Kanban</button></div>
+      <button class="btn" type="button" data-act="novo-lead">${ico('mais', 16)} Lead</button></div></div>`;
+  if (view === 'kanban') {
+    return head + `<p class="muted" style="font-size:13.5px">Arraste os cards entre as colunas para mudar a etapa do funil.</p><div class="kanban" data-kanban="leads">${LEAD_ST.map((s) => {
+      const cards = DB.leads.filter((l) => l.status === s.id);
+      return `<div class="col" data-col="${s.id}"><div class="col-head">${badge(s.label, s.cor)}<span class="n">${cards.length}</span></div>${cards.map((l) => `<div class="kcard" draggable="true" data-card="${l.id}" data-act="abrir-lead" data-id="${l.id}" tabindex="0"><b>${esc(l.nome)}</b><small>${esc(l.interesse)}</small><div class="foot"><span class="mono" style="font-size:12px">${esc(l.faixa)}</span><small>${tempo(l.min)}</small></div></div>`).join('')}</div>`;
+    }).join('')}</div>`;
+  }
+  return head + `<nav class="filters" aria-label="Filtrar por status">${filtros.map(([id, n, c]) => `<a href="#leads${id ? '?f=' + id : ''}" aria-current="${f === id ? 'true' : 'false'}">${n} (${c})</a>`).join('')}</nav>
+  <div class="table-wrap"><table><thead><tr><th>Lead / empresa</th><th>Interesse</th><th>Investimento</th><th>Prazo</th><th>Origem</th><th>Status</th><th>Recebido</th></tr></thead><tbody>
+  ${lista.map((l) => `<tr class="click" data-act="abrir-lead" data-id="${l.id}" tabindex="0"><td><b>${esc(l.nome)}</b><div class="muted" style="font-size:13px">${esc(l.contato)}</div></td><td>${esc(l.interesse)}</td><td class="mono" style="font-size:13px">${esc(l.faixa)}</td><td>${esc(l.prazo)}</td><td>${esc(l.origem)}</td><td>${badge(st(LEAD_ST, l.status).label, st(LEAD_ST, l.status).cor)}</td><td class="muted">${tempo(l.min)}</td></tr>`).join('') || '<tr><td colspan="7" class="empty">Nenhum lead com esse status.</td></tr>'}
+  </tbody></table></div>`;
+};
+function abrirLead(id) {
+  const l = lead(id);
+  const msg = encodeURIComponent(`Olá, ${l.contato}! Aqui é da TechSystems AI. Recebi seu pedido sobre "${l.interesse}" e queria entender melhor o que você precisa. Podemos conversar?`);
+  const corpo = `
+    <div class="actions">${badge(st(LEAD_ST, l.status).label, st(LEAD_ST, l.status).cor)}<span class="muted" style="font-size:13px">Recebido ${tempo(l.min)} · ${esc(l.origem)}</span></div>
+    <a class="btn btn-wa" href="https://wa.me/${l.whats}?text=${msg}" target="_blank" rel="noopener">${ico('wa', 16)} Abrir conversa no WhatsApp</a>
+    <dl class="info"><dt>Contato</dt><dd>${esc(l.contato)}</dd><dt>E-mail</dt><dd><a href="mailto:${esc(l.email)}">${esc(l.email)}</a></dd><dt>Interesse</dt><dd>${esc(TIPOS[l.tipo])} · ${esc(l.interesse)}</dd><dt>Investimento</dt><dd class="mono" style="font-size:13.5px">${esc(l.faixa)}</dd><dt>Prazo desejado</dt><dd>${esc(l.prazo)}</dd></dl>
+    <div><h3 style="font-size:14px;margin-bottom:6px">Problema descrito</h3><p style="color:var(--soft)">${esc(l.desc)}</p></div>
+    <label>Etapa do funil<select data-act="status-lead" data-id="${l.id}">${LEAD_ST.map((s) => `<option value="${s.id}"${s.id === l.status ? ' selected' : ''}>${s.label}</option>`).join('')}</select></label>
+    <div><h3 style="font-size:14px;margin-bottom:10px">Anotações</h3>
+      <ul class="timeline" id="notas">${l.notas.map((n) => `<li><small>${esc(n.t)}</small>${esc(n.txt)}</li>`).join('') || '<li class="muted" style="list-style:none">Nenhuma anotação ainda.</li>'}</ul></div>
+    <label>Nova anotação<textarea id="nova-nota" rows="3" placeholder="Ex.: Reunião feita dia 12/12, precisa integrar ERP com agente de IA"></textarea></label>
+    <button class="btn btn-ghost" type="button" data-act="add-nota" data-id="${l.id}" style="align-self:flex-start">Adicionar anotação</button>`;
+  drawer(esc(l.nome), corpo, `<button class="btn btn-ghost" type="button" data-act="converter" data-id="${l.id}">Converter em projeto ativo</button><a class="btn" href="#proposta/nova?lead=${l.id}">Gerar proposta</a>`);
+}
+
+/* ---- Propostas ---- */
+V.propostas = (p) => {
+  const f = p.get('f') || '';
+  const lista = DB.propostas.filter((x) => !f || x.status === f);
+  return `<div class="page-head"><div><h1>Propostas & Escopos</h1><p>Monte propostas com itens, prazos e condições, e acompanhe o aceite.</p></div><a class="btn" href="#proposta/nova">${ico('mais', 16)} Nova proposta</a></div>
+  <nav class="filters">${[['', 'Todas'], ...PROP_ST.map((s) => [s.id, s.label + 's'])].map(([id, n]) => `<a href="#propostas${id ? '?f=' + id : ''}" aria-current="${f === id}">${n.replace('Aceitas', 'Aceitas').replace('Rascunhos', 'Rascunhos')}</a>`).join('')}</nav>
+  <div class="table-wrap"><table><thead><tr><th>Cliente</th><th>Proposta</th><th>Valor</th><th>Prazo</th><th>Status</th><th>Enviada</th></tr></thead><tbody>
+  ${lista.map((x) => { const s = st(PROP_ST, x.status); return `<tr class="click" data-act="ir" data-href="#proposta/${x.id}" tabindex="0"><td><b>${esc(lead(x.lead).nome)}</b></td><td>${esc(x.titulo)}</td><td class="mono">${brl(totalProp(x))}</td><td>${esc(x.prazo)}</td><td>${badge(s.label, s.cor)}</td><td class="muted">${x.status === 'rascunho' ? '—' : x.dias === 0 ? 'hoje' : `há ${x.dias} dias`}</td></tr>`; }).join('') || '<tr><td colspan="6" class="empty">Nenhuma proposta aqui.</td></tr>'}
+  </tbody></table></div>`;
+};
+V.proposta = (p, id) => {
+  let x = DB.propostas.find((y) => y.id === Number(id));
+  if (!x) {
+    const l = lead(p.get('lead')) || DB.leads[0];
+    x = { id: 0, lead: l.id, titulo: l.interesse, status: 'rascunho', dias: 0, prazo: '', validade: '15 dias', pagamento: '40% entrada · 30% homologação · 30% entrega', escopo: l.desc, itens: [['Descoberta e protótipo', 0], ['Desenvolvimento', 0]] };
+  }
+  const s = st(PROP_ST, x.status);
+  return `<div class="page-head"><div><a class="crumb" href="#propostas">← Propostas</a><h1 style="margin-top:4px">${x.id ? esc(x.titulo) : 'Nova proposta'}</h1></div>${badge(s.label, s.cor)}</div>
+  <form class="grid g2" style="align-items:start" data-form="proposta" data-id="${x.id}" onsubmit="return false">
+    <section class="card"><h2>Escopo</h2>
+      <label>Cliente<select name="lead">${DB.leads.map((l) => `<option value="${l.id}"${l.id === x.lead ? ' selected' : ''}>${esc(l.nome)}</option>`).join('')}</select></label>
+      <label>Título<input name="titulo" value="${esc(x.titulo)}"></label>
+      <label>Descrição do escopo<textarea name="escopo" rows="5">${esc(x.escopo)}</textarea></label>
+      <div class="form-grid"><label>Prazo de entrega<input name="prazo" value="${esc(x.prazo)}" placeholder="Ex.: 6 semanas"></label><label>Validade<input name="validade" value="${esc(x.validade)}"></label></div>
+      <label>Condições de pagamento<input name="pagamento" value="${esc(x.pagamento)}"></label>
+    </section>
+    <section class="card"><h2>Itens e valores</h2>
+      <div id="itens">${x.itens.map((it) => itemLinha(it[0], it[1])).join('')}</div>
+      <button class="btn btn-ghost btn-sm" type="button" data-act="add-item" style="align-self:flex-start">${ico('mais', 14)} Adicionar item</button>
+      <div class="row" style="border-top:1px solid var(--border)"><b>Total</b><b class="mono" id="total-prop" style="font-size:20px">${brl(totalProp(x))}</b></div>
+      <label>Status<select name="status">${PROP_ST.map((y) => `<option value="${y.id}"${y.id === x.status ? ' selected' : ''}>${y.label}</option>`).join('')}</select></label>
+      <div class="actions" style="justify-content:space-between"><button class="btn btn-ghost" type="button" data-act="copiar-proposta">${ico('copiar', 15)} Copiar resumo</button>
+        <div class="actions"><button class="btn btn-ghost" type="button" data-act="enviar-proposta">Marcar como enviada</button><button class="btn" type="button" data-act="salvar-proposta">Salvar</button></div></div>
+    </section>
+  </form>`;
+};
+const itemLinha = (d, v) => `<div class="form-grid item" style="grid-template-columns:1fr 140px 36px;align-items:end;margin-bottom:10px"><label>Item<input class="it-d" value="${esc(d)}"></label><label>Valor (R$)<input class="it-v mono" type="number" min="0" step="50" value="${v}"></label><button class="icon-btn" type="button" data-act="del-item" aria-label="Remover item">${ico('fechar', 15)}</button></div>`;
+function lerProposta(form) {
+  const fd = new FormData(form);
+  return { lead: Number(fd.get('lead')), titulo: fd.get('titulo'), escopo: fd.get('escopo'), prazo: fd.get('prazo'), validade: fd.get('validade'), pagamento: fd.get('pagamento'), status: fd.get('status'), itens: $$('.item', form).map((r) => [$('.it-d', r).value, Number($('.it-v', r).value || 0)]) };
+}
+
+/* ---- Projetos ativos ---- */
+V.projetos = (p) => {
+  const view = p.get('view') || 'kanban';
+  const etapa = p.get('etapa') || '';
+  const head = `<div class="page-head"><div><h1>Projetos Ativos</h1><p>Clientes fechados, etapas, links, checklists e variáveis de ambiente.</p></div>
+    <div class="seg" role="group" aria-label="Visualização"><button type="button" data-act="view" data-view="kanban" aria-pressed="${view === 'kanban'}">${ico('kanban', 15)} Kanban</button><button type="button" data-act="view" data-view="lista" aria-pressed="${view === 'lista'}">${ico('lista', 15)} Lista</button></div></div>`;
+  const prog = (x) => Math.round(((ETAPAS.findIndex((e) => e.id === x.etapa) + 1) / ETAPAS.length) * 100);
+  if (view === 'kanban') {
+    return head + `<p class="muted" style="font-size:13.5px">Arraste um projeto para a próxima etapa ou clique para ver os detalhes.</p><div class="kanban" data-kanban="projetos">${ETAPAS.map((e) => {
+      const cards = DB.projetos.filter((x) => x.etapa === e.id);
+      return `<div class="col" data-col="${e.id}"><div class="col-head">${e.label}<span class="n">${cards.length}</span></div>${cards.map((x) => { const feitos = x.check.filter((c) => c[1]).length; return `<div class="kcard" draggable="true" data-card="${x.id}" data-act="abrir-projeto" data-id="${x.id}" tabindex="0"><b>${esc(x.nome)}</b><small>${esc(x.cliente)}</small><div class="progress"><span style="width:${prog(x)}%"></span></div><div class="foot"><small>✓ ${feitos}/${x.check.length}</small>${x.dias <= 2 && x.etapa !== 'producao' ? badge('Prazo: ' + x.prazo, 'amber') : `<small>${esc(x.prazo)}</small>`}</div></div>`; }).join('')}</div>`;
+    }).join('')}</div>`;
+  }
+  const lista = DB.projetos.filter((x) => !etapa || x.etapa === etapa);
+  return head + `<nav class="filters">${[['', 'Todas as etapas'], ...ETAPAS.map((e) => [e.id, e.label])].map(([id, n]) => `<a href="#projetos?view=lista${id ? '&etapa=' + id : ''}" aria-current="${etapa === id}">${n}</a>`).join('')}</nav>
+  <div class="table-wrap"><table><thead><tr><th>Projeto</th><th>Cliente</th><th>Etapa</th><th style="width:22%">Progresso</th><th>Prazo</th><th>Repositório</th></tr></thead><tbody>
+  ${lista.map((x) => `<tr class="click" data-act="abrir-projeto" data-id="${x.id}" tabindex="0"><td><b>${esc(x.nome)}</b></td><td>${esc(x.cliente)}</td><td>${badge(st(ETAPAS, x.etapa).label, x.etapa === 'producao' ? 'green' : x.etapa === 'testes' ? 'amber' : 'blue')}</td><td><div class="progress"><span style="width:${prog(x)}%"></span></div></td><td>${esc(x.prazo)}</td><td class="mono" style="font-size:12.5px">${esc(x.repo || '—')}</td></tr>`).join('') || '<tr><td colspan="6" class="empty">Nenhum projeto nesta etapa.</td></tr>'}
+  </tbody></table></div>`;
+};
+function abrirProjeto(id) {
+  const x = DB.projetos.find((y) => y.id === Number(id));
+  const at = ETAPAS.findIndex((e) => e.id === x.etapa);
+  const parc = DB.parcelas.filter((q) => q.proj === x.id);
+  const link = (n, u) => `<dt>${n}</dt><dd>${u ? `<a href="${u.startsWith('http') ? u : 'https://' + u}" target="_blank" rel="noopener" class="mono" style="font-size:13px">${esc(u)} ↗</a>` : '<span class="muted">—</span>'}</dd>`;
+  const corpo = `
+    <p class="muted">${esc(x.cliente)} · prazo ${esc(x.prazo)}</p>
+    <ol class="steps">${ETAPAS.map((e, i) => `<li class="${i < at ? 'done' : i === at ? 'current' : ''}">${e.label}</li>`).join('')}</ol>
+    <div class="actions"><button class="btn btn-ghost btn-sm" type="button" data-act="etapa" data-id="${x.id}" data-dir="-1">← Voltar etapa</button><button class="btn btn-sm" type="button" data-act="etapa" data-id="${x.id}" data-dir="1">Avançar etapa →</button></div>
+    <dl class="info">${link('Repositório Git', x.repo)}${link('Homologação', x.hml)}${link('Produção', x.prod)}</dl>
+    <div><h3 style="font-size:14px;margin-bottom:8px">Checklist da etapa</h3>${x.check.map((c, i) => `<label class="toggle-line" style="flex-direction:row;font-weight:500"><span>${esc(c[0])}</span><input type="checkbox" style="width:18px;height:18px;accent-color:var(--accent)" data-act="check" data-id="${x.id}" data-i="${i}"${c[1] ? ' checked' : ''}></label>`).join('')}</div>
+    <div><h3 style="font-size:14px;margin-bottom:8px">Variáveis de ambiente</h3>${x.env.length ? x.env.map((v, i) => `<div class="secret" style="margin-bottom:8px"><span class="mono" style="font-size:12px;min-width:150px">${esc(v[0])}</span><code data-secret="${i}">••••••••••••</code><button class="icon-btn" type="button" data-act="ver-segredo" data-id="${x.id}" data-i="${i}" aria-label="Mostrar valor">${ico('olho', 15)}</button><button class="icon-btn" type="button" data-act="copiar-segredo" data-id="${x.id}" data-i="${i}" aria-label="Copiar valor">${ico('copiar', 15)}</button></div>`).join('') : '<p class="muted">Nenhuma variável cadastrada.</p>'}
+      <p class="hint" style="margin-top:6px">Os valores ficam ocultos até você clicar no olho. No painel real, guarde segredos no cofre do servidor, nunca no navegador.</p></div>
+    <div><h3 style="font-size:14px;margin-bottom:8px">Recebíveis</h3>${parc.map((q) => `<div class="row"><div class="meta"><b>${esc(q.desc)}</b><small>vence ${q.venc}</small></div><span class="mono">${brl(q.valor)}</span>${badge(PARC_ST[q.status][0], PARC_ST[q.status][1])}</div>`).join('') || '<p class="muted">Nenhuma parcela.</p>'}</div>`;
+  drawer(esc(x.nome), corpo, `<a class="btn btn-ghost" href="#financeiro">Ver financeiro</a>`);
+}
+
+/* ---- Financeiro ---- */
+V.financeiro = (p) => {
+  const tab = p.get('tab') || 'recebiveis';
+  const f = p.get('f') || '';
+  const soma = (fn) => DB.parcelas.filter(fn).reduce((s, q) => s + q.valor, 0);
+  const mrr = DB.contratos.filter((c) => c.ativo).reduce((s, c) => s + c.valor, 0);
+  const head = `<div class="page-head"><div><h1>Financeiro & Contratos</h1><p>Entradas por projeto, parcelas e contratos de manutenção.</p></div>
+    <div class="seg" role="group"><button type="button" data-act="ir" data-href="#financeiro" aria-pressed="${tab === 'recebiveis'}">Recebíveis</button><button type="button" data-act="ir" data-href="#financeiro?tab=contratos" aria-pressed="${tab === 'contratos'}">Contratos</button></div></div>
+  <div class="grid g4">
+    <div class="card kpi"><span class="label">Recebido</span><span class="value mono" style="font-size:22px">${brl0(soma((q) => q.status === 'pago'))}</span><span class="sub2">parcelas pagas</span></div>
+    <div class="card kpi"><span class="label">A receber</span><span class="value mono" style="font-size:22px">${brl0(soma((q) => q.status === 'pendente' || q.status === 'avencer'))}</span><span class="sub2">pendentes e a vencer</span></div>
+    <div class="card kpi" style="border-top-color:#EF4444"><span class="label">Atrasado</span><span class="value mono" style="font-size:22px">${brl0(soma((q) => q.status === 'atrasado'))}</span><span class="sub2">${DB.parcelas.filter((q) => q.status === 'atrasado').length} parcela(s)</span></div>
+    <div class="card kpi" style="border-top-color:#10B981"><span class="label">Recorrente mensal</span><span class="value mono" style="font-size:22px">${brl0(mrr)}</span><span class="sub2">${DB.contratos.filter((c) => c.ativo).length} contratos ativos</span></div>
+  </div>`;
+  if (tab === 'contratos') {
+    return head + `<div class="table-wrap"><table><thead><tr><th>Cliente</th><th>Plano</th><th>Valor mensal</th><th>Próxima cobrança</th><th>Ativo</th></tr></thead><tbody>
+    ${DB.contratos.map((c) => `<tr><td><b>${esc(c.cliente)}</b></td><td>${esc(c.plano)}</td><td class="mono">${brl(c.valor)}</td><td>${c.prox}</td><td>${sw(c.ativo, 'contrato', c.id, 'Contrato ativo: ' + c.cliente)}</td></tr>`).join('')}</tbody></table></div>`;
+  }
+  const lista = DB.parcelas.filter((q) => !f || (f === 'areceber' ? ['pendente', 'avencer'].includes(q.status) : q.status === f));
+  return head + `<nav class="filters">${[['', 'Todas'], ['atrasado', 'Atrasadas'], ['areceber', 'A receber'], ['pago', 'Pagas']].map(([id, n]) => `<a href="#financeiro${id ? '?f=' + id : ''}" aria-current="${f === id}">${n}</a>`).join('')}</nav>
+  <div class="table-wrap"><table><thead><tr><th>Projeto</th><th>Parcela</th><th>Valor</th><th>Vencimento</th><th>Status</th><th>Ações</th></tr></thead><tbody>
+  ${lista.map((q) => { const pr = DB.projetos.find((x) => x.id === q.proj); return `<tr><td><b>${esc(pr.nome)}</b><div class="muted" style="font-size:13px">${esc(pr.cliente)}</div></td><td>${esc(q.desc)}</td><td class="mono">${brl(q.valor)}</td><td>${q.venc}</td><td>${badge(PARC_ST[q.status][0], PARC_ST[q.status][1])}</td><td><div class="actions">${q.status !== 'pago' ? `<button class="btn btn-ghost btn-sm" type="button" data-act="pagar" data-id="${q.id}">Marcar como pago</button><button class="btn btn-ghost btn-sm" type="button" data-act="cobranca" data-id="${q.id}">${ico('copiar', 14)} Link de cobrança</button>` : '<span class="muted" style="font-size:13px">—</span>'}</div></td></tr>`; }).join('') || '<tr><td colspan="6" class="empty">Nada por aqui.</td></tr>'}
+  </tbody></table></div>`;
+};
+
+/* ---- Portfólio ---- */
+V.portfolio = (p) => {
+  const f = p.get('f') || '';
+  const lista = DB.cases.filter((c) => !f || (f === 'publicados' ? c.publicado : f === 'rascunhos' ? !c.publicado : c.home));
+  return `<div class="page-head"><div><h1>Portfólio & Cases</h1><p>O que aparece no site. Arraste pela alça ⋮⋮ para mudar a ordem; clique na linha para editar.</p></div><a class="btn" href="#case/novo">${ico('mais', 16)} Novo case</a></div>
+  <nav class="filters">${[['', `Todos (${DB.cases.length})`], ['publicados', `Publicados (${DB.cases.filter((c) => c.publicado).length})`], ['rascunhos', `Rascunhos (${DB.cases.filter((c) => !c.publicado).length})`], ['home', 'Destaques da home']].map(([id, n]) => `<a href="#portfolio${id ? '?f=' + id : ''}" aria-current="${f === id}">${n}</a>`).join('')}</nav>
+  <div class="table-wrap"><table><thead><tr><th style="width:70px">Ordem</th><th>Projeto / case</th><th>Categoria</th><th>Stack principal</th><th>Home</th><th>Publicado</th></tr></thead><tbody data-sortable="cases">
+  ${lista.map((c) => `<tr class="click" draggable="${!f}" data-row="${c.id}" data-act="ir" data-href="#case/${c.id}" tabindex="0"><td><span class="handle" aria-hidden="true">⋮⋮</span> <span class="mono">${String(DB.cases.indexOf(c) + 1).padStart(2, '0')}</span></td><td><b>${esc(c.titulo)}</b><div class="muted" style="font-size:13px">${esc(c.segmento)}</div></td><td>${esc(c.categoria)}</td><td><div class="chips">${c.stack.map((s) => `<span class="chip">${esc(s)}</span>`).join('')}</div></td><td>${sw(c.home, 'case-home', c.id, 'Destaque na home: ' + c.titulo)}</td><td>${sw(c.publicado, 'case-pub', c.id, 'Publicado: ' + c.titulo)} ${c.publicado ? badge('Publicado', 'green') : badge('Rascunho', 'blue')}</td></tr>`).join('') || '<tr><td colspan="6" class="empty">Nenhum case neste filtro.</td></tr>'}
+  </tbody></table></div>${f ? '<p class="hint">Para reordenar, volte para “Todos”.</p>' : ''}`;
+};
+V.case = (p, id) => {
+  const c = DB.cases.find((x) => x.id === Number(id)) || { id: 0, titulo: '', segmento: '', categoria: 'Sistema Web', stack: [], home: false, publicado: false, desafio: '', solucao: '', resultado: '', arquitetura: '', demo: '', repo: '' };
+  return `<div class="page-head"><div><a class="crumb" href="#portfolio">← Portfólio & Cases</a><h1 style="margin-top:4px">${c.id ? 'Editar: ' + esc(c.titulo) : 'Novo case'}</h1></div>
+    <div class="actions">${c.id ? (c.publicado ? badge('Publicado', 'green') : badge('Rascunho', 'blue')) : ''}<button class="btn btn-ghost" type="button" data-act="preview-case">${ico('olho', 15)} Visualizar no site</button></div></div>
+  <form class="grid g2" style="align-items:start" data-form="case" data-id="${c.id}" onsubmit="return false">
+    <section class="card"><h2>Informações de negócio</h2>
+      <div class="form-grid"><label>Título<input name="titulo" value="${esc(c.titulo)}" placeholder="Nome do projeto"></label><label>Cliente / segmento<input name="segmento" value="${esc(c.segmento)}"></label></div>
+      <label>Categoria<select name="categoria">${['Sistema Web', 'Site + Admin', 'Mobile + Web', 'Inteligência Artificial'].map((x) => `<option${x === c.categoria ? ' selected' : ''}>${x}</option>`).join('')}</select></label>
+      <label>Desafio encontrado<textarea name="desafio" rows="3">${esc(c.desafio)}</textarea></label>
+      <label>Solução arquitetada<textarea name="solucao" rows="3">${esc(c.solucao)}</textarea></label>
+      <label>Resultado alcançado<input name="resultado" value="${esc(c.resultado)}" placeholder="Ex.: −60% no tempo operacional"><span class="hint">Use números reais do projeto.</span></label>
+    </section>
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <section class="card"><h2>Informações técnicas</h2>
+        <label>Stack<div class="chips" id="stack-chips">${c.stack.map((s) => `<span class="chip">${esc(s)}<button type="button" data-act="del-tag" aria-label="Remover ${esc(s)}">×</button></span>`).join('')}</div><input id="nova-tag" placeholder="Digite e aperte Enter (ex.: PostgreSQL)"></label>
+        <label>Arquitetura resumida<textarea name="arquitetura" rows="3">${esc(c.arquitetura)}</textarea></label>
+        <div class="form-grid"><label>Demo ao vivo<input name="demo" type="url" value="${esc(c.demo)}" placeholder="https://"></label><label>Repositório (se público)<input name="repo" type="url" value="${esc(c.repo)}" placeholder="https://github.com/…"></label></div>
+      </section>
+      <section class="card"><h2>Vitrine</h2>
+        <div class="toggle-line"><div><b>Publicado no site</b><small>Aparece na página Projetos</small></div>${sw(c.publicado, 'form-switch', 'publicado', 'Publicado no site')}</div>
+        <div class="toggle-line"><div><b>Destaque na página inicial</b><small>Entra na vitrine do topo</small></div>${sw(c.home, 'form-switch', 'home', 'Destaque na página inicial')}</div>
+        <div style="border:1px dashed var(--border2);border-radius:12px;padding:22px;text-align:center;color:var(--muted);font-size:14px">Arraste prints e mockups aqui<br><span class="hint">PNG ou JPG · no painel real vão para o armazenamento do Supabase</span></div>
+      </section>
+      <div class="actions" style="justify-content:space-between">${c.id ? `<button class="btn btn-danger" type="button" data-act="excluir-case" data-id="${c.id}">Excluir</button>` : '<span></span>'}<div class="actions"><a class="btn btn-ghost" href="#portfolio">Cancelar</a><button class="btn" type="button" data-act="salvar-case">Salvar</button></div></div>
+    </div>
+  </form>`;
+};
+
+/* ---- Serviços & Stack ---- */
+V.conteudo = (p) => {
+  const tab = p.get('tab') || 'servicos';
+  const head = `<div class="page-head"><div><h1>Serviços & Stack</h1><p>Frentes de atuação, tecnologias e perguntas frequentes exibidas no site.</p></div>
+    <div class="seg" role="group"><button type="button" data-act="ir" data-href="#conteudo" aria-pressed="${tab === 'servicos'}">Serviços</button><button type="button" data-act="ir" data-href="#conteudo?tab=stack" aria-pressed="${tab === 'stack'}">Tecnologias</button><button type="button" data-act="ir" data-href="#conteudo?tab=faq" aria-pressed="${tab === 'faq'}">FAQ</button></div></div>`;
+  if (tab === 'stack') {
+    return head + `<p class="muted">As tecnologias aparecem como selos no site, agrupadas por área.</p><div class="grid g4">${Object.entries(DB.stack).map(([cat, itens]) => `<section class="card"><h2>${cat}</h2><div class="chips">${itens.map((t, i) => `<span class="chip">${esc(t)}<button type="button" data-act="del-stack" data-cat="${esc(cat)}" data-i="${i}" aria-label="Remover ${esc(t)}">×</button></span>`).join('')}</div><input placeholder="Adicionar e apertar Enter" data-add-stack="${esc(cat)}"></section>`).join('')}</div>`;
+  }
+  if (tab === 'faq') {
+    return head + `<div class="grid g2">${DB.faqs.map((q) => `<section class="card"><div class="toggle-line" style="padding:0"><div><b>${esc(q.q)}</b><small>${esc(q.a)}</small></div>${sw(q.ativo, 'faq', q.id, 'Pergunta ativa')}</div></section>`).join('')}</div>
+    <form class="card" data-form="faq" onsubmit="return false"><h2>Nova pergunta</h2><div class="form-grid"><label>Pergunta<input name="q"></label><label>Resposta<input name="a"></label></div><button class="btn" type="button" data-act="add-faq" style="align-self:flex-start">Adicionar</button></form>`;
+  }
+  return head + `<p class="muted">Pause a captação de uma frente quando a agenda estiver cheia: o serviço continua no site, mas sem o botão de orçamento.</p>
+  <div class="grid g2">${DB.servicos.map((s) => `<section class="card"><div class="page-head" style="align-items:center"><h2>${esc(s.titulo)}</h2>${s.ativo ? (s.captando ? badge('Captando', 'green') : badge('Captação pausada', 'amber')) : badge('Oculto', 'gray')}</div>
+    <div class="toggle-line"><div><b>Exibir no site</b><small>Mostra o card desta frente</small></div>${sw(s.ativo, 'serv', s.id + ':ativo', 'Exibir ' + s.titulo)}</div>
+    <div class="toggle-line"><div><b>Aceitando novos projetos</b><small>Botão de orçamento ativo</small></div>${sw(s.captando, 'serv', s.id + ':captando', 'Captação ' + s.titulo)}</div>
+    <div class="toggle-line"><div><b>Destaque</b><small>Aparece primeiro no site</small></div>${sw(s.destaque, 'serv', s.id + ':destaque', 'Destaque ' + s.titulo)}</div></section>`).join('')}</div>`;
+};
+
+/* ---- Demos & IA ---- */
+V.ia = () => {
+  const d = DB.ia;
+  const uso = Math.round((d.gasto / d.orcamento) * 100);
+  return `<div class="page-head"><div><h1>Demos & IA</h1><p>Assistente de pré-atendimento do site: comportamento, limites e o que os visitantes perguntam.</p></div>${d.ativo ? badge('Demo ativa no site', 'green') : badge('Demo desligada', 'gray')}</div>
+  <div class="grid g2" style="align-items:start">
+    <form class="card" id="agente" data-form="ia" onsubmit="return false"><h2>Agente do site</h2>
+      <div class="toggle-line"><div><b>Chat ativo no site</b><small>Mostra a demo na página inicial e na de IA</small></div>${sw(d.ativo, 'ia-ativo', 1, 'Chat ativo no site')}</div>
+      <label>Modelo<select name="modelo">${['Modelo rápido (baixo custo)', 'Modelo avançado', 'Respostas simuladas (sem custo)'].map((m) => `<option${m === d.modelo ? ' selected' : ''}>${m}</option>`).join('')}</select></label>
+      <label>Instruções do assistente (system prompt)<textarea name="prompt" rows="8">${esc(d.prompt)}</textarea><span class="hint">Escreva como o assistente deve se comportar. Evite colocar preços que possam mudar.</span></label>
+      <label>Mensagem de boas-vindas<input name="saudacao" value="${esc(d.saudacao)}"></label>
+      <div class="actions" style="justify-content:flex-end"><button class="btn" type="button" data-act="salvar-ia">Salvar agente</button></div>
+    </form>
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <section class="card" id="limites"><h2>Limites de uso</h2>
+        <div class="form-grid"><label>Mensagens por IP / dia<input type="number" min="1" value="${d.porIp}"></label><label>Mensagens por sessão<input type="number" min="1" value="${d.porSessao}"></label><label>Tamanho máx. da resposta (tokens)<input type="number" min="50" step="50" value="${d.tokens}"></label><label>Orçamento mensal da API (R$)<input type="number" min="0" value="${d.orcamento}"></label></div>
+        <div><div class="row" style="padding:0 0 6px;border:0"><span class="muted" style="font-size:13px">Uso este mês</span><span class="mono" style="font-size:13px">${brl(d.gasto)} de ${brl(d.orcamento)}</span></div><div class="progress"><span style="width:${uso}%"></span></div></div>
+        <p class="hint">Ao atingir o orçamento, o chat passa a usar respostas simuladas automaticamente.</p>
+      </section>
+      <section class="card" id="historico"><h2>Perguntas mais frequentes (anonimizado)</h2>
+        <table style="min-width:0"><thead><tr><th>Pergunta</th><th>Vezes</th><th>Última</th></tr></thead><tbody>${d.historico.map((h) => `<tr><td>${esc(h[0])}</td><td class="mono">${h[1]}</td><td class="muted">${h[2]}</td></tr>`).join('')}</tbody></table>
+        <p class="hint">Use essas dúvidas para melhorar os textos do site e o FAQ. Nenhum dado pessoal é guardado.</p>
+      </section>
+    </div>
+  </div>`;
+};
+
+/* ---- Analytics ---- */
+V.analytics = () => {
+  const A = DB.analytics;
+  return `<div class="page-head"><div><h1>Analytics & Conversão</h1><p>De onde vêm os leads e como o site está convertendo.</p></div><div class="seg" role="group"><button type="button" aria-pressed="false" data-act="periodo">7 dias</button><button type="button" aria-pressed="true" data-act="periodo">30 dias</button><button type="button" aria-pressed="false" data-act="periodo">90 dias</button></div></div>
+  <div class="grid g4">
+    <div class="card kpi"><span class="label">Visitas únicas</span><span class="value">${A.visitas.toLocaleString('pt-BR')}</span><span class="sub2"><span class="up">+18%</span> no período</span></div>
+    <div class="card kpi"><span class="label">Cliques em orçamento</span><span class="value">${A.cliques}</span><span class="sub2">${((A.cliques / A.visitas) * 100).toFixed(1)}% das visitas</span></div>
+    <div class="card kpi"><span class="label">Conversão do formulário</span><span class="value">${((A.leads / A.cliques) * 100).toFixed(1)}%</span><span class="sub2">${A.leads} leads enviados</span></div>
+    <div class="card kpi"><span class="label">Leads → fechados</span><span class="value">${((A.fechados / A.leads) * 100).toFixed(1)}%</span><span class="sub2">${A.fechados} projetos fechados</span></div>
+  </div>
+  <div class="grid g2">
+    <section class="card" id="origem"><h2>Origem dos leads</h2><div class="bars">${A.origem.map(([n, v]) => `<div class="bar"><span>${n}</span><div class="track"><div class="fill" style="width:${v}%"></div></div><span class="pct">${v}%</span></div>`).join('')}</div><p class="hint">Use links com UTM (ex.: <span class="mono">?utm_source=linkedin</span>) para rastrear campanhas.</p></section>
+    <section class="card" id="funil"><h2>Funil do site</h2>${funil(A)}</section>
+  </div>
+  <section class="table-wrap" id="paginas"><table><thead><tr><th>Página</th><th>Endereço</th><th>Visualizações</th><th>Tempo médio</th></tr></thead><tbody>${A.paginas.map((p) => `<tr><td><b>${p[0]}</b></td><td class="mono" style="font-size:12.5px">${p[1]}</td><td class="mono">${p[2]}</td><td class="mono">${p[3]}</td></tr>`).join('')}</tbody></table></section>`;
+};
+
+/* ---- Configurações ---- */
+V.config = () => {
+  const C = DB.config;
+  return `<div class="page-head"><div><h1>Configurações & Integrações</h1><p>SEO, contatos, avisos de novos leads, segurança e backup.</p></div><button class="btn" type="button" data-act="salvar-config">Salvar alterações</button></div>
+  <div class="grid g2" style="align-items:start">
+    <section class="card" id="seo"><h2>SEO global</h2><label>Título do site<input value="TechSystems AI — IAs, sistemas e apps que trabalham por você"></label><label>Descrição<textarea rows="3">Agentes de IA, automação no WhatsApp, sistemas, sites e apps sob medida.</textarea></label><label>Imagem de compartilhamento (URL)<input type="url" placeholder="https://…/og.png"></label></section>
+    <section class="card" id="contatos"><h2>Contatos</h2><div class="form-grid"><label>E-mail<input value="[SEU E-MAIL]"></label><label>WhatsApp<input value="[SEU WHATSAPP]"></label><label>GitHub<input placeholder="https://github.com/…"></label><label>LinkedIn<input placeholder="https://linkedin.com/in/…"></label></div></section>
+    <section class="card" id="webhooks"><h2>Webhooks de novo lead</h2><p class="muted" style="font-size:13.5px">Quando alguém envia o formulário do site, o painel avisa nos canais ligados com o resumo do lead e um link para responder.</p>
+      ${C.webhooks.map((w) => `<div class="toggle-line" style="align-items:flex-start;flex-wrap:wrap"><div style="flex:1;min-width:200px"><b>${w.canal}</b><input style="margin-top:6px" value="${esc(w.alvo)}" placeholder="${w.canal === 'Telegram' ? 'Token do bot + chat id' : 'Destino'}" aria-label="Destino ${w.canal}"></div><div class="actions" style="padding-top:2px">${sw(w.ativo, 'webhook', w.id, 'Ativar ' + w.canal)}<button class="btn btn-ghost btn-sm" type="button" data-act="testar-webhook" data-id="${w.id}">Testar</button></div></div>`).join('')}</section>
+    <section class="card" id="seguranca"><h2>Segurança</h2>
+      <div class="toggle-line"><div><b>Autenticação em dois fatores (2FA)</b><small>Código do app autenticador a cada login</small></div>${sw(C.dois, 'cfg', 'dois', '2FA')}</div>
+      <div class="toggle-line"><div><b>Login por link mágico</b><small>Entrar pelo link enviado ao seu e-mail</small></div>${sw(C.magic, 'cfg', 'magic', 'Link mágico')}</div>
+      <h3 style="font-size:14px;margin-top:6px">Sessões ativas</h3>${C.sessoes.map((s, i) => `<div class="row"><div class="meta"><b>${s[0]}</b><small>${s[1]}</small></div>${s[2] ? badge('Este aparelho', 'green') : `<button class="btn btn-ghost btn-sm" type="button" data-act="encerrar" data-i="${i}">Encerrar</button>`}</div>`).join('')}
+    </section>
+    <section class="card" id="backup"><h2>Backup</h2>
+      <div class="toggle-line"><div><b>Backup automático diário</b><small>Último: ${C.ultimoBackup}</small></div>${sw(C.backupAuto, 'cfg', 'backupAuto', 'Backup automático')}</div>
+      <button class="btn btn-ghost" type="button" data-act="backup" style="align-self:flex-start">Baixar backup agora (JSON)</button>
+    </section>
+  </div>`;
+};
+
+/* ===================== ROTEADOR ===================== */
+function rota(href) {
+  const h = (href || rotaAtual || '#dash').replace(/^#/, '');
+  const [caminho, query] = h.split('?');
+  const [tela, sub] = caminho.split('/');
+  return { h, tela: V[tela] ? tela : 'dash', sub, params: new URLSearchParams(query || '') };
+}
+let telaAtual = '';
+let rotaAtual = '#dash';
+function abrir(href) {
+  const r = rota(href);
+  rotaAtual = '#' + r.h;
+  fecharDrawer();
+  $('#view').innerHTML = V[r.tela](r.params, r.sub);
+  telaAtual = r.tela;
+  const pai = PAI[r.tela] || r.tela;
+  // menu: marca o link exato ou o principal da seção
+  renderSidebar();
+  const links = $$('#sidebar [data-nav]').filter((a) => !a.classList.contains('brand'));
+  const ativo = links.find((a) => a.getAttribute('href') === '#' + r.h) || links.find((a) => a.getAttribute('href') === '#' + pai);
+  links.forEach((a) => (a === ativo ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
+  $$('.nav-group').forEach((g) => {
+    const tem = g.dataset.group === pai;
+    g.classList.toggle('has-current', tem);
+    g.querySelector('.nav-toggle').classList.toggle('has-active', tem);
+    if (tem) { abertos[pai] = true; g.classList.add('open'); g.querySelector('.nav-toggle').setAttribute('aria-expanded', 'true'); }
+  });
+  document.title = (($('#view h1') || {}).textContent || 'Painel') + ' — TechSystems AI admin';
+  // âncoras e ações vindas do endereço
+  const alvo = r.sub && document.getElementById(r.sub);
+  if (alvo && !['proposta', 'case'].includes(r.tela)) alvo.scrollIntoView({ block: 'start' }); else window.scrollTo(0, 0);
+  if (r.tela === 'leads' && r.params.get('lead')) setTimeout(() => abrirLead(r.params.get('lead')), 60);
+  if (r.tela === 'projetos' && r.params.get('projeto')) setTimeout(() => abrirProjeto(r.params.get('projeto')), 60);
+  ligarArrastar();
+}
+function ir(href, comLoader = true) {
+  const destino = rota(href).tela;
+  try { history.pushState(null, '', href); } catch (_) { /* prévia */ }
+  document.body.classList.remove('side-open');
+  if (!comLoader || (destino === telaAtual && !comLoader)) { abrir(href); return; }
+  showLoader();
+  setTimeout(() => { abrir(href); setTimeout(hideLoader, 120); }, rapido ? 120 : 650);
+}
+window.addEventListener('popstate', () => abrir(location.hash || '#dash'));
+
+/* ===================== AÇÕES ===================== */
+const ACT = {
+  colapsar: () => document.body.classList.toggle('collapsed'),
+  sair: () => toast('Na versão real, isto encerra a sessão.'),
+  'fechar-drawer': fecharDrawer,
+  ir: (el) => ir(el.dataset.href, rota(el.dataset.href).tela !== telaAtual),
+  view: (el) => { const r = rota(); r.params.set('view', el.dataset.view); r.params.delete('f'); ir(`#${r.tela}?${r.params}`, false); },
+  'abrir-lead': (el) => abrirLead(el.dataset.id),
+  'abrir-projeto': (el) => abrirProjeto(el.dataset.id),
+  'novo-lead': () => drawer('Novo lead', `<form id="form-lead" class="form-grid" onsubmit="return false" style="grid-template-columns:1fr">
+      <label>Empresa / nome<input name="nome" required></label><label>Contato<input name="contato"></label>
+      <div class="form-grid"><label>WhatsApp<input name="whats" placeholder="5511999999999"></label><label>E-mail<input name="email" type="email"></label></div>
+      <div class="form-grid"><label>Tipo<select name="tipo">${Object.entries(TIPOS).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select></label><label>Investimento<input name="faixa" placeholder="R$ 5k – R$ 10k"></label></div>
+      <label>Necessidade<textarea name="desc" rows="4"></textarea></label></form>`, `<button class="btn btn-ghost" type="button" data-act="fechar-drawer">Cancelar</button><button class="btn" type="button" data-act="criar-lead">Criar lead</button>`),
+  'criar-lead': () => {
+    const fd = new FormData($('#form-lead'));
+    if (!fd.get('nome')) { toast('Informe o nome'); return; }
+    const id = Math.max(...DB.leads.map((l) => l.id)) + 1;
+    DB.leads.unshift({ id, nome: fd.get('nome'), contato: fd.get('contato') || fd.get('nome'), email: fd.get('email'), whats: fd.get('whats'), tipo: fd.get('tipo'), interesse: TIPOS[fd.get('tipo')], faixa: fd.get('faixa') || 'A definir', prazo: 'A definir', status: 'novo', min: 0, origem: 'Cadastro manual', desc: fd.get('desc'), notas: [] });
+    toast('Lead criado'); ir('#leads?f=novo');
+  },
+  'add-nota': (el) => {
+    const txt = $('#nova-nota').value.trim(); if (!txt) return;
+    const d = new Date(); lead(el.dataset.id).notas.push({ t: `${d.toLocaleDateString('pt-BR').slice(0, 5)} · ${d.toTimeString().slice(0, 5)}`, txt });
+    abrirLead(el.dataset.id); toast('Anotação adicionada');
+  },
+  converter: (el) => {
+    const l = lead(el.dataset.id); l.status = 'ganho';
+    const id = Math.max(...DB.projetos.map((p) => p.id)) + 1;
+    DB.projetos.push({ id, nome: l.interesse, cliente: l.nome, etapa: 'descoberta', prazo: 'a definir', dias: 60, repo: '', hml: '', prod: '', env: [], check: [['Reunião de kickoff', false], ['Levantar requisitos', false]] });
+    toast('Projeto criado na etapa Descoberta'); ir(`#projetos?projeto=${id}`);
+  },
+  'add-item': () => { $('#itens').insertAdjacentHTML('beforeend', itemLinha('', 0)); recalc(); },
+  'del-item': (el) => { el.closest('.item').remove(); recalc(); },
+  'salvar-proposta': () => salvarProposta(),
+  'enviar-proposta': () => { $('[data-form=proposta] [name=status]').value = 'enviada'; salvarProposta('Proposta marcada como enviada'); },
+  'copiar-proposta': () => { const x = lerProposta($('[data-form=proposta]')); copiar(`${x.titulo}\n\n${x.escopo}\n\n${x.itens.map((i) => `• ${i[0]}: ${brl(i[1])}`).join('\n')}\nTotal: ${brl(x.itens.reduce((s, i) => s + i[1], 0))}\nPrazo: ${x.prazo} · Validade: ${x.validade}\nPagamento: ${x.pagamento}`); },
+  etapa: (el) => { const x = DB.projetos.find((p) => p.id === Number(el.dataset.id)); const i = ETAPAS.findIndex((e) => e.id === x.etapa); x.etapa = ETAPAS[Math.max(0, Math.min(4, i + Number(el.dataset.dir)))].id; abrir(rotaAtual); abrirProjeto(x.id); },
+  check: (el) => { DB.projetos.find((p) => p.id === Number(el.dataset.id)).check[el.dataset.i][1] = el.checked; },
+  'ver-segredo': (el) => { const code = el.parentElement.querySelector('code'); const x = DB.projetos.find((p) => p.id === Number(el.dataset.id)); code.textContent = code.textContent.startsWith('•') ? x.env[el.dataset.i][1] : '••••••••••••'; },
+  'copiar-segredo': (el) => copiar(DB.projetos.find((p) => p.id === Number(el.dataset.id)).env[el.dataset.i][1]),
+  pagar: (el) => { DB.parcelas.find((q) => q.id === Number(el.dataset.id)).status = 'pago'; toast('Parcela marcada como paga'); abrir(rotaAtual); },
+  cobranca: () => copiar('https://pagamento.exemplo/cobranca/[seu-link]'),
+  contrato: (el) => { const c = DB.contratos.find((x) => x.id === Number(el.dataset.id)); c.ativo = !c.ativo; abrir(rotaAtual); },
+  'case-home': (el) => { const c = DB.cases.find((x) => x.id === Number(el.dataset.id)); c.home = !c.home; abrir(rotaAtual); toast(c.home ? 'Agora em destaque na home' : 'Removido da home'); },
+  'case-pub': (el) => { const c = DB.cases.find((x) => x.id === Number(el.dataset.id)); c.publicado = !c.publicado; abrir(rotaAtual); toast(c.publicado ? 'Case publicado no site' : 'Case virou rascunho'); },
+  'form-switch': (el) => el.setAttribute('aria-checked', el.getAttribute('aria-checked') !== 'true'),
+  'del-tag': (el) => el.closest('.chip').remove(),
+  'salvar-case': () => salvarCase(),
+  'excluir-case': (el) => { if (!confirm('Excluir este case? Esta ação não pode ser desfeita.')) return; DB.cases = DB.cases.filter((c) => c.id !== Number(el.dataset.id)); toast('Case excluído'); ir('#portfolio'); },
+  'preview-case': () => previewCase(),
+  'pv-modo': (el) => { $$('[data-act=pv-modo]').forEach((b) => b.setAttribute('aria-pressed', b === el)); $('.pv-frame').style.width = el.dataset.w; },
+  'fechar-preview': () => $('#preview').classList.remove('on'),
+  serv: (el) => { const [id, k] = el.dataset.id.split(':'); const s = DB.servicos.find((x) => x.id === Number(id)); s[k] = !s[k]; abrir(rotaAtual); },
+  'del-stack': (el) => { DB.stack[el.dataset.cat].splice(Number(el.dataset.i), 1); abrir(rotaAtual); },
+  faq: (el) => { const q = DB.faqs.find((x) => x.id === Number(el.dataset.id)); q.ativo = !q.ativo; el.setAttribute('aria-checked', q.ativo); },
+  'add-faq': () => { const fd = new FormData($('[data-form=faq]')); if (!fd.get('q')) return; DB.faqs.push({ id: Date.now(), q: fd.get('q'), a: fd.get('a'), ativo: true }); toast('Pergunta adicionada'); abrir(rotaAtual); },
+  'ia-ativo': (el) => { DB.ia.ativo = !DB.ia.ativo; abrir(rotaAtual); },
+  'salvar-ia': () => { const fd = new FormData($('[data-form=ia]')); DB.ia.prompt = fd.get('prompt'); DB.ia.modelo = fd.get('modelo'); DB.ia.saudacao = fd.get('saudacao'); toast('Agente salvo'); },
+  periodo: (el) => { $$('[data-act=periodo]').forEach((b) => b.setAttribute('aria-pressed', b === el)); toast('Na versão real, os números mudam pelo período escolhido'); },
+  webhook: (el) => { const w = DB.config.webhooks.find((x) => x.id === el.dataset.id); w.ativo = !w.ativo; el.setAttribute('aria-checked', w.ativo); },
+  'testar-webhook': (el) => toast(`Aviso de teste enviado para ${DB.config.webhooks.find((x) => x.id === el.dataset.id).canal} (simulação)`),
+  cfg: (el) => { DB.config[el.dataset.id] = !DB.config[el.dataset.id]; el.setAttribute('aria-checked', DB.config[el.dataset.id]); },
+  encerrar: (el) => { DB.config.sessoes.splice(Number(el.dataset.i), 1); toast('Sessão encerrada'); abrir(rotaAtual); },
+  backup: () => {
+    try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(DB, null, 2)], { type: 'application/json' })); a.download = 'techsystems-backup.json'; a.click(); toast('Backup gerado'); } catch (_) { toast('Não foi possível baixar nesta prévia'); }
+  },
+  'salvar-config': () => toast('Configurações salvas'),
+  tema: () => {
+    const escuro = document.documentElement.dataset.theme !== 'dark';
+    document.documentElement.dataset.theme = escuro ? 'dark' : 'light';
+    $('#tema').innerHTML = ico(escuro ? 'sol' : 'lua'); $('#tema').setAttribute('aria-label', escuro ? 'Usar tema claro' : 'Usar tema escuro');
+    try { localStorage.setItem('techsystems-tema', escuro ? 'dark' : 'light'); } catch (_) {}
+  },
+  'menu-mobile': () => document.body.classList.toggle('side-open'),
+  paleta: () => abrirPaleta(),
+};
+function recalc() { const t = $$('#itens .it-v').reduce((s, i) => s + Number(i.value || 0), 0); $('#total-prop').textContent = brl(t); }
+function salvarProposta(msg = 'Proposta salva') {
+  const form = $('[data-form=proposta]'); const dados = lerProposta(form); let id = Number(form.dataset.id);
+  if (id) Object.assign(DB.propostas.find((p) => p.id === id), dados);
+  else { id = Math.max(...DB.propostas.map((p) => p.id)) + 1; DB.propostas.push({ id, dias: 0, ...dados }); }
+  if (dados.status === 'enviada') { const l = lead(dados.lead); if (['novo', 'em_contato'].includes(l.status)) l.status = 'proposta'; }
+  toast(msg); ir(`#proposta/${id}`, false);
+}
+function salvarCase() {
+  const form = $('[data-form=case]'); const fd = new FormData(form); let id = Number(form.dataset.id);
+  const dados = { titulo: fd.get('titulo') || 'Sem título', segmento: fd.get('segmento'), categoria: fd.get('categoria'), desafio: fd.get('desafio'), solucao: fd.get('solucao'), resultado: fd.get('resultado'), arquitetura: fd.get('arquitetura'), demo: fd.get('demo'), repo: fd.get('repo'),
+    stack: $$('#stack-chips .chip').map((c) => c.firstChild.textContent.trim()),
+    publicado: $('[data-id=publicado]').getAttribute('aria-checked') === 'true', home: $('[data-id=home]').getAttribute('aria-checked') === 'true' };
+  if (id) Object.assign(DB.cases.find((c) => c.id === id), dados);
+  else { id = Math.max(0, ...DB.cases.map((c) => c.id)) + 1; DB.cases.push({ id, ...dados }); }
+  toast('Case salvo'); ir('#portfolio');
+}
+function previewCase() {
+  const fd = new FormData($('[data-form=case]'));
+  const stack = $$('#stack-chips .chip').map((c) => c.firstChild.textContent.trim());
+  $('#preview').innerHTML = `<div class="preview-box" role="dialog" aria-modal="true" aria-label="Prévia do case no site">
+    <div class="page-head" style="align-items:center"><h2>Prévia no site</h2><div class="actions"><div class="seg"><button type="button" data-act="pv-modo" data-w="100%" aria-pressed="true">Desktop</button><button type="button" data-act="pv-modo" data-w="390px" aria-pressed="false">Celular</button></div><button class="icon-btn" type="button" data-act="fechar-preview" aria-label="Fechar">${ico('fechar')}</button></div></div>
+    <div class="pv-frame" style="width:100%"><div class="pv-card" style="max-width:560px;margin:0 auto"><div class="pv-shot">[Print do projeto]</div><div class="pv-info">
+      <span style="font-family:var(--mono);font-size:12px;color:#56637E">${esc(fd.get('segmento') || 'Segmento')} · ${esc(fd.get('categoria'))}</span>
+      <b style="font-family:var(--display);font-size:22px">${esc(fd.get('titulo') || 'Título do case')}</b>
+      <p style="color:#56637E;font-size:15px">${esc(fd.get('solucao') || 'Resumo da solução.')}</p>
+      <div style="display:flex;flex-wrap:wrap;gap:6px">${stack.map((s) => `<span style="font-family:var(--mono);font-size:12px;padding:4px 8px;border:1px solid #CDD7E6;border-radius:7px">${esc(s)}</span>`).join('')}</div>
+      <span style="color:#2563EB;font-weight:600;font-size:14px">Ver o case →</span></div></div></div></div>`;
+  $('#preview').classList.add('on');
+}
+
+/* ---------- arrastar (kanban e ordem dos cases) ---------- */
+function ligarArrastar() {
+  const kb = $('[data-kanban]');
+  if (kb) {
+    let arrastando = null;
+    $$('.kcard', kb).forEach((c) => {
+      c.addEventListener('dragstart', (e) => { arrastando = c.dataset.card; c.classList.add('dragging'); try { e.dataTransfer.setData('text/plain', arrastando); } catch (_) {} });
+      c.addEventListener('dragend', () => c.classList.remove('dragging'));
+    });
+    $$('.col', kb).forEach((col) => {
+      col.addEventListener('dragover', (e) => { e.preventDefault(); col.classList.add('over'); });
+      col.addEventListener('dragleave', () => col.classList.remove('over'));
+      col.addEventListener('drop', (e) => {
+        e.preventDefault(); col.classList.remove('over'); if (!arrastando) return;
+        const tipo = kb.dataset.kanban; const id = Number(arrastando);
+        if (tipo === 'leads') { lead(id).status = col.dataset.col; toast(`Lead movido para “${st(LEAD_ST, col.dataset.col).label}”`); }
+        else { DB.projetos.find((p) => p.id === id).etapa = col.dataset.col; toast(`Projeto movido para “${st(ETAPAS, col.dataset.col).label}”`); }
+        arrastando = null; abrir(rotaAtual);
+      });
+    });
+  }
+  const tb = $('[data-sortable=cases]');
+  if (tb) {
+    let origem = null;
+    $$('tr[draggable=true]', tb).forEach((tr) => {
+      tr.addEventListener('dragstart', () => { origem = Number(tr.dataset.row); tr.classList.add('dragging'); });
+      tr.addEventListener('dragend', () => tr.classList.remove('dragging'));
+      tr.addEventListener('dragover', (e) => { e.preventDefault(); tr.classList.add('drop-over'); });
+      tr.addEventListener('dragleave', () => tr.classList.remove('drop-over'));
+      tr.addEventListener('drop', (e) => {
+        e.preventDefault(); tr.classList.remove('drop-over');
+        const de = DB.cases.findIndex((c) => c.id === origem); const para = DB.cases.findIndex((c) => c.id === Number(tr.dataset.row));
+        if (de < 0 || para < 0 || de === para) return;
+        const [m] = DB.cases.splice(de, 1); DB.cases.splice(para, 0, m); toast('Ordem atualizada no site'); abrir('#portfolio');
+      });
+    });
+  }
+}
+
+/* ---------- paleta de comandos (Ctrl/Cmd + K) ---------- */
+let palSel = 0;
+function itensPaleta() {
+  const paginas = MENU().flatMap((g) => g.itens.flatMap((it) => (it.subs ? it.subs.map(([l, h]) => ({ g: 'Páginas', t: `${it.label} › ${l}`, href: h })) : [{ g: 'Páginas', t: it.label, href: it.href }])));
+  return [
+    ...DB.leads.map((l) => ({ g: 'Leads', t: l.nome, s: st(LEAD_ST, l.status).label, fn: () => { ir('#leads', telaAtual !== 'leads'); setTimeout(() => abrirLead(l.id), rapido ? 200 : 800); } })),
+    ...DB.projetos.map((p) => ({ g: 'Projetos', t: p.nome, s: st(ETAPAS, p.etapa).label, href: `#projetos?projeto=${p.id}` })),
+    ...DB.cases.map((c) => ({ g: 'Cases', t: c.titulo, s: c.publicado ? 'Publicado' : 'Rascunho', href: `#case/${c.id}` })),
+    ...DB.propostas.map((p) => ({ g: 'Propostas', t: `${lead(p.lead).nome} — ${p.titulo}`, s: st(PROP_ST, p.status).label, href: `#proposta/${p.id}` })),
+    ...paginas,
+  ];
+}
+function abrirPaleta() {
+  $('#paleta').classList.add('on'); const inp = $('#paleta input'); inp.value = ''; palSel = 0; filtrarPaleta(); setTimeout(() => inp.focus(), 20);
+}
+function fecharPaleta() { $('#paleta').classList.remove('on'); }
+function filtrarPaleta() {
+  const q = $('#paleta input').value.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const lista = itensPaleta().filter((i) => !q || (i.t + ' ' + (i.s || '') + ' ' + i.g).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').includes(q)).slice(0, 40);
+  filtrarPaleta.lista = lista; palSel = Math.min(palSel, Math.max(0, lista.length - 1));
+  let g = '';
+  $('#paleta .palette-list').innerHTML = lista.map((i, n) => { const cab = i.g !== g ? `<div class="grp">${(g = i.g)}</div>` : ''; return `${cab}<button type="button" class="${n === palSel ? 'sel' : ''}" data-pal="${n}">${esc(i.t)}${i.s ? `<small>${esc(i.s)}</small>` : ''}</button>`; }).join('') || '<p class="empty">Nada encontrado.</p>';
+  const sel = $('#paleta .sel'); if (sel) sel.scrollIntoView({ block: 'nearest' });
+}
+function escolherPaleta(n) {
+  const i = filtrarPaleta.lista[n]; if (!i) return; fecharPaleta();
+  if (i.fn) i.fn(); else ir(i.href);
+}
+
+/* ===================== EVENTOS GLOBAIS ===================== */
+document.addEventListener('click', (e) => {
+  const pal = e.target.closest('[data-pal]'); if (pal) { escolherPaleta(Number(pal.dataset.pal)); return; }
+  if (e.target.id === 'paleta') { fecharPaleta(); return; }
+  if (e.target.id === 'preview') { $('#preview').classList.remove('on'); return; }
+  const el = e.target.closest('[data-act]');
+  // dentro de linhas clicáveis, botões/switches têm prioridade
+  if (el && ACT[el.dataset.act] && !(el.tagName === 'SELECT' || el.tagName === 'INPUT')) { e.preventDefault(); ACT[el.dataset.act](el, e); return; }
+  const tg = e.target.closest('.nav-toggle');
+  if (tg) { const g = tg.closest('.nav-group'); const ab = !g.classList.contains('open'); g.classList.toggle('open', ab); tg.setAttribute('aria-expanded', ab); abertos[g.dataset.group] = ab; if (document.body.classList.contains('collapsed')) { document.body.classList.remove('collapsed'); } return; }
+  const a = e.target.closest('a[href^="#"]');
+  if (a) {
+    e.preventDefault();
+    const href = a.getAttribute('href');
+    const doMenu = !!a.closest('#sidebar');
+    const mudaTela = rota(href).tela !== telaAtual;
+    ir(href, doMenu || mudaTela || a.classList.contains('btn'));
+  }
+});
+document.addEventListener('change', (e) => {
+  const el = e.target;
+  if (el.dataset.act === 'status-lead') { lead(el.dataset.id).status = el.value; toast('Etapa atualizada'); const id = el.dataset.id; abrir(rotaAtual); abrirLead(id); }
+  if (el.dataset.act === 'check') ACT.check(el);
+});
+document.addEventListener('input', (e) => {
+  if (e.target.classList.contains('it-v')) recalc();
+  if (e.target.matches('#paleta input')) { palSel = 0; filtrarPaleta(); }
+});
+document.addEventListener('keydown', (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); $('#paleta').classList.contains('on') ? fecharPaleta() : abrirPaleta(); return; }
+  if ($('#paleta').classList.contains('on')) {
+    if (e.key === 'Escape') fecharPaleta();
+    if (e.key === 'ArrowDown') { e.preventDefault(); palSel = Math.min(palSel + 1, filtrarPaleta.lista.length - 1); filtrarPaleta(); }
+    if (e.key === 'ArrowUp') { e.preventDefault(); palSel = Math.max(palSel - 1, 0); filtrarPaleta(); }
+    if (e.key === 'Enter') { e.preventDefault(); escolherPaleta(palSel); }
+    return;
+  }
+  if (e.key === 'Escape') { fecharDrawer(); $('#preview').classList.remove('on'); document.body.classList.remove('side-open'); }
+  if (e.key === 'Enter' && e.target.matches('tr.click, .kcard')) e.target.click();
+  if (e.key === 'Enter' && e.target.id === 'nova-tag') { e.preventDefault(); const v = e.target.value.trim(); if (v) { $('#stack-chips').insertAdjacentHTML('beforeend', `<span class="chip">${esc(v)}<button type="button" data-act="del-tag" aria-label="Remover ${esc(v)}">×</button></span>`); e.target.value = ''; } }
+  if (e.key === 'Enter' && e.target.dataset.addStack) { const v = e.target.value.trim(); if (v) { DB.stack[e.target.dataset.addStack].push(v); abrir(rotaAtual); } }
+});
+$('#scrim').addEventListener('click', fecharDrawer);
+
+/* ---------- início ---------- */
+try { if (localStorage.getItem('techsystems-tema') === 'dark') ACT.tema(); } catch (_) {}
+abrir(location.hash || '#dash');
+setTimeout(hideLoader, rapido ? 150 : 1200);
+</script>
+</body>
+</html>

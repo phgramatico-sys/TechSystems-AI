@@ -2,7 +2,10 @@
 const nextConfig = {
   // O site (public/index.html) fica no endereço principal; o painel fica em /admin.
   async rewrites() {
-    return { beforeFiles: [{ source: '/', destination: '/index.html' }] };
+    return { beforeFiles: [
+      { source: '/', destination: '/index.html' },
+      { source: '/painel-previa', destination: '/painel-previa.html' },
+    ] };
   },
   // Não trava o deploy por avisos de tipagem/lint (o código roda normalmente).
   typescript: { ignoreBuildErrors: true },
