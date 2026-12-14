@@ -7,6 +7,7 @@ import { Brand } from './Logo';
 import { signOut } from '@/app/admin/actions';
 
 export type MenuCounts = {
+  followups?: number; // leads abertos com próximo contato hoje ou atrasado
   leads: Record<string, number>; // total, novo, em_contato, proposta_enviada, ganho, perdido
   etapas: Record<string, number>; // total, descoberta, prototipo, desenvolvimento, testes, entregue
   clientes: number;
@@ -49,6 +50,8 @@ function menu(c: MenuCounts): { rotulo: string; itens: Item[] }[] {
         {
           tipo: 'grupo', id: 'leads', label: 'Leads', badge: c.leads.novo,
           subs: [
+            { label: 'Funil (CRM)', href: '/admin/crm' },
+            { label: 'Contatar hoje', href: '/admin/crm?filtro=hoje', n: c.followups },
             { label: 'Todos', href: '/admin/leads', n: c.leads.total },
             { label: 'Novos', href: '/admin/leads?status=novo', n: c.leads.novo },
             { label: 'Em contato', href: '/admin/leads?status=em_contato', n: c.leads.em_contato },

@@ -84,6 +84,9 @@ export async function updateLead(fd: FormData) {
       status: str(fd, 'status') ?? 'novo',
       valor_proposta: num(fd, 'valor_proposta'),
       observacoes_internas: str(fd, 'observacoes_internas'),
+      // campos do CRM só vão quando o formulário os mostra (depois de rodar supabase/crm.sql)
+      ...(fd.has('prioridade') ? { prioridade: str(fd, 'prioridade') ?? 'media' } : {}),
+      ...(fd.has('proximo_contato') ? { proximo_contato: str(fd, 'proximo_contato') } : {}),
     })
     .eq('id', leadId);
   falhou(error);
@@ -97,6 +100,51 @@ export async function deleteLead(fd: FormData) {
   falhou(error);
   revalidatePath('/admin', 'layout');
   redirect('/admin/leads');
+}
+
+// ---------- CRM ----------
+
+const STATUS_VALIDOS = ['novo', 'em_contato', 'proposta_enviada', 'ganho', 'perdido'];
+
+/** Move o lead de etapa no funil (chamado pelo kanban, sem recarregar a página). */
+export async function moverLead(leadId: number, status: string): Promise<{ ok: boolean; erro?: string }> {
+  if (!STATUS_VALIDOS.includes(status)) return { ok: false, erro: 'Etapa inválida.' };
+  const supabase = await db();
+  const { error } = await supabase.from('leads_orcamento').update({ status }).eq('id', leadId);
+  if (error) return { ok: false, erro: error.message };
+  revalidatePath('/admin', 'layout');
+  return { ok: true };
+}
+
+export async function addInteracao(fd: FormData) {
+  const supabase = await db();
+  const leadId = Number(str(fd, 'lead_id'));
+  const texto = str(fd, 'texto');
+  if (leadId && texto) {
+    const { error } = await supabase
+      .from('interacoes_lead')
+      .insert({ lead_id: leadId, tipo: str(fd, 'tipo') ?? 'nota', texto });
+    falhou(error);
+  }
+  // opcional: já marca a data do próximo contato
+  if (leadId && fd.has('proximo_contato')) {
+    const { error } = await supabase
+      .from('leads_orcamento')
+      .update({ proximo_contato: str(fd, 'proximo_contato') })
+      .eq('id', leadId);
+    falhou(error);
+  }
+  revalidatePath('/admin', 'layout');
+  redirect(`/admin/leads/${leadId}#historico`);
+}
+
+export async function deleteInteracao(fd: FormData) {
+  const supabase = await db();
+  const leadId = str(fd, 'lead_id');
+  const { error } = await supabase.from('interacoes_lead').delete().eq('id', id(fd));
+  falhou(error);
+  revalidatePath('/admin', 'layout');
+  redirect(`/admin/leads/${leadId}#historico`);
 }
 
 // ---------- cases ----------

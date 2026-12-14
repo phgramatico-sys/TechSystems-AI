@@ -43,8 +43,18 @@ export type Lead = {
   status: string;
   valor_proposta: number | null;
   observacoes_internas: string | null;
+  prioridade?: string | null; // CRM (supabase/crm.sql)
+  proximo_contato?: string | null; // CRM (supabase/crm.sql)
   criado_em: string;
   atualizado_em: string;
+};
+
+export type Interacao = {
+  id: number;
+  lead_id: number;
+  tipo: string;
+  texto: string;
+  criado_em: string;
 };
 
 export type Cliente = {

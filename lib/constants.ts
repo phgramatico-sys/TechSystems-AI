@@ -6,6 +6,26 @@ export const LEAD_STATUS = [
   { id: 'perdido', label: 'Perdido' },
 ] as const;
 
+export const PRIORIDADE = [
+  { id: 'alta', label: 'Alta' },
+  { id: 'media', label: 'Média' },
+  { id: 'baixa', label: 'Baixa' },
+] as const;
+
+export const TIPO_INTERACAO = [
+  { id: 'nota', label: 'Nota', icone: '📝' },
+  { id: 'whatsapp', label: 'WhatsApp', icone: '💬' },
+  { id: 'ligacao', label: 'Ligação', icone: '📞' },
+  { id: 'email', label: 'E-mail', icone: '✉️' },
+  { id: 'reuniao', label: 'Reunião', icone: '🤝' },
+  { id: 'status', label: 'Mudança de etapa', icone: '🔀' },
+] as const;
+
+/** Data de hoje (AAAA-MM-DD) no fuso de São Paulo. */
+export function hojeISO() {
+  return new Date().toLocaleDateString('en-CA', { timeZone: 'America/Sao_Paulo' });
+}
+
 export const TIPO_PROJETO = [
   { id: 'sistema', label: 'Sistema' },
   { id: 'site', label: 'Site / Web app' },
@@ -89,6 +109,11 @@ export function slugify(text: string) {
 
 export function brl(value: number | null | undefined) {
   return (value ?? 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+}
+
+export function dataHoraBR(value: string | null | undefined) {
+  if (!value) return '—';
+  return new Date(value).toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
 }
 
 export function dataBR(value: string | null | undefined) {

@@ -1,9 +1,9 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
-import { LEAD_STATUS, TIPO_PROJETO, dataBR, labelOf } from '@/lib/constants';
-import type { Lead } from '@/lib/types';
-import { deleteLead, updateLead } from '../../actions';
+import { LEAD_STATUS, PRIORIDADE, TIPO_INTERACAO, TIPO_PROJETO, dataBR, dataHoraBR, hojeISO, labelOf } from '@/lib/constants';
+import type { Interacao, Lead } from '@/lib/types';
+import { addInteracao, deleteInteracao, deleteLead, updateLead } from '../../actions';
 
 export const dynamic = 'force-dynamic';
 
@@ -21,7 +21,14 @@ export default async function LeadPage({
   if (!data) notFound();
   const lead = data as Lead;
 
-  const { data: cliente } = await supabase.from('clientes_projeto').select('id').eq('lead_id', lead.id).maybeSingle();
+  const [{ data: cliente }, hist] = await Promise.all([
+    supabase.from('clientes_projeto').select('id').eq('lead_id', lead.id).maybeSingle(),
+    supabase.from('interacoes_lead').select('*').eq('lead_id', lead.id).order('criado_em', { ascending: false }),
+  ]);
+  const crmAtivo = !hist.error; // false enquanto o supabase/crm.sql não for rodado
+  const interacoes = (hist.data ?? []) as Interacao[];
+  const hoje = hojeISO();
+  const icone = (t: string) => TIPO_INTERACAO.find((x) => x.id === t)?.icone ?? '📝';
 
   const whats = lead.telefone_whatsapp?.replace(/\D/g, '');
   const info: [string, React.ReactNode][] = [
@@ -39,8 +46,8 @@ export default async function LeadPage({
     <>
       <div className="page-head">
         <div>
-          <Link href="/admin/leads" style={{ fontSize: 14 }}>
-            ← Leads
+          <Link href="/admin/crm" style={{ fontSize: 14 }}>
+            ← Funil (CRM)
           </Link>
           <h1 style={{ marginTop: 6 }}>{lead.nome}</h1>
         </div>
@@ -85,6 +92,24 @@ export default async function LeadPage({
             </select>
             <span className="hint">Ao marcar “Ganho”, o cliente e o projeto ativo são criados automaticamente.</span>
           </label>
+          {crmAtivo && (
+            <div className="row2">
+              <label>
+                Prioridade
+                <select name="prioridade" defaultValue={lead.prioridade ?? 'media'}>
+                  {PRIORIDADE.map((p) => (
+                    <option key={p.id} value={p.id}>
+                      {p.label}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label>
+                Próximo contato
+                <input name="proximo_contato" type="date" defaultValue={lead.proximo_contato ?? ''} />
+              </label>
+            </div>
+          )}
           <label>
             Valor da proposta (R$)
             <input name="valor_proposta" type="number" step="0.01" min="0" defaultValue={lead.valor_proposta ?? ''} />
@@ -103,6 +128,71 @@ export default async function LeadPage({
           </div>
         </form>
       </div>
+
+      <section className="card" id="historico">
+        <h2>Histórico de contatos</h2>
+        {!crmAtivo ? (
+          <p className="muted">
+            Para usar o histórico, rode o arquivo <code>supabase/crm.sql</code> no SQL Editor do Supabase.
+          </p>
+        ) : (
+          <>
+            <form action={addInteracao} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+              <input type="hidden" name="lead_id" value={lead.id} />
+              <div className="row2">
+                <label>
+                  Tipo
+                  <select name="tipo" defaultValue="whatsapp">
+                    {TIPO_INTERACAO.filter((t) => t.id !== 'status').map((t) => (
+                      <option key={t.id} value={t.id}>
+                        {t.icone} {t.label}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label>
+                  Próximo contato
+                  <input name="proximo_contato" type="date" min={hoje} defaultValue={lead.proximo_contato ?? ''} />
+                </label>
+              </div>
+              <label>
+                O que aconteceu?
+                <textarea name="texto" rows={3} required placeholder="Ex.: Mandei a proposta pelo WhatsApp, ele vai ver com o sócio até sexta." />
+              </label>
+              <div className="actions">
+                <button className="btn" type="submit">
+                  Registrar contato
+                </button>
+              </div>
+            </form>
+
+            {interacoes.length === 0 ? (
+              <p className="muted">Nenhum contato registrado ainda.</p>
+            ) : (
+              <ul className="timeline">
+                {interacoes.map((i) => (
+                  <li key={i.id} className={i.tipo === 'status' ? 'st' : undefined}>
+                    <span className="ic">{icone(i.tipo)}</span>
+                    <div>
+                      <div className="tx">{i.texto}</div>
+                      <div className="qd">
+                        {labelOf(TIPO_INTERACAO, i.tipo)} · {dataHoraBR(i.criado_em)}
+                      </div>
+                    </div>
+                    <form action={deleteInteracao}>
+                      <input type="hidden" name="id" value={i.id} />
+                      <input type="hidden" name="lead_id" value={lead.id} />
+                      <button className="btn-x" type="submit" title="Apagar registro" aria-label="Apagar registro">
+                        ×
+                      </button>
+                    </form>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </>
+        )}
+      </section>
     </>
   );
 }
