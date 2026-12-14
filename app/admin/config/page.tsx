@@ -1,13 +1,17 @@
 import { createClient } from '@/lib/supabase/server';
 import { CONFIG_GRUPOS } from '@/lib/constants';
-import { saveConfig, changePassword } from '../actions';
+import { saveConfig, changePassword, definirUsuario } from '../actions';
 
 export const dynamic = 'force-dynamic';
 
-export default async function ConfigPage({ searchParams }: { searchParams: Promise<{ salvo?: string; senha?: string; senha_erro?: string }> }) {
-  const { salvo, senha, senha_erro } = await searchParams;
+export default async function ConfigPage({ searchParams }: { searchParams: Promise<{ salvo?: string; senha?: string; senha_erro?: string; usuario?: string; usuario_erro?: string }> }) {
+  const { salvo, senha, senha_erro, usuario, usuario_erro } = await searchParams;
   const supabase = await createClient();
-  const { data } = await supabase.from('configuracoes_site').select('chave, valor');
+  const [{ data }, { data: auth }] = await Promise.all([
+    supabase.from('configuracoes_site').select('chave, valor'),
+    supabase.auth.getUser(),
+  ]);
+  const meuUsuario = (auth.user?.user_metadata?.usuario as string | undefined) ?? '';
   const valores: Record<string, string> = {};
   for (const row of (data ?? []) as { chave: string; valor: string | null }[]) valores[row.chave] = row.valor ?? '';
 
@@ -58,6 +62,29 @@ export default async function ConfigPage({ searchParams }: { searchParams: Promi
           </section>
         ))}
       </div>
+    </form>
+
+    <form action={definirUsuario} className="card" id="usuario" style={{ marginTop: 24, maxWidth: 520 }}>
+      <h2>Usuário de acesso</h2>
+      <p className="hint">
+        O nome que você digita para entrar no painel, no lugar do e-mail. Conta: <b>{auth.user?.email}</b>
+      </p>
+      {usuario === 'ok' && <p className="alert-ok">Usuário salvo. Na próxima vez, entre com ele.</p>}
+      {usuario_erro && <p className="alert-err">{usuario_erro}</p>}
+      <label>
+        Usuário
+        <input
+          name="usuario"
+          defaultValue={meuUsuario}
+          placeholder="ex.: pedro.adm"
+          autoCapitalize="none"
+          autoCorrect="off"
+          spellCheck={false}
+          required
+        />
+        <span className="hint">Letras minúsculas, números, ponto, hífen ou _ (3 a 30 caracteres).</span>
+      </label>
+      <button className="btn" type="submit">Salvar usuário</button>
     </form>
 
     <form action={changePassword} className="card" id="senha" style={{ marginTop: 24, maxWidth: 520 }}>

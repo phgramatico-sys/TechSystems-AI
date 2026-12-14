@@ -108,6 +108,7 @@ function menu(c: MenuCounts): { rotulo: string; itens: Item[] }[] {
             { label: 'SEO', href: '/admin/config#seo' },
             { label: 'Canais de contato', href: '/admin/config#contatos' },
             { label: 'Integrações', href: '/admin/config#integracoes' },
+            { label: 'Usuário de acesso', href: '/admin/config#usuario' },
             { label: 'Trocar senha', href: '/admin/config#senha' },
           ],
         },

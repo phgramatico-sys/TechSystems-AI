@@ -3,12 +3,22 @@ import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
 import { Brand } from '@/components/Logo';
+import { emailDoLogin } from '@/lib/usuario';
 
 async function signIn(fd: FormData) {
   'use server';
+  // aceita o nome de usuário (ex.: pedro.adm) ou o e-mail
+  let email: string | null = null;
+  try {
+    email = await emailDoLogin(String(fd.get('usuario') ?? ''));
+  } catch {
+    redirect('/login?erro=chaves');
+  }
+  if (!email) redirect('/login?erro=senha');
+
   const supabase = await createClient();
   const { error } = await supabase.auth.signInWithPassword({
-    email: String(fd.get('email') ?? '').trim().toLowerCase(),
+    email,
     password: String(fd.get('password') ?? ''),
   });
   if (error) {
@@ -28,8 +38,14 @@ async function signIn(fd: FormData) {
 /** Envia o e-mail com o link para criar uma senha nova. */
 async function enviarRecuperacao(fd: FormData) {
   'use server';
-  const email = String(fd.get('email') ?? '').trim().toLowerCase();
-  if (!email) redirect('/login?esqueci=1');
+  let email: string | null = null;
+  try {
+    email = await emailDoLogin(String(fd.get('usuario') ?? ''));
+  } catch {
+    redirect('/login?esqueci=1&erro=chaves');
+  }
+  // mesma resposta exista ou não a conta, para não revelar quem tem acesso
+  if (!email) redirect('/login?enviado=1');
 
   const h = await headers();
   const host = h.get('x-forwarded-host') ?? h.get('host');
@@ -54,8 +70,8 @@ export default async function LoginPage({
 }) {
   const { erro, msg, esqueci, enviado, senha } = await searchParams;
   const mensagens: Record<string, string> = {
-    senha: 'E-mail ou senha incorretos.',
-    '1': 'E-mail ou senha incorretos.',
+    senha: 'Usuário ou senha incorretos.',
+    '1': 'Usuário ou senha incorretos.',
     confirmar: 'Esse usuário ainda não foi confirmado no Supabase (Authentication → Users).',
     chaves: 'O painel não conseguiu falar com o Supabase. Confira as chaves na Vercel e faça Redeploy.',
     link: 'O link expirou ou já foi usado. Peça um novo abaixo, e abra o e-mail no mesmo navegador em que pediu.',
@@ -75,12 +91,12 @@ export default async function LoginPage({
           {brand}
           <h1 style={{ fontSize: 22 }}>Recuperar senha</h1>
           <p className="muted" style={{ margin: 0, fontSize: 15 }}>
-            Digite o e-mail do seu login. Vamos enviar um link para você criar uma senha nova.
+            Digite seu usuário ou e-mail. Vamos enviar ao e-mail da conta um link para criar uma senha nova.
           </p>
           {erro && <p className="alert-err">{mensagens[erro] ?? mensagens.outro}</p>}
           <label>
-            E-mail
-            <input type="email" name="email" autoComplete="email" required />
+            Usuário ou e-mail
+            <input name="usuario" autoComplete="username" autoCapitalize="none" autoCorrect="off" spellCheck={false} required />
           </label>
           <button className="btn" type="submit" style={{ justifyContent: 'center' }}>
             Enviar link
@@ -100,15 +116,24 @@ export default async function LoginPage({
         <h1 style={{ fontSize: 22 }}>Entrar no painel</h1>
         {enviado && (
           <p className="alert-ok">
-            Se esse e-mail tiver acesso, o link chega em alguns minutos. Confira também o spam e abra o link neste mesmo
+            Se essa conta existir, o link chega em alguns minutos. Confira também o spam e abra o link neste mesmo
             navegador.
           </p>
         )}
         {senha === 'ok' && <p className="alert-ok">Senha nova salva. Entre com ela.</p>}
         {erro && <p className="alert-err">{mensagens[erro] ?? mensagens.senha}</p>}
         <label>
-          E-mail
-          <input type="email" name="email" autoComplete="email" required />
+          Usuário
+          <input
+            name="usuario"
+            placeholder="ex.: pedro.adm"
+            autoComplete="username"
+            autoCapitalize="none"
+            autoCorrect="off"
+            spellCheck={false}
+            required
+          />
+          <span className="hint">Também dá para entrar com o e-mail.</span>
         </label>
         <label>
           Senha

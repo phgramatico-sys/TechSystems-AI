@@ -4,6 +4,7 @@ import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
 import { ETAPAS, slugify } from '@/lib/constants';
+import { USUARIO_REGEX, normalizarUsuario, usuarioEmUso } from '@/lib/usuario';
 
 // ---------- helpers ----------
 
@@ -71,6 +72,30 @@ export async function changePassword(fd: FormData) {
   const { error } = await supabase.auth.updateUser({ password: nova });
   if (error) erro('Não foi possível trocar a senha: ' + error.message);
   redirect('/admin/config?senha=ok#senha');
+}
+
+export async function definirUsuario(fd: FormData) {
+  const supabase = await createClient();
+  const { data } = await supabase.auth.getUser();
+  if (!data.user) redirect('/login');
+
+  const usuario = normalizarUsuario(String(fd.get('usuario') ?? ''));
+  const erro = (msg: string) => redirect('/admin/config?usuario_erro=' + encodeURIComponent(msg) + '#usuario');
+
+  if (!USUARIO_REGEX.test(usuario)) erro('Use de 3 a 30 caracteres: letras minúsculas, números, ponto, hífen ou _.');
+  if (usuario.includes('@')) erro('O usuário não pode ter @.');
+
+  let emUso = false;
+  try {
+    emUso = await usuarioEmUso(usuario, data.user.id);
+  } catch {
+    erro('Falta a chave SUPABASE_SERVICE_ROLE_KEY na Vercel.');
+  }
+  if (emUso) erro('Esse usuário já é de outra conta.');
+
+  const { error } = await supabase.auth.updateUser({ data: { usuario } });
+  if (error) erro('Não foi possível salvar: ' + error.message);
+  redirect('/admin/config?usuario=ok#usuario');
 }
 
 // ---------- leads ----------
