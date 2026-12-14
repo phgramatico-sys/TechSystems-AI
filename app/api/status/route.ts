@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
+import { supabaseUrl } from '@/lib/supabase/env';
 
 /**
  * Diagnóstico da ligação com o Supabase.
@@ -32,7 +33,11 @@ export async function GET() {
   const service = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
   const r: Record<string, unknown> = {
-    url: !url ? 'faltando' : /^https:\/\/[a-z0-9]+\.supabase\.co\/?$/.test(url.trim()) ? 'ok' : 'formato estranho (esperado https://xxxx.supabase.co)',
+    url: !url ? 'faltando' : /^https:\/\/[a-z0-9]+\.supabase\.co\/?$/.test(url.trim()) ? 'ok' : 'corrigida automaticamente (o valor na Vercel tem algo a mais além de https://xxxx.supabase.co)',
+    url_valida: /^https:\/\/[a-z0-9]+\.supabase\.co$/.test(supabaseUrl()),
+    // o endereço do projeto é público (vai para o navegador); mostramos só o domínio e se tinha caminho extra
+    url_dominio: (() => { try { return new URL(supabaseUrl()).host.replace(/^[a-z0-9]{6}/, '******'); } catch { return 'inválido'; } })(),
+    url_tinha_caminho: (() => { try { const u = new URL((url ?? '').trim()); return u.pathname !== '/' && u.pathname !== '' ? u.pathname : false; } catch { return 'não é uma URL'; } })(),
     chave_publica: formato(anon),
     chave_secreta: formato(service),
   };
@@ -41,7 +46,7 @@ export async function GET() {
 
   if (url && anon) {
     try {
-      const pub = createClient(url.trim(), anon.trim(), opts);
+      const pub = createClient(supabaseUrl(), anon.trim(), opts);
       const { error, count } = await pub.from('servicos').select('id', { count: 'exact', head: true });
       r.conexao_publica = error ? `erro: ${error.message}` : `ok (${count ?? 0} serviços visíveis)`;
     } catch (e) {
@@ -51,7 +56,7 @@ export async function GET() {
 
   if (url && service) {
     try {
-      const adm = createClient(url.trim(), service.trim(), opts);
+      const adm = createClient(supabaseUrl(), service.trim(), opts);
       const { data, error } = await adm.auth.admin.listUsers({ page: 1, perPage: 50 });
       r.conexao_admin = error ? `erro: ${error.message}` : 'ok';
       if (!error) {
