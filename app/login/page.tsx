@@ -9,11 +9,13 @@ async function signIn(fd: FormData) {
   'use server';
   // aceita o nome de usuário (ex.: pedro.adm) ou o e-mail
   let email: string | null = null;
+  let falha = '';
   try {
     email = await emailDoLogin(String(fd.get('usuario') ?? ''));
-  } catch {
-    redirect('/login?erro=chaves');
+  } catch (e) {
+    falha = (e as Error).message || 'erro desconhecido';
   }
+  if (falha) redirect('/login?erro=servico&msg=' + encodeURIComponent(falha));
   if (!email) redirect('/login?erro=senha');
 
   const supabase = await createClient();
@@ -30,7 +32,7 @@ async function signIn(fd: FormData) {
         : m.includes('api key') || m.includes('fetch') || m.includes('url')
           ? 'chaves'
           : 'outro';
-    redirect('/login?erro=' + codigo + (codigo === 'outro' ? '&msg=' + encodeURIComponent(error.message) : ''));
+    redirect('/login?erro=' + codigo + '&msg=' + encodeURIComponent(error.message));
   }
   redirect('/admin');
 }
@@ -73,7 +75,8 @@ export default async function LoginPage({
     senha: 'Usuário ou senha incorretos.',
     '1': 'Usuário ou senha incorretos.',
     confirmar: 'Esse usuário ainda não foi confirmado no Supabase (Authentication → Users).',
-    chaves: 'O painel não conseguiu falar com o Supabase. Confira as chaves na Vercel e faça Redeploy.',
+    chaves: 'O painel não conseguiu falar com o Supabase. Confira as chaves na Vercel e faça Redeploy.' + (msg ? ` (${msg})` : ''),
+    servico: 'Não deu para procurar o usuário: confira a chave SUPABASE_SERVICE_ROLE_KEY na Vercel. Enquanto isso, entre com o e-mail.' + (msg ? ` (${msg})` : ''),
     link: 'O link expirou ou já foi usado. Peça um novo abaixo, e abra o e-mail no mesmo navegador em que pediu.',
     outro: 'Erro do Supabase: ' + (msg ?? 'desconhecido'),
   };
