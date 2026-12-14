@@ -552,6 +552,27 @@ select option { background: #FFFFFF; }
 @keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
 footer.site .logo { color: var(--text); }
 @media (max-width: 640px) { .hero-mark svg { width: 56px; height: 56px; } }
+
+/* ===== Chat integrado (widget flutuante) ===== */
+.cw-btn { position: fixed; right: 20px; bottom: 84px; z-index: 26; display: flex; align-items: center; gap: 8px; background: var(--accent, #2563EB); color: #fff; border: 0; font: inherit; font-weight: 700; font-size: 15px; padding: 12px 18px 12px 14px; border-radius: 999px; cursor: pointer; box-shadow: 0 10px 30px rgba(11, 21, 48, .22); transition: transform .2s; }
+.cw-btn:hover { transform: translateY(-3px); }
+.cw-btn::after { content: ""; position: absolute; top: 6px; right: 8px; width: 9px; height: 9px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 2px #fff; }
+.cw { position: fixed; right: 20px; bottom: 148px; z-index: 40; width: min(380px, calc(100vw - 32px)); animation: cwIn .25s ease; }
+.cw[hidden] { display: none; }
+.cw-panel { box-shadow: 0 24px 70px rgba(11, 21, 48, .28) !important; }
+.cw .chat-log { height: min(340px, 45vh); }
+.cw-close { margin-left: auto; background: none; border: 0; font-size: 26px; line-height: 1; color: var(--muted); cursor: pointer; padding: 0 4px; }
+.cw-wa { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 12px; background: #25D366; color: #04210F; font-weight: 700; font-size: 14px; text-decoration: none; }
+.cw-wa:hover { color: #04210F; filter: brightness(.96); }
+@keyframes cwIn { from { opacity: 0; transform: translateY(12px) scale(.98); } to { opacity: 1; transform: none; } }
+@media (max-width: 640px) {
+  .cw-btn span { display: none; }
+  .cw-btn { padding: 14px; bottom: 80px; }
+  .cw { right: 0; left: 0; bottom: 0; width: 100%; }
+  .cw-panel { border-radius: 20px 20px 0 0 !important; }
+  .cw .chat-log { height: 52vh; }
+}
+.wa-float, .wa-float:hover { background: #25D366 !important; color: #04210F !important; }
 </style>
 </head>
 <body>
@@ -598,7 +619,7 @@ footer.site .logo { color: var(--text); }
   <a data-nav href="#orcamento" class="btn">Pedir orçamento</a>
   <div class="contact">
     <b style="font-size:13px;color:var(--muted)">Contato direto</b>
-    <a href="https://wa.me/5500000000000">WhatsApp</a>
+    <a href="https://wa.me/5511920942077?s=p">WhatsApp</a>
     <a href="mailto:seuemail@exemplo.com">E-mail</a>
   </div>
   <div style="display:flex;gap:20px;font-weight:600">
@@ -753,7 +774,7 @@ footer.site .logo { color: var(--text); }
   <div class="cta reveal">
     <div><h2>Bora construir o seu?</h2><p>Resposta rápida, conversa direta com quem vai programar.</p></div>
     <div class="actions">
-      <a class="btn" href="https://wa.me/5500000000000" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+      <a class="btn" href="https://wa.me/5511920942077?s=p" target="_blank" rel="noopener">Chamar no WhatsApp</a>
       <a class="btn btn-ghost" href="#orcamento">Pedir orçamento</a>
     </div>
   </div>
@@ -1230,7 +1251,7 @@ footer.site .logo { color: var(--text); }
 
   <aside style="display:flex;flex-direction:column;gap:14px">
     <h2 style="font-size:20px">Prefere falar direto?</h2>
-    <a class="channel" href="https://wa.me/5500000000000"><span class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></span><span><strong>WhatsApp</strong><small>[SEU WHATSAPP]</small></span></a>
+    <a class="channel" href="https://wa.me/5511920942077?s=p"><span class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></span><span><strong>WhatsApp</strong><small>(11) 92094-2077</small></span></a>
     <a class="channel" href="mailto:seuemail@exemplo.com"><span class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 14l-2 2 2 2M15 14l2 2-2 2"/></svg></span><span><strong>E-mail</strong><small>[SEU E-MAIL]</small></span></a>
     <a class="channel" href="https://linkedin.com/in/SEU-USUARIO"><span class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="4" cy="6" r="1.8"/><circle cx="20" cy="6" r="1.8"/><circle cx="4" cy="18" r="1.8"/><circle cx="20" cy="18" r="1.8"/><path d="M5.6 7l4 3M18.4 7l-4 3M5.6 17l4-3M18.4 17l-4-3"/></svg></span><span><strong>LinkedIn</strong><small>Mensagem direta</small></span></a>
     <div class="card soft" style="margin-top:8px">
@@ -1268,7 +1289,25 @@ footer.site .logo { color: var(--text); }
   </div>
 </footer>
 
-<a class="wa-float" href="https://wa.me/5500000000000" target="_blank" rel="noopener" aria-label="Conversar no WhatsApp"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.5A8.4 8.4 0 1 1 21 11.5z"/></svg><span>WhatsApp</span></a>
+<div class="cw" id="chatWidget" hidden>
+  <div class="chat cw-panel" data-chat data-greeting="Oi! 👋 Sou o assistente da <b>TechSystems AI</b>. Posso tirar dúvidas sobre sites, sistemas, apps e IA. Se preferir falar com uma pessoa, toque em <b>Continuar no WhatsApp</b>.">
+    <div class="chat-head">
+      <span class="dot-live" aria-hidden="true"></span>
+      <div><b>Atendimento TechSystems</b><small>online · responde na hora</small></div>
+      <button type="button" class="cw-close" id="chatClose" aria-label="Fechar chat">×</button>
+    </div>
+    <div class="chat-log" aria-live="polite" aria-label="Conversa"></div>
+    <div class="chat-quick" aria-label="Perguntas sugeridas"><button type="button">Quero um orçamento</button><button type="button">Quanto tempo leva?</button><button type="button">Vocês fazem app?</button><button type="button">Automação no WhatsApp</button></div>
+    <form class="chat-form">
+      <label class="sr-only" for="cw-in">Sua mensagem</label>
+      <input id="cw-in" type="text" placeholder="Digite sua dúvida…" autocomplete="off" maxlength="300">
+      <button class="btn btn-sm" type="submit">Enviar</button>
+    </form>
+    <a class="cw-wa" href="https://wa.me/5511920942077?s=p" data-wa-handoff target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.5A8.4 8.4 0 1 1 21 11.5z"/></svg>Continuar no WhatsApp</a>
+  </div>
+</div>
+<button type="button" class="cw-btn" id="chatOpen" aria-label="Abrir chat" aria-expanded="false" aria-controls="chatWidget"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span>Chat</span></button>
+<a class="wa-float" href="https://wa.me/5511920942077?s=p" target="_blank" rel="noopener" aria-label="Conversar no WhatsApp"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.5A8.4 8.4 0 1 1 21 11.5z"/></svg><span>WhatsApp</span></a>
 <script>
 // ===== Navegação entre páginas (tudo em um único index.html) =====
 // Endereços: #inicio, #solucoes, #projetos, #ia, #sobre, #orcamento
@@ -1441,6 +1480,8 @@ if (new URLSearchParams(location.search).has('foco')) document.body.classList.ad
 // Respostas simuladas para demonstração. Para usar uma IA de verdade, coloque em CHAT_API
 // a URL de um endpoint seu que receba { mensagem } e devolva { resposta } (ex.: no painel admin).
 const CHAT_API = '';
+const WHATSAPP = '5511920942077';
+const WA_LINK = (txt) => 'https://wa.me/' + WHATSAPP + (txt ? '?text=' + encodeURIComponent(txt) : '');
 (function () {
   const base = [
     { k: ['oi', 'ola', 'bom dia', 'boa tarde', 'boa noite', 'eai', 'e ai'], a: 'Oi! 👋 Sou a demonstração do assistente da TechSystems AI. Pergunte sobre sites, apps, sistemas, IA ou preços.' },
@@ -1451,7 +1492,8 @@ const CHAT_API = '';
     { k: ['sistema', 'erp', 'crm', 'estoque', 'agenda', 'agendamento', 'financeiro', 'gestao', 'painel'], a: 'Sistemas sob medida para organizar a operação: estoque, vendas, agenda, financeiro e o que mais o seu negócio precisar. Veja em <a href="#solucoes/sistemas">Soluções</a>.' },
     { k: ['site', 'landing', 'pagina', 'seo', 'google', 'loja'], a: 'Sites rápidos, bonitos no celular e bem posicionados no Google e nas buscas feitas por IA. Veja em <a href="#solucoes/web">Soluções</a>.' },
     { k: ['ia', 'inteligencia', 'agente', 'chatbot', 'bot', 'gpt', 'llm'], a: 'Este chat é uma demonstração simples. Um agente real é treinado com os dados do seu negócio e conectado aos seus sistemas: responde clientes, lê documentos e automatiza tarefas.' },
-    { k: ['orcamento', 'contratar', 'proposta', 'contato', 'falar'], a: 'Bora! Preencha o <a href="#orcamento">formulário de orçamento</a> ou chame no WhatsApp. Você recebe um retorno com os próximos passos.' },
+    { k: ['orcamento', 'contratar', 'proposta', 'contato', 'falar'], a: 'Bora! Preencha o <a href="#orcamento">formulário de orçamento</a> ou <a href="' + WA_LINK('Olá! Vim pelo site da TechSystems AI e quero um orçamento.') + '" target="_blank" rel="noopener">chame no WhatsApp</a>. Você recebe um retorno com os próximos passos.' },
+    { k: ['humano', 'pessoa', 'atendente', 'pedro', 'ligar', 'telefone', 'numero'], a: 'Claro! Fale direto comigo no <a href="' + WA_LINK('Olá! Vim pelo site da TechSystems AI.') + '" target="_blank" rel="noopener">WhatsApp (11) 92094-2077</a>.' },
   ];
   const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9 ]/g, ' ');
   const responder = (txt) => {
@@ -1461,7 +1503,7 @@ const CHAT_API = '';
       const p = item.k.filter((k) => t.includes(' ' + k + ' ') || t.includes(' ' + k)).length;
       if (p > pontos) { pontos = p; melhor = item; }
     });
-    return melhor ? melhor.a : 'Boa pergunta! Essa eu prefiro responder pessoalmente: <a href="#orcamento">peça um orçamento</a> ou chame no WhatsApp.';
+    return melhor ? melhor.a : 'Boa pergunta! Essa eu prefiro responder pessoalmente: <a href="#orcamento">peça um orçamento</a> ou <a href="' + WA_LINK('Olá! Vim pelo site da TechSystems AI. Minha dúvida: ' + txt) + '" target="_blank" rel="noopener">chame no WhatsApp</a>.';
   };
 
   document.querySelectorAll('[data-chat]').forEach((chat) => {
@@ -1469,6 +1511,7 @@ const CHAT_API = '';
     const form = chat.querySelector('.chat-form');
     const input = form.querySelector('input');
     let ocupado = false;
+    const historico = [];
 
     const add = (html, quem) => {
       const b = document.createElement('div');
@@ -1481,6 +1524,7 @@ const CHAT_API = '';
     const perguntar = async (txt) => {
       if (!txt.trim() || ocupado) return;
       ocupado = true;
+      historico.push(txt);
       add(txt, 'user');
       const digitando = add('<span class="typing" aria-label="digitando"><i></i><i></i><i></i></span>', 'bot');
       let resposta;
@@ -1496,7 +1540,14 @@ const CHAT_API = '';
       ocupado = false;
     };
 
-    add('Oi! Sou uma <b>demonstração</b> de assistente com IA. Pergunte algo como “quanto custa um site?” 👇', 'bot');
+    add(chat.dataset.greeting || 'Oi! Sou uma <b>demonstração</b> de assistente com IA. Pergunte algo como “quanto custa um site?” 👇', 'bot');
+    // botão "continuar no WhatsApp" leva as perguntas feitas no chat
+    const wa = chat.querySelector('[data-wa-handoff]');
+    if (wa) wa.addEventListener('click', (e) => {
+      e.preventDefault();
+      const resumo = historico.length ? '\n\nPerguntei no chat do site:\n- ' + historico.slice(-5).join('\n- ') : '';
+      window.open(WA_LINK('Olá! Vim pelo site da TechSystems AI.' + resumo), '_blank', 'noopener');
+    });
     chat.querySelectorAll('.chat-quick button').forEach((b) => b.addEventListener('click', () => perguntar(b.textContent)));
     form.addEventListener('submit', (e) => { e.preventDefault(); const v = input.value; input.value = ''; perguntar(v); });
   });
@@ -1548,6 +1599,22 @@ const CHAT_API = '';
       setTimeout(hide, 200);
     }, rapido ? 150 : 750);
   });
+})();
+
+// ===== Chat integrado: abrir e fechar =====
+(function () {
+  const w = document.getElementById('chatWidget'), abrir = document.getElementById('chatOpen'), fechar = document.getElementById('chatClose');
+  if (!w || !abrir) return;
+  const set = (aberto) => {
+    w.hidden = !aberto;
+    abrir.setAttribute('aria-expanded', String(aberto));
+    if (aberto) setTimeout(() => w.querySelector('input')?.focus({ preventScroll: true }), 50);
+  };
+  abrir.addEventListener('click', () => set(w.hidden));
+  fechar.addEventListener('click', () => set(false));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !w.hidden) set(false); });
+  // ao tocar em um link interno dentro do chat (ex.: orçamento), fecha no celular
+  w.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (a && matchMedia('(max-width: 640px)').matches) set(false); });
 })();
 </script>
 </body>
