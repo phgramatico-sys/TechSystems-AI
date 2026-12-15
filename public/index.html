@@ -581,6 +581,9 @@ footer.site .logo { color: var(--text); }
   .case-detail:has(.shot-img) { grid-template-columns: 1fr; }
   .case-detail .shot.shot-img { min-height: 0; padding: 18px; }
 }
+.resumo-proj { display: flex; flex-direction: column; gap: 10px; }
+.resumo-proj p { flex: 1; }
+.resumo-links { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 4px; }
 </style>
 </head>
 <body>
@@ -1004,12 +1007,10 @@ footer.site .logo { color: var(--text); }
 <section class="container page-hero">
   <nav class="crumbs" aria-label="Você está em"><a href="#inicio">Início</a> / Sobre</nav>
   <div style="display:flex;flex-wrap:wrap;gap:48px;align-items:center">
-    <!-- Troque pela sua foto: <img class="photo" src="img/foto.jpg" alt="Foto de [SEU NOME]"> -->
-    <div class="photo">Sua foto</div>
-    <div style="flex:1 1 420px;display:flex;flex-direction:column;gap:16px">
+<div style="flex:1 1 420px;display:flex;flex-direction:column;gap:16px">
       <span class="eyebrow">Sobre</span>
-      <h1 style="font-size:clamp(32px,4.5vw,48px)">[SEU NOME], engenheiro de software</h1>
-      <p class="lead">[Escreva aqui sua trajetória: formação, onde já atuou e o tipo de problema que você gosta de resolver.]</p>
+      <h1 style="font-size:clamp(32px,4.5vw,48px)">Pedro Henrique, desenvolvedor full stack</h1>
+      <p class="lead">Sou estudante de Engenharia de Software e fundador da TechSystems AI. Desenvolvo sites, lojas virtuais, apps e sistemas para negócios reais, principalmente do ABC paulista: do primeiro rascunho até o projeto no ar, com quem programa falando direto com você.</p>
       <div class="actions">
         <a class="btn" href="#orcamento">Vamos conversar</a>
         <a class="btn btn-ghost" href="https://github.com/phgramatico-sys" target="_blank" rel="noopener">GitHub</a>
@@ -1017,6 +1018,12 @@ footer.site .logo { color: var(--text); }
       </div>
     </div>
   </div>
+</section>
+
+<section class="container sec" aria-labelledby="t-resumo">
+  <div class="sec-head"><span class="eyebrow">Portfólio</span><h2 id="t-resumo">Projetos que já fiz</h2><p class="lead">6 projetos entre sites, lojas virtuais, apps e sistemas, todos com o código aberto no GitHub.</p></div>
+  <div class="grid g3"><article class="card reveal resumo-proj"><span class="mono" style="font-size:12px;color:var(--muted)">Site + painel com CRM</span><h3>TechSystems AI</h3><p>Este site: página institucional, chat de atendimento e painel administrativo com funil de vendas em kanban, follow-ups e histórico de contatos.</p><div class="chips"><span class="chip">Next.js</span><span class="chip">TypeScript</span><span class="chip">Supabase</span></div><div class="resumo-links"><a class="link-arrow" href="#inicio">Ver no ar →</a><a class="link-arrow" href="https://github.com/phgramatico-sys/TechSystems-AI" target="_blank" rel="noopener">GitHub →</a></div></article><article class="card reveal resumo-proj"><span class="mono" style="font-size:12px;color:var(--muted)">Farmácia · App + sistema</span><h3>Poupe Já · App e painel</h3><p>App de pedidos no estilo iFood, com envio de receita, e painel da equipe com fila de pedidos, estoque por lote, CRM e financeiro.</p><div class="chips"><span class="chip">PWA</span><span class="chip">Capacitor</span><span class="chip">Supabase</span></div><div class="resumo-links"><a class="link-arrow" href="https://poupeja-app.vercel.app" target="_blank" rel="noopener">Ver no ar →</a><a class="link-arrow" href="https://github.com/phgramatico-sys/Poupe-J-APP" target="_blank" rel="noopener">GitHub →</a></div></article><article class="card reveal resumo-proj"><span class="mono" style="font-size:12px;color:var(--muted)">Farmácia · Site institucional</span><h3>Poupe Já · Site</h3><p>Vitrine, serviços, programa de fidelidade com simulador de pontos, cadastro com LGPD e assistente virtual 24h.</p><div class="chips"><span class="chip">JavaScript</span><span class="chip">Supabase</span><span class="chip">Vercel</span></div><div class="resumo-links"><a class="link-arrow" href="https://drogaria-poupe-j.vercel.app" target="_blank" rel="noopener">Ver no ar →</a><a class="link-arrow" href="https://github.com/phgramatico-sys/drogaria-poupe-j-" target="_blank" rel="noopener">GitHub →</a></div></article><article class="card reveal resumo-proj"><span class="mono" style="font-size:12px;color:var(--muted)">Perfumaria · Loja virtual</span><h3>MyEssence Aromas</h3><p>Loja com 76 produtos, quiz olfativo, frete por CEP, pagamento por Pix com QR Code e painel para a dona gerenciar a loja.</p><div class="chips"><span class="chip">JavaScript</span><span class="chip">Apps Script</span><span class="chip">Pix</span></div><div class="resumo-links"><a class="link-arrow" href="https://www.myessence.com.br" target="_blank" rel="noopener">Ver no ar →</a><a class="link-arrow" href="https://github.com/phgramatico-sys/myessence-site" target="_blank" rel="noopener">GitHub →</a></div></article><article class="card reveal resumo-proj"><span class="mono" style="font-size:12px;color:var(--muted)">Indústria · ERP</span><h3>MetalERP</h3><p>Sistema de gestão para metalúrgicas, do pedido à nota fiscal: produção, estoque por lote, qualidade, rastreabilidade e financeiro.</p><div class="chips"><span class="chip">JavaScript</span><span class="chip">Supabase</span><span class="chip">Realtime</span></div><div class="resumo-links"><a class="link-arrow" href="https://metal-ierp.vercel.app" target="_blank" rel="noopener">Ver no ar →</a><a class="link-arrow" href="https://github.com/phgramatico-sys/MetalIERP" target="_blank" rel="noopener">GitHub →</a></div></article><article class="card reveal resumo-proj"><span class="mono" style="font-size:12px;color:var(--muted)">Imobiliária · Site</span><h3>Imobiliária Linhares</h3><p>Site de imóveis em São Bernardo do Campo e no ABC, com busca e filtros, favoritos, simulador de financiamento e contato pelo WhatsApp.</p><div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span></div><div class="resumo-links"><a class="link-arrow" href="https://github.com/phgramatico-sys/Imobili-ria-Linhares" target="_blank" rel="noopener">GitHub →</a></div></article></div>
+  <div class="actions"><a class="btn btn-ghost" data-nav href="#projetos">Ver os cases em detalhe</a></div>
 </section>
 
 <section class="band" aria-labelledby="t-valores">
