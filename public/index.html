@@ -573,6 +573,10 @@ footer.site .logo { color: var(--text); }
   .cw .chat-log { height: 52vh; }
 }
 .wa-float, .wa-float:hover { background: #25D366 !important; color: #04210F !important; }
+.case-detail .shot.shot-img { padding: 0; background: #fff; overflow: hidden; }
+.case-detail .shot.shot-img img { width: 100%; height: 100%; min-height: 100%; object-fit: cover; object-position: top left; display: block; transition: transform .6s ease; }
+.case-detail:hover .shot.shot-img img { transform: scale(1.02); }
+@media (max-width: 900px) { .case-detail .shot.shot-img { min-height: 0; aspect-ratio: 16 / 10; } }
 </style>
 </head>
 <body>
@@ -835,7 +839,6 @@ footer.site .logo { color: var(--text); }
       <p>Soluções com IA ligadas aos dados e sistemas da empresa: assistentes, automações e leitura inteligente de documentos.</p>
       <div class="actions" style="gap:10px">
         <a class="btn btn-sm" href="#orcamento?tipo=ia">Pedir orçamento</a>
-        <a class="btn btn-ghost btn-sm" href="#projetos?categoria=ia">Ver projetos</a>
         <a class="btn btn-ghost btn-sm" href="#ia">Página de IA &amp; Automação</a>
       </div>
     </div>
@@ -865,180 +868,156 @@ footer.site .logo { color: var(--text); }
 <section class="container page-hero">
   <nav class="crumbs" aria-label="Você está em"><a href="#inicio">Início</a> / Projetos</nav>
   <h1>Projetos</h1>
-  <p class="lead">Cada case mostra o problema, a solução e o resultado. Use “Arquitetura / Stack” para ver como foi construído por dentro.</p>
-  <div class="filters" data-filters="lista-projetos" role="group" aria-label="Filtrar por categoria"><button type="button" data-cat="todos" aria-pressed="true">Todos</button><button type="button" data-cat="sistema" aria-pressed="false">Sistemas</button><button type="button" data-cat="web" aria-pressed="false">Sites & Web</button><button type="button" data-cat="mobile" aria-pressed="false">Mobile</button><button type="button" data-cat="ia" aria-pressed="false">IA</button></div>
+  <p class="lead">Projetos reais no ar. Cada case mostra o problema, a solução e o resultado; toque em “Arquitetura / Stack” para ver como foi construído por dentro.</p>
+  <div class="filters" data-filters="lista-projetos" role="group" aria-label="Filtrar por categoria"><button type="button" data-cat="todos" aria-pressed="true">Todos</button><button type="button" data-cat="sistema" aria-pressed="false">Sistemas</button><button type="button" data-cat="web" aria-pressed="false">Sites & Web</button><button type="button" data-cat="mobile" aria-pressed="false">Mobile</button></div>
 </section>
 
 <section class="container" style="display:flex;flex-direction:column;gap:28px;padding-bottom:40px" id="lista-projetos" aria-label="Lista de projetos">
-<article class="case-detail reveal" id="gestao-estoque" data-cat="sistema web">
-  <div class="shot c1"><div class="mock" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="body"><div class="side"></div><div class="main"><b class="w1"></b><b class="w2"></b><b class="w3"></b><div class="tiles"><span></span><span></span><span></span></div></div></div></div></div>
+<article class="case-detail reveal" id="poupe-ja-app" data-cat="mobile sistema">
+  <div class="shot shot-img"><img src="/projetos/poupe-ja-app.jpg" alt="Painel administrativo e app de pedidos da Drogaria Poupe Já" loading="lazy" decoding="async" width="1200" height="750"></div>
   <div class="info">
-    <div class="top" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><span class="mono" style="font-size:12px;color:var(--muted)">Varejo · Sistema web</span><span class="status">Lançado · [ANO]</span></div>
-    <h3 style="font-size:26px">Sistema de gestão &amp; estoque</h3>
+    <div class="top" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><span class="mono" style="font-size:12px;color:var(--muted)">Farmácia · App + Painel</span><span class="status">Em implantação · 2026</span></div>
+    <h3 style="font-size:26px">App de pedidos &amp; painel da Drogaria Poupe Já</h3>
     <div class="view-toggle" role="group" aria-label="Modo de visualização">
       <button type="button" aria-pressed="true" data-view="biz">Visão de negócio</button>
       <button type="button" aria-pressed="false" data-view="arch">Arquitetura / Stack</button>
     </div>
     <div class="pane" data-view="biz">
       <dl>
-        <div><dt>Problema</dt><dd>Controle de estoque feito em planilhas, com divergências entre loja e depósito e muito retrabalho no fechamento.</dd></div>
-        <div><dt>Solução</dt><dd>Sistema web com cadastro de produtos, entradas e saídas, alertas de estoque mínimo e relatórios de vendas por período.</dd></div>
-        <div><dt>Resultado</dt><dd>[SEU RESULTADO — ex.: tempo de fechamento caiu de X para Y]</dd></div>
+        <div><dt>Problema</dt><dd>A farmácia não tinha um canal próprio de pedidos online: tudo passava pelo balcão, pelo WhatsApp e pelo iFood, sem uma fila única para a equipe nem histórico dos clientes.</dd></div>
+        <div><dt>Solução</dt><dd>App de pedidos no estilo iFood (catálogo, sacola, envio de receita, acompanhamento em tempo real) e painel da equipe com fila de pedidos, estoque com lotes e validade, CRM em kanban e financeiro. Medicamentos controlados são bloqueados no app e no banco.</dd></div>
+        <div><dt>Resultado</dt><dd>Um sistema único para cliente e equipe, com 4 cargos de acesso e alertas de pedidos parados, estoque baixo e lotes vencendo. Em fase de implantação na loja.</dd></div>
       </dl>
     </div>
     <div class="pane" data-view="arch" hidden>
       <dl>
-        <div><dt>Arquitetura</dt><dd>API REST em Python, banco PostgreSQL com histórico de movimentações, painel web responsivo e deploy em container com backup diário.</dd></div>
-        <div><dt>Stack</dt><dd><div class="chips"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">PostgreSQL</span><span class="chip">React</span><span class="chip">Docker</span></div></dd></div>
+        <div><dt>Arquitetura</dt><dd>App instalável (PWA, empacotável para Android e iOS) e painel em JavaScript puro, sobre Supabase com 14 tabelas, regras de segurança por linha, gatilhos e auditoria. Função serverless sincroniza estoque e preços com o sistema da farmácia pelo código de barras.</dd></div>
+        <div><dt>Stack</dt><dd><div class="chips"><span class="chip">JavaScript</span><span class="chip">PWA</span><span class="chip">Capacitor</span><span class="chip">Supabase</span><span class="chip">PostgreSQL</span><span class="chip">Vercel</span></div></dd></div>
       </dl>
     </div>
     <div class="actions" style="margin-top:auto">
-      
+      <a class="btn btn-sm" href="https://poupeja-app.vercel.app" target="_blank" rel="noopener">Ver no ar ↗</a>
+      <a class="btn btn-ghost btn-sm" href="https://github.com/phgramatico-sys/Poupe-J-APP" target="_blank" rel="noopener">Código no GitHub</a>
       <a class="btn btn-ghost btn-sm" href="#orcamento">Quero algo parecido</a>
     </div>
   </div>
 </article>
-<article class="case-detail reveal" id="assistente-ia" data-cat="ia mobile">
-  <div class="shot c2"><div class="mock phone" aria-hidden="true"><div class="bar"><i></i><i></i></div><div class="body"><div class="main"><b class="w1"></b><b class="w2"></b><b class="w3"></b><div class="tiles"><span></span><span></span><span></span></div><b class="w2"></b><b class="w3"></b></div></div></div></div>
+<article class="case-detail reveal" id="drogaria-poupe-ja" data-cat="web">
+  <div class="shot shot-img"><img src="/projetos/drogaria-poupe-ja.jpg" alt="Página inicial do site da Drogaria Poupe Já" loading="lazy" decoding="async" width="1200" height="750"></div>
   <div class="info">
-    <div class="top" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><span class="mono" style="font-size:12px;color:var(--muted)">Serviços · Mobile + IA</span><span class="status">Lançado · [ANO]</span></div>
-    <h3 style="font-size:26px">Assistente &amp; fluxo automatizado</h3>
+    <div class="top" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><span class="mono" style="font-size:12px;color:var(--muted)">Farmácia · Site institucional</span><span class="status">No ar · 2026</span></div>
+    <h3 style="font-size:26px">Site da Drogaria Poupe Já</h3>
     <div class="view-toggle" role="group" aria-label="Modo de visualização">
       <button type="button" aria-pressed="true" data-view="biz">Visão de negócio</button>
       <button type="button" aria-pressed="false" data-view="arch">Arquitetura / Stack</button>
     </div>
     <div class="pane" data-view="biz">
       <dl>
-        <div><dt>Problema</dt><dd>Equipe gastando horas respondendo às mesmas perguntas e repassando pedidos manualmente.</dd></div>
-        <div><dt>Solução</dt><dd>Assistente com IA treinado nas informações da empresa, integrado ao app e ao sistema interno para registrar pedidos.</dd></div>
-        <div><dt>Resultado</dt><dd>[SEU RESULTADO — ex.: X% das dúvidas resolvidas sem atendente]</dd></div>
+        <div><dt>Problema</dt><dd>Farmácia de bairro com ótima reputação local (nota 5,0 no Google), mas sem um site para mostrar produtos, serviços e o programa de fidelidade.</dd></div>
+        <div><dt>Solução</dt><dd>Site rápido com vitrine por categoria, serviços, campanhas sazonais, simulador de pontos da fidelidade, “monte sua farmacinha” enviada pelo WhatsApp, cadastro com consentimento LGPD e assistente virtual 24h.</dd></div>
+        <div><dt>Resultado</dt><dd>Cadastros caem direto no CRM do painel e as dúvidas chegam ao WhatsApp já escritas. Integrado ao app de pedidos da farmácia.</dd></div>
       </dl>
     </div>
     <div class="pane" data-view="arch" hidden>
       <dl>
-        <div><dt>Arquitetura</dt><dd>App multiplataforma, API em Node.js, busca semântica nos documentos da empresa (RAG) e integração com LLM via API; fila de automações para criar pedidos.</dd></div>
-        <div><dt>Stack</dt><dd><div class="chips"><span class="chip">React Native</span><span class="chip">Node.js</span><span class="chip">LLM API</span><span class="chip">RAG</span><span class="chip">PostgreSQL</span></div></dd></div>
+        <div><dt>Arquitetura</dt><dd>Página única em HTML, CSS e JavaScript puro, leve para celulares simples. Cadastro gravado no Supabase por função RPC, sem expor tabelas. Função serverless pronta para ligar IA no assistente, com a chave só no servidor. SEO com JSON-LD de farmácia.</dd></div>
+        <div><dt>Stack</dt><dd><div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">Supabase</span><span class="chip">Vercel</span><span class="chip">SEO</span></div></dd></div>
       </dl>
     </div>
     <div class="actions" style="margin-top:auto">
-      
+      <a class="btn btn-sm" href="https://drogaria-poupe-j.vercel.app" target="_blank" rel="noopener">Ver no ar ↗</a>
+      <a class="btn btn-ghost btn-sm" href="https://github.com/phgramatico-sys/drogaria-poupe-j-" target="_blank" rel="noopener">Código no GitHub</a>
       <a class="btn btn-ghost btn-sm" href="#orcamento">Quero algo parecido</a>
     </div>
   </div>
 </article>
-<article class="case-detail reveal" id="erp-comercial" data-cat="sistema">
-  <div class="shot c3"><div class="mock" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="body"><div class="side"></div><div class="main"><b class="w1"></b><b class="w2"></b><b class="w3"></b><div class="tiles"><span></span><span></span><span></span></div></div></div></div></div>
+<article class="case-detail reveal" id="myessence" data-cat="web">
+  <div class="shot shot-img"><img src="/projetos/myessence.jpg" alt="Loja virtual MyEssence Aromas no celular" loading="lazy" decoding="async" width="1200" height="750"></div>
   <div class="info">
-    <div class="top" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><span class="mono" style="font-size:12px;color:var(--muted)">Comércio · ERP</span><span class="status">Lançado · [ANO]</span></div>
-    <h3 style="font-size:26px">ERP Comercial Leve</h3>
+    <div class="top" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><span class="mono" style="font-size:12px;color:var(--muted)">Perfumaria · Loja virtual</span><span class="status">No ar · 2026</span></div>
+    <h3 style="font-size:26px">Loja virtual MyEssence Aromas</h3>
     <div class="view-toggle" role="group" aria-label="Modo de visualização">
       <button type="button" aria-pressed="true" data-view="biz">Visão de negócio</button>
       <button type="button" aria-pressed="false" data-view="arch">Arquitetura / Stack</button>
     </div>
     <div class="pane" data-view="biz">
       <dl>
-        <div><dt>Problema</dt><dd>[PROBLEMA DO CLIENTE]</dd></div>
-        <div><dt>Solução</dt><dd>Módulos de vendas, clientes, contas a receber e permissões por perfil de usuário.</dd></div>
-        <div><dt>Resultado</dt><dd>[SEU RESULTADO]</dd></div>
+        <div><dt>Problema</dt><dd>Perfumaria artesanal que precisava de uma loja online própria, com dezenas de aromas e o desafio de vender perfume sem o cliente sentir o cheiro.</dd></div>
+        <div><dt>Solução</dt><dd>Loja com 76 produtos, quiz olfativo e guia de famílias, sacola com frete por CEP, pagamento por Pix com QR Code e painel para a dona cadastrar produtos, fotos e estoque.</dd></div>
+        <div><dt>Resultado</dt><dd>A loja vende sozinha 24h: o pedido é salvo e chega pronto no WhatsApp da loja, com o Pix já gerado.</dd></div>
       </dl>
     </div>
     <div class="pane" data-view="arch" hidden>
       <dl>
-        <div><dt>Arquitetura</dt><dd>Next.js com rotas de API, PostgreSQL, autenticação por perfis e relatórios exportáveis.</dd></div>
-        <div><dt>Stack</dt><dd><div class="chips"><span class="chip">Next.js</span><span class="chip">TypeScript</span><span class="chip">PostgreSQL</span></div></dd></div>
+        <div><dt>Arquitetura</dt><dd>SPA em JavaScript puro com rotas por hash. Back-end em Google Apps Script como API, com Google Sheets de banco e Drive para as fotos. Pix gerado no navegador (BR Code com CRC16). Hospedagem com deploy contínuo.</dd></div>
+        <div><dt>Stack</dt><dd><div class="chips"><span class="chip">JavaScript</span><span class="chip">Apps Script</span><span class="chip">Google Sheets</span><span class="chip">Pix</span><span class="chip">Cloudflare Pages</span></div></dd></div>
       </dl>
     </div>
     <div class="actions" style="margin-top:auto">
-      
+      <a class="btn btn-sm" href="https://www.myessence.com.br" target="_blank" rel="noopener">Ver no ar ↗</a>
+      <a class="btn btn-ghost btn-sm" href="https://github.com/phgramatico-sys/myessence-site" target="_blank" rel="noopener">Código no GitHub</a>
       <a class="btn btn-ghost btn-sm" href="#orcamento">Quero algo parecido</a>
     </div>
   </div>
 </article>
-<article class="case-detail reveal" id="app-rotina" data-cat="mobile">
-  <div class="shot c4"><div class="mock phone" aria-hidden="true"><div class="bar"><i></i><i></i></div><div class="body"><div class="main"><b class="w1"></b><b class="w2"></b><b class="w3"></b><div class="tiles"><span></span><span></span><span></span></div><b class="w2"></b><b class="w3"></b></div></div></div></div>
+<article class="case-detail reveal" id="angel-modas" data-cat="web">
+  <div class="shot shot-img"><img src="/projetos/angel-modas.jpg" alt="Página inicial da loja Angel Modas" loading="lazy" decoding="async" width="1200" height="750"></div>
   <div class="info">
-    <div class="top" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><span class="mono" style="font-size:12px;color:var(--muted)">Saúde &amp; bem-estar · App</span><span class="status">Lançado · [ANO]</span></div>
-    <h3 style="font-size:26px">App de Rotina &amp; Metas</h3>
+    <div class="top" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><span class="mono" style="font-size:12px;color:var(--muted)">Moda feminina · Loja virtual</span><span class="status">No ar · 2026</span></div>
+    <h3 style="font-size:26px">Loja virtual Angel Modas</h3>
     <div class="view-toggle" role="group" aria-label="Modo de visualização">
       <button type="button" aria-pressed="true" data-view="biz">Visão de negócio</button>
       <button type="button" aria-pressed="false" data-view="arch">Arquitetura / Stack</button>
     </div>
     <div class="pane" data-view="biz">
       <dl>
-        <div><dt>Problema</dt><dd>[PROBLEMA DO CLIENTE]</dd></div>
-        <div><dt>Solução</dt><dd>App com metas diárias, lembretes, histórico de progresso e sincronização entre aparelhos.</dd></div>
-        <div><dt>Resultado</dt><dd>[SEU RESULTADO]</dd></div>
+        <div><dt>Problema</dt><dd>Loja de roupas femininas com loja física em São Vicente e atendimento pelo WhatsApp, que precisava de um catálogo online para a cliente escolher sozinha.</dd></div>
+        <div><dt>Solução</dt><dd>Catálogo com categorias e ocasiões, filtros por preço e cor, provador virtual que sugere o tamanho, quiz “monte seu look” e sacola enviada pronta para o WhatsApp.</dd></div>
+        <div><dt>Resultado</dt><dd>A cliente escolhe peças e tamanho sem esperar atendimento, e o pedido chega no WhatsApp com peças, tamanhos e total.</dd></div>
       </dl>
     </div>
     <div class="pane" data-view="arch" hidden>
       <dl>
-        <div><dt>Arquitetura</dt><dd>App em Flutter, backend com autenticação e banco em nuvem, notificações push agendadas.</dd></div>
-        <div><dt>Stack</dt><dd><div class="chips"><span class="chip">Flutter</span><span class="chip">Firebase</span><span class="chip">Push notifications</span></div></dd></div>
+        <div><dt>Arquitetura</dt><dd>Página única em HTML, CSS e JavaScript puro, com rotas por hash, busca e filtros no navegador, preferências salvas no próprio aparelho e horário de funcionamento calculado em tempo real.</dd></div>
+        <div><dt>Stack</dt><dd><div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">Vercel</span></div></dd></div>
       </dl>
     </div>
     <div class="actions" style="margin-top:auto">
-      
+      <a class="btn btn-sm" href="https://alngel-modas.vercel.app" target="_blank" rel="noopener">Ver no ar ↗</a>
+      <a class="btn btn-ghost btn-sm" href="https://github.com/phgramatico-sys/alngel-modas" target="_blank" rel="noopener">Código no GitHub</a>
       <a class="btn btn-ghost btn-sm" href="#orcamento">Quero algo parecido</a>
     </div>
   </div>
 </article>
-<article class="case-detail reveal" id="site-catalogo" data-cat="web">
-  <div class="shot c5"><div class="mock" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="body"><div class="side"></div><div class="main"><b class="w1"></b><b class="w2"></b><b class="w3"></b><div class="tiles"><span></span><span></span><span></span></div></div></div></div></div>
+<article class="case-detail reveal" id="metalerp" data-cat="sistema">
+  <div class="shot shot-img"><img src="/projetos/metalerp.jpg" alt="Tela inicial do MetalERP com indicadores da fábrica" loading="lazy" decoding="async" width="1200" height="750"></div>
   <div class="info">
-    <div class="top" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><span class="mono" style="font-size:12px;color:var(--muted)">Varejo · Site</span><span class="status">Lançado · [ANO]</span></div>
-    <h3 style="font-size:26px">Site institucional + catálogo</h3>
+    <div class="top" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><span class="mono" style="font-size:12px;color:var(--muted)">Indústria · Sistema web (ERP)</span><span class="status">Projeto autoral · 2026</span></div>
+    <h3 style="font-size:26px">MetalERP — ERP para metalúrgicas</h3>
     <div class="view-toggle" role="group" aria-label="Modo de visualização">
       <button type="button" aria-pressed="true" data-view="biz">Visão de negócio</button>
       <button type="button" aria-pressed="false" data-view="arch">Arquitetura / Stack</button>
     </div>
     <div class="pane" data-view="biz">
       <dl>
-        <div><dt>Problema</dt><dd>[PROBLEMA DO CLIENTE]</dd></div>
-        <div><dt>Solução</dt><dd>Site institucional com catálogo filtrável, páginas otimizadas para busca e botão de pedido pelo WhatsApp.</dd></div>
-        <div><dt>Resultado</dt><dd>[SEU RESULTADO]</dd></div>
+        <div><dt>Problema</dt><dd>Metalúrgicas pequenas controlam pedidos, produção, estoque e qualidade em planilhas separadas, sem rastreabilidade de lote.</dd></div>
+        <div><dt>Solução</dt><dd>ERP web do pedido do cliente à nota fiscal: vendas, compras, engenharia, PCP, chão de fábrica, estoque por lote (PEPS), qualidade, rastreabilidade, custos, financeiro e manutenção.</dd></div>
+        <div><dt>Resultado</dt><dd>Projeto autoral com demonstração completa: painel com faturamento, OPs, valor em estoque, refugo e pendências da fábrica em uma tela.</dd></div>
       </dl>
     </div>
     <div class="pane" data-view="arch" hidden>
       <dl>
-        <div><dt>Arquitetura</dt><dd>Next.js com geração estática, CMS para o cliente editar produtos e hospedagem com CDN.</dd></div>
-        <div><dt>Stack</dt><dd><div class="chips"><span class="chip">Next.js</span><span class="chip">CMS headless</span><span class="chip">SEO</span></div></dd></div>
+        <div><dt>Arquitetura</dt><dd>Aplicação em JavaScript puro, sem framework nem build. Supabase com login, perfis por função, regras de acesso no banco e sincronização em tempo real entre usuários. Modo local sem servidor, PDFs com jsPDF e NF-e para conferência.</dd></div>
+        <div><dt>Stack</dt><dd><div class="chips"><span class="chip">JavaScript</span><span class="chip">Supabase</span><span class="chip">PostgreSQL</span><span class="chip">Realtime</span><span class="chip">jsPDF</span><span class="chip">Vercel</span></div></dd></div>
       </dl>
     </div>
     <div class="actions" style="margin-top:auto">
-      
+      <a class="btn btn-sm" href="https://metal-ierp.vercel.app" target="_blank" rel="noopener">Ver no ar ↗</a>
+      <a class="btn btn-ghost btn-sm" href="https://github.com/phgramatico-sys/MetalIERP" target="_blank" rel="noopener">Código no GitHub</a>
       <a class="btn btn-ghost btn-sm" href="#orcamento">Quero algo parecido</a>
     </div>
   </div>
 </article>
-<article class="case-detail reveal" id="extracao-docs" data-cat="ia sistema">
-  <div class="shot c1"><div class="mock" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="body"><div class="side"></div><div class="main"><b class="w1"></b><b class="w2"></b><b class="w3"></b><div class="tiles"><span></span><span></span><span></span></div></div></div></div></div>
-  <div class="info">
-    <div class="top" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><span class="mono" style="font-size:12px;color:var(--muted)">Serviços · Automação com IA</span><span class="status">Lançado · [ANO]</span></div>
-    <h3 style="font-size:26px">Extração automática de documentos</h3>
-    <div class="view-toggle" role="group" aria-label="Modo de visualização">
-      <button type="button" aria-pressed="true" data-view="biz">Visão de negócio</button>
-      <button type="button" aria-pressed="false" data-view="arch">Arquitetura / Stack</button>
-    </div>
-    <div class="pane" data-view="biz">
-      <dl>
-        <div><dt>Problema</dt><dd>Digitação manual de dados de PDFs e notas fiscais, lenta e sujeita a erro.</dd></div>
-        <div><dt>Solução</dt><dd>Fluxo que recebe os arquivos, extrai e classifica os dados com IA e envia para revisão antes de gravar.</dd></div>
-        <div><dt>Resultado</dt><dd>[SEU RESULTADO]</dd></div>
-      </dl>
-    </div>
-    <div class="pane" data-view="arch" hidden>
-      <dl>
-        <div><dt>Arquitetura</dt><dd>Worker em Python, OCR + LLM para extração estruturada, validação por regras e painel de revisão humana.</dd></div>
-        <div><dt>Stack</dt><dd><div class="chips"><span class="chip">Python</span><span class="chip">OCR</span><span class="chip">LLM API</span><span class="chip">PostgreSQL</span></div></dd></div>
-      </dl>
-    </div>
-    <div class="actions" style="margin-top:auto">
-      
-      <a class="btn btn-ghost btn-sm" href="#orcamento">Quero algo parecido</a>
-    </div>
-  </div>
-</article>
-  <p id="lista-projetos-vazio" class="muted" hidden>Nenhum projeto nesta categoria ainda.</p>
 </section>
 
 <section class="container" style="padding-block:24px 88px">
@@ -1106,35 +1085,6 @@ footer.site .logo { color: var(--text); }
     </div>
     <ol class="grid g4 steps"><li style="display:flex;flex-direction:column;gap:8px;padding-top:18px;border-top:2px solid #1E293B"><span class="mono" style="color:#67E8F9">01</span><h3 style="color:#F8FAFC">Mapear</h3><p style="font-size:15px">Escolhemos um processo com ganho claro e definimos como medir o resultado.</p></li><li style="display:flex;flex-direction:column;gap:8px;padding-top:18px;border-top:2px solid #1E293B"><span class="mono" style="color:#67E8F9">02</span><h3 style="color:#F8FAFC">Conectar os dados</h3><p style="font-size:15px">Ligamos documentos, planilhas e sistemas que a IA precisa consultar.</p></li><li style="display:flex;flex-direction:column;gap:8px;padding-top:18px;border-top:2px solid #1E293B"><span class="mono" style="color:#67E8F9">03</span><h3 style="color:#F8FAFC">Construir e testar</h3><p style="font-size:15px">Protótipo com casos reais, ajustes de respostas e limites de segurança.</p></li><li style="display:flex;flex-direction:column;gap:8px;padding-top:18px;border-top:2px solid #1E293B"><span class="mono" style="color:#67E8F9">04</span><h3 style="color:#F8FAFC">Colocar em produção</h3><p style="font-size:15px">Integração ao dia a dia da equipe, com monitoramento e melhorias.</p></li></ol>
   </div>
-</section>
-
-<section class="container sec" id="casos" aria-labelledby="t-casos">
-  <div class="sec-head"><span class="eyebrow">Projetos</span><h2 id="t-casos">IA já em produção</h2></div>
-  <div class="grid g2"><article class="project reveal" data-cat="ia mobile">
-  <div class="shot c2"><div class="mock phone" aria-hidden="true"><div class="bar"><i></i><i></i></div><div class="body"><div class="main"><b class="w1"></b><b class="w2"></b><b class="w3"></b><div class="tiles"><span></span><span></span><span></span></div><b class="w2"></b><b class="w3"></b></div></div></div></div>
-  <div class="info">
-    <div class="top"><span class="seg">Serviços · Mobile + IA</span><span class="status">Lançado · [ANO]</span></div>
-    <h3>Assistente &amp; fluxo automatizado</h3>
-    <p>Assistente com IA que responde clientes e abre solicitações direto no sistema.</p>
-    <div class="chips"><span class="chip">React Native</span><span class="chip">Node.js</span><span class="chip">LLM API</span><span class="chip">RAG</span><span class="chip">PostgreSQL</span></div>
-    <div class="links">
-      <a class="link-arrow" href="#projetos/assistente-ia">Ver o case →</a>
-      
-    </div>
-  </div>
-</article><article class="project reveal" data-cat="ia sistema">
-  <div class="shot c1"><div class="mock" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="body"><div class="side"></div><div class="main"><b class="w1"></b><b class="w2"></b><b class="w3"></b><div class="tiles"><span></span><span></span><span></span></div></div></div></div></div>
-  <div class="info">
-    <div class="top"><span class="seg">Serviços · Automação com IA</span><span class="status">Lançado · [ANO]</span></div>
-    <h3>Extração automática de documentos</h3>
-    <p>IA que lê notas e contratos e preenche o sistema automaticamente.</p>
-    <div class="chips"><span class="chip">Python</span><span class="chip">OCR</span><span class="chip">LLM API</span><span class="chip">PostgreSQL</span></div>
-    <div class="links">
-      <a class="link-arrow" href="#projetos/extracao-docs">Ver o case →</a>
-      
-    </div>
-  </div>
-</article></div>
 </section>
 
 <section class="band" aria-labelledby="t-faq-ia">
@@ -1293,7 +1243,7 @@ footer.site .logo { color: var(--text); }
 <script>
 // ===== Navegação entre páginas (tudo em um único index.html) =====
 // Endereços: #inicio, #solucoes, #projetos, #ia, #sobre, #orcamento
-// Âncora dentro da página: #projetos/gestao-estoque · Parâmetros: #projetos?categoria=ia, #orcamento?tipo=ia
+// Âncora dentro da página: #projetos/metalerp · Parâmetros: #projetos?categoria=ia, #orcamento?tipo=ia
 (function () {
   const pages = Array.from(document.querySelectorAll('[data-page]'));
   const filtros = {}; // id do alvo -> função que aplica o filtro
