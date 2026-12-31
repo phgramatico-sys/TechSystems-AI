@@ -614,6 +614,46 @@ footer.site .logo { color: var(--text); }
 #bf-sum { white-space: pre-wrap; font: 14px/1.6 var(--mono); background: var(--bg2); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin: 6px 0 0; max-height: 380px; overflow: auto; }
 .bf-copied { color: var(--muted); font-size: 14px; min-height: 20px; margin: 0; }
 @media (max-width: 760px) { .bf-bar { top: 64px; } }
+
+/* ===== Planos ===== */
+.plano-toggle { display: inline-flex; align-self: flex-start; background: var(--surface); border: 1px solid var(--line2); border-radius: 999px; padding: 4px; margin: 4px 0 26px; }
+.plano-toggle button { font: inherit; font-weight: 600; font-size: 15px; border: 0; background: none; color: var(--muted); padding: 10px 20px; border-radius: 999px; cursor: pointer; }
+.plano-toggle button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+.planos-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+.plano { position: relative; display: flex; flex-direction: column; gap: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 26px 22px; }
+.plano-destaque { border: 2px solid var(--accent); box-shadow: 0 20px 50px rgba(37, 99, 235, .15); }
+.plano-tag { position: absolute; top: -13px; left: 22px; background: var(--accent); color: #fff; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 4px 12px; border-radius: 999px; }
+.plano h3 { font-size: 21px; margin: 0; }
+.plano-desc { color: var(--muted); font-size: 14.5px; margin: -6px 0 0; min-height: 42px; }
+.plano-preco { display: flex; flex-direction: column; gap: 4px; padding: 14px 0; border-top: 1px dashed var(--line2); border-bottom: 1px dashed var(--line2); }
+.plano-preco[hidden] { display: none; }
+.plano-preco small { font-family: var(--mono); font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.plano-preco strong { font-size: 30px; line-height: 1.1; color: var(--text); letter-spacing: -.02em; }
+.plano-preco strong sub { font-size: 15px; font-weight: 600; color: var(--muted); vertical-align: baseline; }
+.plano-preco span { font-size: 13.5px; color: var(--soft); }
+.plano-preco em { font-style: normal; font-size: 13.5px; color: var(--muted); }
+.plano-preco em b { color: var(--accent-text); }
+.plano ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; flex: 1; font-size: 14.5px; }
+.plano li { padding-left: 24px; position: relative; }
+.plano li::before { content: "✓"; position: absolute; left: 0; color: var(--accent-text); font-weight: 700; }
+.plano .btn { justify-content: center; }
+.adicionais { margin-top: 20px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr); gap: 24px; align-items: start; }
+.adicionais h3 { margin: 0 0 6px; }
+.adicionais p { margin: 0; color: var(--muted); }
+.adicionais-lista { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; }
+.adicionais-lista li { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; }
+.adicionais-lista b { white-space: nowrap; color: var(--text); }
+.adicionais-lista i { font-style: normal; }
+[data-modo][hidden] { display: none !important; }
+.planos-nota { font-size: 13px; color: var(--muted); margin: 16px 0 0; max-width: 900px; }
+@media (max-width: 1100px) { .planos-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+  .planos-grid { grid-template-columns: 1fr; gap: 22px; }
+  .adicionais { grid-template-columns: 1fr; }
+  .adicionais-lista { grid-template-columns: 1fr; }
+  .plano-toggle { align-self: stretch; } .plano-toggle button { flex: 1; padding: 10px 8px; }
+  .plano-desc { min-height: 0; }
+}
 </style>
 </head>
 <body>
@@ -630,6 +670,7 @@ footer.site .logo { color: var(--text); }
     <div class="nav-links">
       <a data-nav href="#solucoes">Soluções</a>
       <a data-nav href="#projetos">Projetos</a>
+      <a href="#inicio/planos">Planos</a>
       <a href="#inicio/orcamento-rapido">Orçamento</a>
       <a data-nav href="#sobre">Sobre</a>
       <a data-nav href="#orcamento" class="btn">Pedir orçamento</a>
@@ -652,6 +693,7 @@ footer.site .logo { color: var(--text); }
     <a data-nav href="#inicio">Início</a>
     <a data-nav href="#solucoes">Soluções</a>
       <a data-nav href="#projetos">Projetos</a>
+      <a href="#inicio/planos">Planos</a>
       <a href="#inicio/orcamento-rapido">Orçamento</a>
       <a data-nav href="#sobre">Sobre</a>
   </nav>
@@ -765,6 +807,48 @@ footer.site .logo { color: var(--text); }
       <span class="go">Descrever minha ideia →</span>
     </a>
   </div>
+</section>
+
+<section class="container sec" id="planos" aria-labelledby="t-planos">
+  <div class="sec-head reveal"><span class="eyebrow">Planos</span><h2 id="t-planos">Planos e assinaturas</h2><p class="lead">Escolha como prefere pagar: o projeto com entrada e manutenção mensal, ou uma assinatura com entrada menor e tudo incluso.</p></div>
+  <div class="plano-toggle reveal" role="group" aria-label="Forma de pagamento">
+    <button type="button" data-plano-modo="tradicional" aria-pressed="true">Projeto + manutenção</button>
+    <button type="button" data-plano-modo="assinatura" aria-pressed="false">Assinatura mensal</button>
+  </div>
+  <div class="planos-grid"><article class="plano reveal">
+      
+      <h3>Site Essencial</h3><p class="plano-desc">Presença online profissional, sem painel.</p>
+      <div class="plano-preco" data-modo="tradicional"><small>Projeto</small><strong>R$ 3.900</strong><span>entrada de R$ 1.560 e o restante na entrega</span><em>depois: <b>R$ 490/mês</b> de manutenção e hospedagem</em></div>
+      <div class="plano-preco" data-modo="assinatura" hidden><small>Assinatura</small><strong>R$ 780<sub>/mês</sub></strong><span>por 12 meses, com entrada de R$ 780</span><em>já inclui manutenção e hospedagem · depois: <b>R$ 490/mês</b></em></div>
+      <ul><li>Briefing e levantamento de requisitos</li><li>Layout das telas no Figma</li><li>Página inicial e páginas institucionais</li><li>Formulário de contato com envio de e-mail</li><li>Responsivo para celular e tablet</li><li>Testes, domínio, hospedagem e deploy</li><li>Treinamento e documentação</li></ul>
+      <a class="btn btn-ghost" href="#briefing">Quero este plano</a>
+    </article><article class="plano reveal plano-destaque">
+      <span class="plano-tag">Recomendado</span>
+      <h3>Site Profissional</h3><p class="plano-desc">Você mesmo atualiza textos, fotos e produtos.</p>
+      <div class="plano-preco" data-modo="tradicional"><small>Projeto</small><strong>R$ 7.150</strong><span>entrada de R$ 2.860 e o restante na entrega</span><em>depois: <b>R$ 820/mês</b> de manutenção e hospedagem</em></div>
+      <div class="plano-preco" data-modo="assinatura" hidden><small>Assinatura</small><strong>R$ 1.350<sub>/mês</sub></strong><span>por 12 meses, com entrada de R$ 1.430</span><em>já inclui manutenção e hospedagem · depois: <b>R$ 820/mês</b></em></div>
+      <ul><li>Tudo do Site Essencial</li><li>Painel administrativo com login</li><li>Cadastro e edição de conteúdos ou produtos</li><li>Upload de imagens e arquivos</li><li>Banco de dados</li><li>SEO básico e Google Analytics</li></ul>
+      <a class="btn" href="#briefing">Quero este plano</a>
+    </article><article class="plano reveal">
+      
+      <h3>Sistema Empresarial</h3><p class="plano-desc">Sistema web sob medida para a sua operação.</p>
+      <div class="plano-preco" data-modo="tradicional"><small>Projeto</small><strong>R$ 10.300</strong><span>entrada de R$ 4.120 e o restante na entrega</span><em>depois: <b>R$ 1.130/mês</b> de manutenção e hospedagem</em></div>
+      <div class="plano-preco" data-modo="assinatura" hidden><small>Assinatura</small><strong>R$ 1.890<sub>/mês</sub></strong><span>por 12 meses, com entrada de R$ 2.060</span><em>já inclui manutenção e hospedagem · depois: <b>R$ 1.130/mês</b></em></div>
+      <ul><li>Tudo do Site Profissional</li><li>API e regras de negócio sob medida</li><li>Permissões e níveis de acesso</li><li>Relatórios e exportação (PDF/Excel)</li><li>Integração com outros sistemas</li><li>E-mails automáticos</li></ul>
+      <a class="btn btn-ghost" href="#briefing">Quero este plano</a>
+    </article><article class="plano reveal">
+      
+      <h3>App Premium</h3><p class="plano-desc">Aplicativo para celular com painel completo.</p>
+      <div class="plano-preco" data-modo="tradicional"><small>Projeto</small><strong>R$ 14.200</strong><span>entrada de R$ 5.680 e o restante na entrega</span><em>depois: <b>R$ 1.520/mês</b> de manutenção e hospedagem</em></div>
+      <div class="plano-preco" data-modo="assinatura" hidden><small>Assinatura</small><strong>R$ 2.570<sub>/mês</sub></strong><span>por 12 meses, com entrada de R$ 2.840</span><em>já inclui manutenção e hospedagem · depois: <b>R$ 1.520/mês</b></em></div>
+      <ul><li>Tudo do Sistema Empresarial</li><li>App para Android e iPhone</li><li>Notificações push no celular</li><li>Publicação na Play Store e App Store</li></ul>
+      <a class="btn btn-ghost" href="#briefing">Quero este plano</a>
+    </article></div>
+  <div class="card soft adicionais reveal">
+    <div><h3>Adicionais</h3><p>Turbine qualquer plano. <span data-modo="tradicional">Valor único, somado ao projeto.</span><span data-modo="assinatura" hidden>Valor somado à mensalidade da assinatura.</span></p></div>
+    <ul class="adicionais-lista"><li><span>Botão de WhatsApp flutuante</span><b><i data-modo="tradicional">R$ 80</i><i data-modo="assinatura" hidden>+ R$ 20/mês</i></b></li><li><span>LGPD: cookies, política e termos</span><b><i data-modo="tradicional">R$ 230</i><i data-modo="assinatura" hidden>+ R$ 45/mês</i></b></li><li><span>Modo escuro</span><b><i data-modo="tradicional">R$ 300</i><i data-modo="assinatura" hidden>+ R$ 55/mês</i></b></li><li><span>Login com Google/Apple</span><b><i data-modo="tradicional">R$ 300</i><i data-modo="assinatura" hidden>+ R$ 55/mês</i></b></li><li><span>Integração com newsletter</span><b><i data-modo="tradicional">R$ 300</i><i data-modo="assinatura" hidden>+ R$ 55/mês</i></b></li><li><span>Mapas e geolocalização</span><b><i data-modo="tradicional">R$ 600</i><i data-modo="assinatura" hidden>+ R$ 105/mês</i></b></li><li><span>Site em mais de um idioma</span><b><i data-modo="tradicional">R$ 750</i><i data-modo="assinatura" hidden>+ R$ 130/mês</i></b></li><li><span>Gráficos no painel</span><b><i data-modo="tradicional">R$ 750</i><i data-modo="assinatura" hidden>+ R$ 130/mês</i></b></li><li><span>Agendamento online</span><b><i data-modo="tradicional">R$ 1.200</i><i data-modo="assinatura" hidden>+ R$ 210/mês</i></b></li><li><span>Cobrança recorrente / assinaturas</span><b><i data-modo="tradicional">R$ 1.200</i><i data-modo="assinatura" hidden>+ R$ 210/mês</i></b></li><li><span>Chatbot com IA*</span><b><i data-modo="tradicional">R$ 1.200</i><i data-modo="assinatura" hidden>+ R$ 210/mês</i></b></li><li><span>Modo offline no app</span><b><i data-modo="tradicional">R$ 1.200</i><i data-modo="assinatura" hidden>+ R$ 210/mês</i></b></li><li><span>Chat em tempo real</span><b><i data-modo="tradicional">R$ 1.500</i><i data-modo="assinatura" hidden>+ R$ 260/mês</i></b></li><li><span>Loja virtual (carrinho, frete, pedidos)</span><b><i data-modo="tradicional">R$ 2.250</i><i data-modo="assinatura" hidden>+ R$ 390/mês</i></b></li></ul>
+  </div>
+  <p class="planos-nota">Valores de referência. O preço final é confirmado na proposta por escrito, depois do briefing. Hospedagem gerenciada inclusa na mensalidade (R$ 100/mês). Prazos menores que o normal têm acréscimo de urgência. *O consumo da API de IA é pago à parte pelo cliente.</p>
 </section>
 
 <section class="container sec" id="orcamento-rapido" aria-labelledby="t-orc">
@@ -1382,7 +1466,7 @@ const WA_LINK = (txt) => 'https://wa.me/' + WHATSAPP + (txt ? '?text=' + encodeU
 (function () {
   const base = [
     { k: ['oi', 'ola', 'bom dia', 'boa tarde', 'boa noite', 'eai', 'e ai'], a: 'Oi! 👋 Sou a demonstração do assistente da TechSystems AI. Pergunte sobre sites, apps, sistemas, IA ou preços.' },
-    { k: ['preco', 'precos', 'custa', 'valor', 'quanto', 'pacote', 'plano'], a: 'Cada projeto tem um orçamento sob medida, sem compromisso. Conte sua ideia em <a href="#orcamento">Pedir orçamento</a> e você recebe uma proposta por escrito com valor e prazo.' },
+    { k: ['preco', 'precos', 'custa', 'valor', 'quanto', 'pacote', 'plano'], a: 'Os planos começam em R$ 3.900 (site) ou em assinatura a partir de R$ 780/mês. Veja todos em <a href="#inicio/planos">Planos</a>. O valor final sai na proposta, depois do <a href="#briefing">briefing</a>.' },
     { k: ['whatsapp', 'zap', 'wpp', 'automacao', 'automatizar', 'automatiza'], a: 'Sim! Dá para colocar um agente de IA no WhatsApp que responde clientes, agenda horários e registra pedidos no seu sistema, 24 horas por dia. Veja em <a href="#solucoes/ia">Soluções</a>.' },
     { k: ['prazo', 'tempo', 'demora', 'quando', 'semanas', 'dias'], a: 'Uma landing page costuma ficar pronta em poucas semanas. Sistemas e apps são entregues em etapas, com um link para você acompanhar. O prazo exato vem na proposta.' },
     { k: ['app', 'aplicativo', 'android', 'ios', 'celular', 'mobile'], a: 'Faço apps para Android e iOS com uma base de código só, com login, notificações e painel de gestão. Veja exemplos em <a href="#projetos?categoria=mobile">Projetos</a>.' },
@@ -1680,6 +1764,16 @@ const WA_LINK = (txt) => 'https://wa.me/' + WHATSAPP + (txt ? '?text=' + encodeU
     form.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
   prog();
+})();
+
+// ===== Planos: alternar projeto x assinatura =====
+(function () {
+  const sec = document.getElementById('planos'); if (!sec) return;
+  sec.querySelectorAll('[data-plano-modo]').forEach((b) => b.addEventListener('click', () => {
+    const modo = b.dataset.planoModo;
+    sec.querySelectorAll('[data-plano-modo]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    sec.querySelectorAll('[data-modo]').forEach((el) => { el.hidden = el.dataset.modo !== modo; });
+  }));
 })();
 </script>
 </body>
