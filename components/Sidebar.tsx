@@ -8,6 +8,7 @@ import { signOut } from '@/app/admin/actions';
 
 export type MenuCounts = {
   followups?: number; // leads abertos com próximo contato hoje ou atrasado
+  vencidas?: number; // cobranças vencidas no Asaas
   leads: Record<string, number>; // total, novo, em_contato, proposta_enviada, ganho, perdido
   etapas: Record<string, number>; // total, descoberta, prototipo, desenvolvimento, testes, entregue
   clientes: number;
@@ -29,6 +30,7 @@ const ICONES: Record<string, string> = {
   cases: 'M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM3 9h18M8 4v5',
   servicos: 'M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5',
   config: 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19 12h2M3 12h2M12 3v2M12 19v2M17 7l1.4-1.4M5.6 18.4L7 17M17 17l1.4 1.4M5.6 5.6L7 7',
+  cobrancas: 'M3 7h18v10H3zM3 11h18M7 15h3',
   site: 'M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5',
   sair: 'M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 16l4-4-4-4M14 12H4',
 };
@@ -71,6 +73,13 @@ function menu(c: MenuCounts): { rotulo: string; itens: Item[] }[] {
             { label: 'Entregues', href: '/admin/clientes?etapa=entregue', n: c.etapas.entregue },
             { label: 'Lista de clientes', href: '/admin/clientes#lista', n: c.clientes },
             { label: '+ Novo cliente', href: '/admin/clientes#novo', add: true },
+          ],
+        },
+        {
+          tipo: 'grupo', id: 'cobrancas', label: 'Cobranças', badge: c.vencidas,
+          subs: [
+            { label: 'Visão geral', href: '/admin/cobrancas' },
+            { label: '+ Nova cobrança', href: '/admin/cobrancas#nova', add: true },
           ],
         },
       ],

@@ -250,3 +250,11 @@ textarea { resize: vertical; }
   .crm-kpis .kpi .sub { font-size: 12px; }
   .kanban { grid-auto-columns: 82vw; }
 }
+
+/* ---------- Cobranças ---------- */
+.pill-vencido { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
+.preset { border: 1px dashed var(--border-strong); border-radius: 12px; padding: 10px 14px; }
+.preset summary { cursor: pointer; font-weight: 600; color: var(--accent); }
+.preset-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-top: 12px; }
+.preset-item { display: flex; flex-direction: column; gap: 6px; background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; padding: 10px; }
+.preset-item .btn { justify-content: center; }

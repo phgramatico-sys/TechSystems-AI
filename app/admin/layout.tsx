@@ -5,7 +5,7 @@ import { hojeISO } from '@/lib/constants';
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   const supabase = await createClient();
-  const [{ data: auth }, leads, entregas, clientes, cases, servicos, stack, faqs, follow] = await Promise.all([
+  const [{ data: auth }, leads, entregas, clientes, cases, servicos, stack, faqs, follow, venc] = await Promise.all([
     supabase.auth.getUser(),
     supabase.from('leads_orcamento').select('status'),
     supabase.from('entregas_projeto').select('etapa_atual'),
@@ -20,6 +20,8 @@ export default async function AdminLayout({ children }: { children: React.ReactN
       .select('id', { count: 'exact', head: true })
       .in('status', ['novo', 'em_contato', 'proposta_enviada'])
       .lte('proximo_contato', hojeISO()),
+    // cobranças vencidas (dá erro, e vira 0, enquanto o supabase/asaas.sql não for rodado)
+    supabase.from('cobrancas').select('id', { count: 'exact', head: true }).eq('status', 'OVERDUE'),
   ]);
 
   const contar = (rows: Record<string, string>[] | null, campo: string) => {
@@ -31,6 +33,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
 
   const counts: MenuCounts = {
     followups: follow.error ? 0 : (follow.count ?? 0),
+    vencidas: venc.error ? 0 : (venc.count ?? 0),
     leads: { novo: 0, em_contato: 0, proposta_enviada: 0, ganho: 0, perdido: 0, ...contar(leads.data as Record<string, string>[] | null, 'status') },
     etapas: { descoberta: 0, prototipo: 0, desenvolvimento: 0, testes: 0, entregue: 0, ...contar(entregas.data as Record<string, string>[] | null, 'etapa_atual') },
     clientes: clientes.count ?? 0,

@@ -68,6 +68,7 @@ export default async function ClientesPage({ searchParams }: { searchParams: Pro
               <th>Contato</th>
               <th>Origem</th>
               <th>Status</th>
+              <th></th>
             </tr>
           </thead>
           <tbody>
@@ -88,11 +89,14 @@ export default async function ClientesPage({ searchParams }: { searchParams: Pro
                     </button>
                   </form>
                 </td>
+                <td>
+                  <Link href={`/admin/cobrancas?cliente=${cl.id}#nova`} className="btn btn-ghost btn-sm">Cobrar</Link>
+                </td>
               </tr>
             ))}
             {clientes.length === 0 && (
               <tr>
-                <td colSpan={5} className="empty" style={{ textAlign: 'center', padding: 24 }}>
+                <td colSpan={6} className="empty" style={{ textAlign: 'center', padding: 24 }}>
                   Nenhum cliente ainda.
                 </td>
               </tr>
