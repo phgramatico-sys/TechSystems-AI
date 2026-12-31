@@ -584,6 +584,36 @@ footer.site .logo { color: var(--text); }
 .resumo-proj { display: flex; flex-direction: column; gap: 10px; }
 .resumo-proj p { flex: 1; }
 .resumo-links { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 4px; }
+
+/* ===== Briefing ===== */
+.bf-bar { position: sticky; top: 72px; z-index: 15; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.bf-bar-in { display: flex; align-items: center; gap: 14px; height: 48px; font-size: 14px; color: var(--muted); }
+.bf-track { flex: 1; height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; }
+.bf-fill { height: 100%; width: 0; background: var(--accent); transition: width .3s; }
+.bf section.bf-sec { padding: 34px 0 10px; border-bottom: 1px solid var(--line); }
+.bf h2 { font-size: clamp(24px, 4vw, 32px); }
+.bf h2 b { color: var(--accent-text); font-family: var(--mono); font-weight: 600; margin-right: 6px; }
+.bf .note { color: var(--muted); margin: 6px 0 0; }
+.bf .q { margin: 22px 0 0; max-width: 820px; }
+.bf .q > label, .bf .q > p { display: block; font-weight: 600; margin: 0 0 8px; color: var(--text); }
+.bf .q small { display: block; font-weight: 400; color: var(--muted); }
+.bf .req { color: var(--accent-text); }
+.bf input[type=text], .bf textarea { width: 100%; font: inherit; font-size: 16px; color: var(--text); background: var(--surface); border: 1.5px solid var(--line2); border-radius: 12px; padding: 12px 14px; min-height: 48px; }
+.bf textarea { min-height: 92px; resize: vertical; }
+.bf input[type=text]:focus, .bf textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+.bf .opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.bf .opt { position: relative; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 9px 16px; border: 1.5px solid var(--line2); border-radius: 999px; background: var(--surface); cursor: pointer; user-select: none; font-size: 15px; transition: border-color .15s, background .15s; }
+.bf .opt:hover { border-color: var(--accent-line); }
+.bf .opt input { position: absolute; opacity: 0; pointer-events: none; }
+.bf .opt:has(input:checked) { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-dark); font-weight: 600; }
+.bf .opt:has(input:checked)::before { content: "✓"; color: var(--accent-text); font-weight: 700; }
+.bf .opt:has(input:focus-visible) { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+.bf-err { color: #b91c1c; font-weight: 600; margin: 18px 0 0; display: none; }
+.bf-done { margin-top: 8px; gap: 14px; display: flex; flex-direction: column; }
+.bf-done[hidden] { display: none; }
+#bf-sum { white-space: pre-wrap; font: 14px/1.6 var(--mono); background: var(--bg2); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin: 6px 0 0; max-height: 380px; overflow: auto; }
+.bf-copied { color: var(--muted); font-size: 14px; min-height: 20px; margin: 0; }
+@media (max-width: 760px) { .bf-bar { top: 64px; } }
 </style>
 </head>
 <body>
@@ -751,7 +781,7 @@ footer.site .logo { color: var(--text); }
     <a class="card reveal" href="#orcamento?tipo=sistema" style="text-decoration:none;color:inherit"><h3>Sistema ou app</h3><p>Para organizar a operação que cresceu além da planilha.</p><span class="link-arrow">Pedir orçamento →</span></a>
     <a class="card reveal" href="#orcamento?tipo=misto" style="text-decoration:none;color:inherit"><h3>Ainda não sei</h3><p>Me conte o problema e a gente descobre juntos.</p><span class="link-arrow">Pedir orçamento →</span></a>
   </div>
-  <div class="actions reveal" style="justify-content:center"><a data-nav href="#orcamento" class="btn">Pedir orçamento grátis</a></div>
+  <div class="actions reveal" style="justify-content:center"><a data-nav href="#orcamento" class="btn">Pedir orçamento grátis</a><a href="#briefing" class="btn btn-ghost">Responder o briefing completo</a></div>
 </section>
 
 <section class="band" aria-labelledby="t-faq-home">
@@ -1053,11 +1083,42 @@ footer.site .logo { color: var(--text); }
 </section>
 </div>
 
+<div class="page" data-page="briefing" data-title="Briefing do projeto — TechSystems AI" hidden>
+<section class="container page-hero" style="padding-bottom:16px">
+  <nav class="crumbs" aria-label="Você está em"><a href="#inicio">Início</a> / <a href="#orcamento">Orçamento</a> / Briefing</nav>
+  <span class="eyebrow">Briefing completo</span>
+  <h1>Briefing do seu projeto</h1>
+  <p class="lead">Responda às perguntas para eu entender o seu projeto e preparar um orçamento sob medida. Leva uns 10 minutos. Não sabe alguma resposta? Pode pular.</p>
+</section>
+<div class="bf-bar"><div class="container bf-bar-in"><div class="bf-track"><div class="bf-fill" id="bf-fill"></div></div><span id="bf-count">0 respondidas</span></div></div>
+<section class="container" style="padding-bottom:80px">
+  <form id="bf-form" class="bf" novalidate>
+    <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div id="bf-qs"></div>
+    <p class="bf-err" id="bf-err" role="alert"></p>
+    <div class="actions" style="margin-top:28px"><button type="submit" class="btn">Ver resumo e enviar</button><a class="btn btn-ghost" href="#orcamento">Prefiro o formulário rápido</a></div>
+  </form>
+  <div id="bf-done" class="card bf-done" aria-live="polite" hidden>
+    <span class="eyebrow">Quase lá</span>
+    <h2>Pronto! Agora é só enviar</h2>
+    <p>Toque em <b>Enviar pelo WhatsApp</b> para me mandar suas respostas, ou copie o resumo e envie por e-mail. <span id="bf-salvo"></span></p>
+    <pre id="bf-sum"></pre>
+    <div class="actions">
+      <a class="btn" id="bf-wa" href="https://wa.me/5511920942077" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
+      <button type="button" class="btn btn-ghost" id="bf-copy">Copiar respostas</button>
+      <button type="button" class="btn btn-ghost" id="bf-edit">Voltar e editar</button>
+    </div>
+    <p class="bf-copied" id="bf-copied"></p>
+  </div>
+</section>
+</div>
+
 <div class="page" data-page="orcamento" data-title="Pedir orçamento — TechSystems AI" hidden>
 <section class="container page-hero" style="padding-bottom:32px">
   <nav class="crumbs" aria-label="Você está em"><a href="#inicio">Início</a> / Orçamento</nav>
   <h1>Vamos tirar seu projeto do papel?</h1>
   <p class="lead">Descreva sua ideia em poucos campos. Você recebe um retorno com perguntas, prazo estimado e os próximos passos.</p>
+  <p style="margin:0">Quer um orçamento mais preciso? <a href="#briefing"><b>Responda o briefing completo →</b></a></p>
 </section>
 
 <section class="container split" style="padding-bottom:72px">
@@ -1451,6 +1512,174 @@ const WA_LINK = (txt) => 'https://wa.me/' + WHATSAPP + (txt ? '?text=' + encodeU
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !w.hidden) set(false); });
   // ao tocar em um link interno dentro do chat (ex.: orçamento), fecha no celular
   w.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (a && matchMedia('(max-width: 640px)').matches) set(false); });
+})();
+
+// ===== Briefing do projeto =====
+(function () {
+  const WHATS = '5511920942077';
+  const form = document.getElementById('bf-form');
+  if (!form) return;
+  const S = [
+   {h:"Sobre você e o seu negócio", qs:[
+    {id:"nome",t:"text",q:"Nome e empresa",req:1},
+    {id:"contato",t:"text",q:"Telefone/WhatsApp e e-mail",req:1},
+    {id:"negocio",t:"area",q:"O que a sua empresa faz e quem são os seus clientes?"},
+    {id:"atual",t:"area",q:"Você já tem site, sistema ou aplicativo?",h:"Se sim, qual o endereço e o que não funciona bem nele."},
+    {id:"refs",t:"area",q:"Cite 2 ou 3 sites ou apps que você gosta e o que gosta neles",h:"Podem ser de concorrentes."}]},
+   {h:"Objetivo e tipo de projeto", qs:[
+    {id:"obj",t:"check",q:"Qual o principal objetivo do projeto?",h:"Marque até 2.",o:["Ter presença online e passar credibilidade","Receber contatos e pedidos de orçamento","Vender produtos ou serviços pela internet","Organizar a gestão interna (clientes, pedidos, agenda, estoque)","Oferecer um aplicativo para os meus clientes"]},
+    {id:"tipo",t:"radio",q:"Que tipo de projeto você imagina?",o:["Site simples, que eu não preciso atualizar","Site em que eu mesmo atualizo textos, fotos ou produtos","Sistema web (usado no navegador, com login)","Aplicativo para celular, com sistema e painel de administração","Não sei, quero uma recomendação"]},
+    {id:"quem",t:"radio",q:"Quem vai usar o projeto?",o:["Visitantes e clientes da empresa","Funcionários da empresa","Os dois"]},
+    {id:"volume",t:"text",q:"Quantas pessoas devem usar por mês, mais ou menos?"}]},
+   {h:"Páginas, design e conteúdo", qs:[
+    {id:"paginas",t:"check",q:"Quais páginas o site precisa ter?",o:["Página inicial","Sobre a empresa","Serviços ou produtos","Contato (formulário, mapa, telefone)","Blog ou notícias"]},
+    {id:"paginas_outras",t:"text",q:"Outras páginas"},
+    {id:"identidade",t:"radio",q:"Você já tem identidade visual?",o:["Sim, tenho logo, cores e fontes definidos","Tenho só o logo","Não tenho, preciso criar"]},
+    {id:"conteudo",t:"check",q:"Quem vai fornecer os textos e as fotos?",o:["Eu forneço tudo","Preciso de ajuda com os textos","Preciso de fotos de banco de imagens"]},
+    {id:"seo",t:"radio",q:"O site precisa aparecer bem no Google e ter relatórios de visitas?",o:["Sim","Não","Não sei"]},
+    {id:"idiomas",t:"text",q:"Precisa estar em mais de um idioma? Quais?"}]},
+   {h:"Usuários, login e painel de administração", qs:[
+    {id:"painel",t:"radio",q:"Você quer um painel para atualizar o conteúdo sozinho, sem depender do desenvolvedor?",o:["Sim","Não"]},
+    {id:"cadastrar",t:"area",q:"O que você precisa cadastrar e editar no painel?",h:"Ex.: produtos, serviços, banners, notícias, clientes, pedidos."},
+    {id:"login",t:"radio",q:"Seus clientes vão criar conta e fazer login?",o:["Sim, com e-mail e senha","Sim, e também com Google ou Apple","Não"]},
+    {id:"equipe",t:"area",q:"Mais de uma pessoa da equipe vai usar o painel, com acessos diferentes?",h:"Ex.: gerente vê tudo, atendente só edita pedidos."},
+    {id:"upload",t:"radio",q:"Você vai enviar fotos ou arquivos pelo painel?",o:["Sim","Não"]},
+    {id:"relatorios",t:"area",q:"Precisa de relatórios ou gráficos? Quais informações quer acompanhar?",h:"Ex.: vendas do mês, novos cadastros."}]},
+   {h:"Pagamentos e integrações", qs:[
+    {id:"pagamentos",t:"check",q:"Você vai receber pagamentos pelo site ou app?",o:["Sim, pagamentos avulsos (Pix, cartão, boleto)","Sim, assinaturas ou mensalidades","Não"]},
+    {id:"gateway",t:"text",q:"Já tem conta em algum serviço de pagamento?",h:"Ex.: Mercado Pago, Stripe, PagSeguro, Asaas."},
+    {id:"loja",t:"radio",q:"Precisa de uma loja virtual com carrinho, frete e acompanhamento de pedidos?",o:["Sim","Não"]},
+    {id:"integracoes",t:"area",q:"O projeto precisa se conectar com outros sistemas que você já usa?",h:"Ex.: emissor de nota fiscal, CRM, ERP, Correios, planilhas."},
+    {id:"emails",t:"area",q:"Quais e-mails automáticos o sistema deve enviar?",h:"Ex.: boas-vindas, confirmação de pedido, aviso de nova mensagem."}]},
+   {h:"Aplicativo para celular", n:"Responda só se você quer um aplicativo.", qs:[
+    {id:"lojas",t:"radio",q:"O app precisa estar em quais lojas?",o:["Google Play (Android)","App Store (iPhone)","As duas"]},
+    {id:"telas",t:"area",q:"Quais telas ou funções principais o app deve ter?",h:"Ex.: catálogo, agendamento, pedidos, perfil."},
+    {id:"push",t:"radio",q:"O app deve enviar notificações no celular?",o:["Sim","Não"]},
+    {id:"offline",t:"radio",q:"O app precisa funcionar sem internet?",o:["Sim","Não"]},
+    {id:"contadev",t:"radio",q:"Você já tem conta de desenvolvedor no Google Play ou na Apple?",h:"O Google cobra US$ 25 uma vez; a Apple, US$ 99 por ano.",o:["Sim","Não"]}]},
+   {h:"Recursos extras", qs:[
+    {id:"extras",t:"check",q:"Marque os recursos que te interessam",o:["Botão de WhatsApp flutuante","Aviso de cookies, política de privacidade e termos (LGPD)","Modo escuro","Cadastro para newsletter","Mapa com localização ou endereços","Agendamento online de horários","Chatbot com inteligência artificial","Chat em tempo real entre usuários"]},
+    {id:"extras_outros",t:"area",q:"Tem algo que não perguntei e que é importante para o projeto?"}]},
+   {h:"Prazo, investimento e materiais", qs:[
+    {id:"prazo",t:"text",q:"Para quando você precisa do projeto pronto? Existe alguma data importante?"},
+    {id:"invest",t:"radio",q:"Qual faixa de investimento você tem em mente?",o:["Até R$ 5.000","De R$ 5.000 a R$ 10.000","De R$ 10.000 a R$ 20.000","Acima de R$ 20.000","Ainda não sei"]},
+    {id:"dominio",t:"radio",q:"Você já tem domínio (ex.: www.suaempresa.com.br) e hospedagem?",o:["Tenho os dois","Tenho só o domínio","Não tenho nenhum"]},
+    {id:"manut",t:"radio",q:"Depois da entrega, quer um plano de manutenção mensal?",h:"Atualizações, backups e pequenos ajustes.",o:["Sim","Não","Quero saber mais"]},
+    {id:"conversa",t:"text",q:"Qual a melhor forma e horário para conversarmos?"}]}
+  ];
+  const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const uid = (q) => 'bf-' + q.id;
+  const field = (q) => {
+    const lab = esc(q.q) + (q.req ? ' <span class="req">*</span>' : '') + (q.h ? '<small>' + esc(q.h) + '</small>' : '');
+    if (q.t === 'text') return '<div class="q"><label for="' + uid(q) + '">' + lab + '</label><input type="text" id="' + uid(q) + '" name="' + q.id + '"></div>';
+    if (q.t === 'area') return '<div class="q"><label for="' + uid(q) + '">' + lab + '</label><textarea id="' + uid(q) + '" name="' + q.id + '"></textarea></div>';
+    const ty = q.t === 'radio' ? 'radio' : 'checkbox';
+    return '<div class="q" role="group" aria-labelledby="' + uid(q) + '-l"><p id="' + uid(q) + '-l">' + lab + '</p><div class="opts">' +
+      q.o.map((o, i) => '<label class="opt"><input type="' + ty + '" id="' + uid(q) + '-' + i + '" name="' + q.id + '" value="' + esc(o) + '">' + esc(o) + '</label>').join('') + '</div></div>';
+  };
+  document.getElementById('bf-qs').innerHTML = S.map((sec, i) =>
+    '<section class="bf-sec"><h2><b>' + String(i + 1).padStart(2, '0') + '</b>' + esc(sec.h) + '</h2>' + (sec.n ? '<p class="note">' + esc(sec.n) + '</p>' : '') + sec.qs.map(field).join('') + '</section>').join('');
+
+  const all = S.flatMap((sec) => sec.qs);
+  const val = (q) => (q.t === 'text' || q.t === 'area') ? document.getElementById(uid(q)).value.trim()
+    : [...form.querySelectorAll('input[name="' + q.id + '"]:checked')].map((e) => e.value);
+  const has = (v) => Array.isArray(v) ? v.length > 0 : v !== '';
+  const prog = () => {
+    const n = all.filter((q) => has(val(q))).length;
+    document.getElementById('bf-fill').style.width = (n / all.length * 100) + '%';
+    document.getElementById('bf-count').textContent = n + ' de ' + all.length + ' respondidas';
+  };
+  form.addEventListener('input', prog);
+  form.addEventListener('change', (e) => {
+    if (e.target.name === 'obj' && form.querySelectorAll('input[name="obj"]:checked').length > 2) e.target.checked = false;
+    prog();
+  });
+
+  const itens = (a) => {
+    const r = [], g = (k) => a[k], has1 = (k, x) => [].concat(g(k) || []).some((v) => v.startsWith(x));
+    const t = [].concat(g('tipo') || [''])[0];
+    if (t.startsWith('Site simples')) r.push('Site sem painel administrativo');
+    else if (t.startsWith('Site em que')) r.push('Site com painel administrativo');
+    else if (t.startsWith('Sistema')) r.push('Sistema web com painel administrativo');
+    else if (t.startsWith('Aplicativo')) r.push('App mobile com painel administrativo');
+    if (has1('paginas', 'Blog')) r.push('Blog');
+    if (has1('seo', 'Sim')) r.push('SEO básico e Google Analytics');
+    if (g('idiomas') && !/^n[ãa]o/i.test(g('idiomas'))) r.push('Site em mais de um idioma');
+    if (has1('painel', 'Sim')) r.push('Painel com cadastro de conteúdos');
+    if (has1('login', 'Sim')) r.push('Login e cadastro de usuários');
+    if (has1('login', 'Sim, e também')) r.push('Login com Google/Apple');
+    if (g('equipe')) r.push('Permissões e níveis de acesso');
+    if (has1('upload', 'Sim')) r.push('Upload de imagens e arquivos');
+    if (g('relatorios')) r.push('Relatórios e gráficos');
+    if (has1('pagamentos', 'Sim, pagamentos')) r.push('Pagamentos online');
+    if (has1('pagamentos', 'Sim, assinaturas')) r.push('Assinaturas e cobrança recorrente');
+    if (has1('loja', 'Sim')) r.push('Loja virtual');
+    if (g('integracoes')) r.push('Integração com outros sistemas');
+    if (g('emails')) r.push('E-mails automáticos');
+    if (has1('push', 'Sim')) r.push('Notificações push');
+    if (has1('offline', 'Sim')) r.push('Modo offline no app');
+    (g('extras') || []).forEach((x) => r.push(x));
+    return r;
+  };
+  const respostas = () => { const a = {}; all.forEach((q) => { const v = val(q); if (has(v)) a[q.id] = v; }); return a; };
+  const resumo = (a) => {
+    let out = '*Briefing de projeto*\n';
+    S.forEach((sec, i) => {
+      const lines = sec.qs.filter((q) => a[q.id]).map((q) => {
+        const v = a[q.id];
+        return Array.isArray(v) ? q.q + ':\n' + v.map((x) => '• ' + x).join('\n') : q.q + ':\n' + v;
+      });
+      if (lines.length) out += '\n*' + (i + 1) + '. ' + sec.h + '*\n' + lines.join('\n\n') + '\n';
+    });
+    const it = itens(a);
+    if (it.length) out += '\n*Itens indicados para o orçamento*\n' + it.map((x) => '• ' + x).join('\n') + '\n';
+    return out;
+  };
+  const tipoLead = (t) => !t ? 'misto' : t.startsWith('Site') ? 'site' : t.startsWith('Sistema') ? 'sistema' : t.startsWith('Aplicativo') ? 'mobile' : 'misto';
+
+  const err = document.getElementById('bf-err'), done = document.getElementById('bf-done');
+  let txt = '';
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const miss = all.filter((q) => q.req && !has(val(q)));
+    if (miss.length) {
+      err.textContent = 'Preencha os campos obrigatórios: ' + miss.map((q) => q.q).join(' e ') + '.';
+      err.style.display = 'block';
+      document.getElementById(uid(miss[0])).focus();
+      return;
+    }
+    err.style.display = 'none';
+    const a = respostas();
+    txt = resumo(a);
+    // salva no CRM do painel (o envio pelo WhatsApp continua disponível mesmo se falhar)
+    const fd = new FormData();
+    fd.append('nome', a.nome);
+    fd.append('contato', (a.contato.match(/[\w.+-]+@[\w-]+\.[\w.]+/) || [a.contato])[0]);
+    fd.append('tipo_projeto', tipoLead([].concat(a.tipo || [''])[0]));
+    if (a.invest) fd.append('faixa_orcamento', [].concat(a.invest)[0]);
+    if (a.prazo) fd.append('prazo_desejado', a.prazo);
+    fd.append('descricao', txt.slice(0, 4000));
+    fd.append('website', form.website.value);
+    const salvo = document.getElementById('bf-salvo'); salvo.textContent = '';
+    fetch('/api/leads', { method: 'POST', body: fd, headers: { Accept: 'application/json' } })
+      .then((r) => r.json()).then((j) => { if (j && j.ok) salvo.textContent = 'Suas respostas também já ficaram registradas aqui.'; })
+      .catch(() => {});
+    document.getElementById('bf-sum').textContent = txt;
+    document.getElementById('bf-wa').href = 'https://wa.me/' + WHATS + '?text=' + encodeURIComponent(txt);
+    form.hidden = true;
+    done.hidden = false;
+    done.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  document.getElementById('bf-copy').addEventListener('click', async () => {
+    const c = document.getElementById('bf-copied');
+    try { await navigator.clipboard.writeText(txt); c.textContent = 'Resumo copiado. Agora é só colar onde quiser.'; }
+    catch { c.textContent = 'Não deu para copiar automaticamente. Selecione o texto acima e copie.'; }
+  });
+  document.getElementById('bf-edit').addEventListener('click', () => {
+    done.hidden = true; form.hidden = false;
+    form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  prog();
 })();
 </script>
 </body>
